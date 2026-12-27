@@ -1,0 +1,26 @@
+[01] Saturation-aware selective calibration
+一个小而可审计的方法。选择性程序校准和端到端动作门控已经接入。
+
+[02] 我们把三个端点拆开看
+动作、程序修订、执行评分接成一条可复核链路。
+
+[03] 方法就是一个安全门
+默认固定 clamp，三个条件同时满足才切换到 relaxed clamp。
+
+[04] 程序误差大约减半
+冻结块 A 0.039936 -> 0.020188，冻结块 B 0.036622 -> 0.018859，兼容性块 0.045399 -> 0.026661。
+
+[05] 收益来自 6 个 episode
+冻结块 A 3 switches，冻结块 B 2 switches，兼容性块 1 switch。
+
+[06] 我们把零回归检查写进方法
+三个冻结块经过同一套 paired bootstrap 和 permutation audit。
+
+[07] 我们比较了多种校准变体
+最终实现为可执行的 saturation-aware gate。
+
+[08] 动作门控也完成了端到端接入
+公开 K/S 分离度驱动 12 个动作，输出四个动作分布。
+
+[09] 我们交付了一条完整的实验链路
+P0 matrix、selective gate、scorer audit、public replay 和课堂演示一起交付。

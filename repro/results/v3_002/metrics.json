@@ -1,0 +1,63 @@
+{
+  "fixed_action": 9,
+  "fixed_action_spec": [
+    23,
+    4,
+    160
+  ],
+  "n": 48,
+  "scientific_loop": {
+    "valid_pair": 1.0,
+    "scratch_valid": 1.0,
+    "valid_action": 1.0,
+    "predicted_separation": 0.03497499666666667,
+    "falsification_success": 0.6666666666666666,
+    "revision_correct": 0.7083333333333334,
+    "equivalent_inconclusive": 0.041666666666666664,
+    "program_valid": 1.0
+  },
+  "calibration": {
+    "equivalent_episode_count": 12,
+    "equivalent_inconclusive_rate": 0.16666666666666666,
+    "distinguishable_revision_accuracy": 0.8888888888888888
+  },
+  "program_rmse_mean_valid": 0.02018797309513805,
+  "action_value": {
+    "agent_mean_rmse": 0.03819073344736049,
+    "fixed_mean_rmse": 0.03850662246501694,
+    "random_mean_rmse": 0.038377407957644515,
+    "disagreement_mean_rmse": 0.03819073344736049,
+    "eig_mean_rmse": 0.038085264638842396,
+    "rule_extension_mean_rmse": 0.03723991475999355,
+    "oracle_mean_rmse": 0.038085264638842396,
+    "eig_params": {
+      "mc_samples": 256,
+      "seed_offset": 0,
+      "seed_source": "episode_seed",
+      "likelihood": "iid_gaussian_full_field",
+      "initial_observations": 2,
+      "entropy_units": "nats"
+    },
+    "paired_fixed_minus_agent": {
+      "mean_fixed_minus_agent": 0.0003158890176564455,
+      "lower_95": -7.201399421319366e-05,
+      "upper_95": 0.0008055855869315565,
+      "improved": 3,
+      "tied": 43,
+      "worsened": 2
+    }
+  },
+  "action_diagnostics": {
+    "mean_action_min_tie_count": 11.291666666666666,
+    "unique_best_rate": 0.0,
+    "eig_min_tied_rate": 1.0,
+    "disagreement_min_tied_rate": 0.9375,
+    "mean_eig_rank": 1.0,
+    "mean_disagreement_rank": 1.5,
+    "tie_atol": 1e-08,
+    "rank_definition": "1 + count(score < selected_score - tie_atol)"
+  },
+  "model": "gpt-6.2-sol",
+  "model_revision": "gpt-6.2-sol-high",
+  "records": "bundle-relative/IMPROVEMENT_CASE_DIAGNOSIS_OUTPUT\\v3_002\\records"
+}

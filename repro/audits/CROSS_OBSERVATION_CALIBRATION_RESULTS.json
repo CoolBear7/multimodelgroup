@@ -1,0 +1,94 @@
+{
+  "method": "cross_observation_calibrator",
+  "source": "alt_spatial_multiplicative_weight",
+  "correction_limit": 0.25,
+  "families": [
+    "mixture",
+    "mixture_plus_bias",
+    "mixture_plus_base_correction"
+  ],
+  "results": [
+    {
+      "split": "v3_002",
+      "program_rmse": 0.023791752029865165,
+      "program_rmse_bootstrap_95": [
+        0.015039732968534735,
+        0.033500550281390436
+      ],
+      "fixed_multiplicative_rmse": 0.03993634495418519,
+      "fixed_multiplicative_bootstrap_95": [
+        0.029462669117977687,
+        0.051441174501087504
+      ],
+      "risk_aware_rmse": 0.03881856405253833,
+      "risk_aware_bootstrap_95": [
+        0.028081113187848436,
+        0.050864416997743925
+      ],
+      "delta_vs_fixed": -0.016144592924320023,
+      "paired_delta_vs_fixed_bootstrap_95": [
+        -0.022225906021049013,
+        -0.010706204138386969
+      ],
+      "delta_vs_risk_aware": -0.015026812022673162,
+      "paired_delta_vs_risk_aware_bootstrap_95": [
+        -0.021157130937475205,
+        -0.009510608036543999
+      ],
+      "action_rmse": 0.03819073344736049,
+      "action_unchanged": true,
+      "valid_pair": 1.0,
+      "program_valid": 1.0,
+      "valid_action": 1.0,
+      "selected_family_counts": {
+        "mixture": 5,
+        "mixture_plus_bias": 9,
+        "mixture_plus_base_correction": 34
+      },
+      "records": "bundle-relative/PhysExplore_V2_Research_Handoff\\PhysExplore\\runs\\v3_002\\records\\cross_observation_calibrator",
+      "results": "bundle-relative/PhysExplore_V2_Research_Handoff\\PhysExplore\\runs\\v3_002\\results\\cross_observation_calibrator",
+      "fixture": "bundle-relative/PhysExplore_V2_Research_Handoff\\PhysExplore\\audits\\fixtures\\local_alpha_region_fixture_v3_002.npz"
+    },
+    {
+      "split": "v3_003",
+      "program_rmse": 0.02173408558549757,
+      "program_rmse_bootstrap_95": [
+        0.013801663149630865,
+        0.03066896601170962
+      ],
+      "fixed_multiplicative_rmse": 0.03662155839265324,
+      "fixed_multiplicative_bootstrap_95": [
+        0.026994945185773153,
+        0.04763014488077412
+      ],
+      "risk_aware_rmse": 0.035130755830323324,
+      "risk_aware_bootstrap_95": [
+        0.025745394067295518,
+        0.04564833048474005
+      ],
+      "delta_vs_fixed": -0.014887472807155671,
+      "paired_delta_vs_fixed_bootstrap_95": [
+        -0.02126922956091069,
+        -0.008881254901537737
+      ],
+      "delta_vs_risk_aware": -0.013396670244825753,
+      "paired_delta_vs_risk_aware_bootstrap_95": [
+        -0.01948407204419406,
+        -0.007844441118406095
+      ],
+      "action_rmse": 0.04050172650022432,
+      "action_unchanged": true,
+      "valid_pair": 1.0,
+      "program_valid": 1.0,
+      "valid_action": 1.0,
+      "selected_family_counts": {
+        "mixture": 14,
+        "mixture_plus_bias": 8,
+        "mixture_plus_base_correction": 26
+      },
+      "records": "bundle-relative/PhysExplore_V2_Research_Handoff\\PhysExplore\\runs\\v3_003\\records\\cross_observation_calibrator",
+      "results": "bundle-relative/PhysExplore_V2_Research_Handoff\\PhysExplore\\runs\\v3_003\\results\\cross_observation_calibrator",
+      "fixture": "bundle-relative/PhysExplore_V2_Research_Handoff\\PhysExplore\\audits\\fixtures\\local_alpha_region_fixture_v3_003.npz"
+    }
+  ]
+}

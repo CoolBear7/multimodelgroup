@@ -1,0 +1,284 @@
+\documentclass{article}
+\usepackage[preprint,nonatbib]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsfonts,booktabs,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\title{Saturation-Aware Selective Calibration for Executable Multimodal Scientific Agents}
+\input{authors}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Scientific agents need to decide which measurement to take before they can revise an executable explanation. We study a narrow multimodal loop in PhysExplore, a one-query thermal simulator with a frozen 12-action catalogue, 48 held-out episodes, and a frozen scorer. An independent ungated Sol replication selects C02 in all episodes and ties FIXED on action RMSE (0.040538). An end-to-end hard gate changes the action distribution across four actions and preserves validity, but its action interval crosses zero and program RMSE worsens to 0.078132. Under the official scorer, distinguishable revision accuracy is 1.0000 for the ungated row and 0.8611 for the E2E-derived rows over 36 non-equivalent episodes (the scorer uses \texttt{category != equivalent}), while equivalent-case inconclusive rates are 0.0000 and 0.0833 over 12 equivalent episodes. We introduce saturation-aware selective calibration for the post-measurement program. The verifier fits each candidate correction family on two of three observed fields, scores it on the omitted field, aggregates pair fits by a median, and selects among mixture, additive bias, and base-field correction using only public fixture observations. The gate switches on 2/48 v3\_003 episodes, 3/48 v3\_002 episodes, and 1/16 b1 episodes. Program RMSE is 0.018859 on v3\_003 versus 0.036622 for fixed multiplicative fusion, 0.020188 on v3\_002 versus 0.039936, and 0.026661 on b1 versus 0.045399. These are two heterogeneous frozen splits plus a b1 compatibility check, rather than three independent replications. Actions remain frozen and all validity rates are 1.0. These results support a bounded endpoint-specific claim about executable-program error reduction, while action-value superiority and broad model-family conclusions remain unestablished.
+\end{abstract}
+
+\section{Introduction}
+Scientific discovery is a sequential decision problem. An agent first observes a phenomenon, proposes competing mechanisms, chooses a measurement, receives new evidence, and updates a model or program. A model that writes plausible hypotheses but chooses an uninformative measurement has not completed this loop. Conversely, a model may choose a useful measurement while producing an invalid or poorly calibrated revision. These outcomes are often conflated in demonstrations of scientific agents.
+
+This paper studies a narrow version of that problem. PhysExplore is a controlled thermal simulator in which the agent receives public multimodal observations and must select one follow-up action from a fixed catalogue. The selected action is scored against a held-out action target. After measurement, the agent revises an executable scientific program. The benchmark therefore exposes three endpoints that can move in different directions: action value, calibration of the scientific conclusion, and program quality.
+
+Our research question is whether a multimodal agent can improve a scientific loop at a measurable endpoint without silently using evaluator information. We therefore separate two decisions that are often conflated. The gate chooses a measurement before the outcome is known, while the verifier calibrates the executable revision after that measurement is frozen. Private truth is unavailable at decision time and is read only by the evaluator after the action is frozen. This separation lets us ask a narrower method question: can repeated public fields provide an internal validation signal for program revision even when action-value gains are unresolved?
+
+We predeclare two endpoint-specific hypotheses. The action hypothesis is that the public evidence gate can change the measurement policy while preserving a valid executable loop. The revision hypothesis is that leave-one-observation-out calibration can reduce executable-program error relative to fixed multiplicative fusion on frozen transfer artifacts. The experiments test these hypotheses separately, so a negative action result does not erase a positive revision result or vice versa.
+
+\paragraph{Contributions.}
+(1) We define a reproducible protocol that separates action selection, post-measurement calibration, and executable-program quality. (2) We introduce saturation-aware selective calibration, a fixture-only gate that uses three observed fields as internal validation folds and relaxes a correction clamp only for zero-regression bound-saturated cases. It lowers executable-program error on two heterogeneous frozen splits and a b1 compatibility check without changing the selected action. (3) We release a frozen P0 matrix covering an independent ungated replication, E2E hard gating, fusion, tie-aware EIG, uncertainty gating, and controlled Astra/Luna agent-family transfer runs. (4) We report action distributions, paired FIXED--agent intervals, program RMSE, falsification, category-conditional revision, inconclusive outcomes, and validity. (5) We state a bounded endpoint-specific claim. Saturation-aware selective calibration improves program quality relative to fixed multiplicative fusion on two heterogeneous frozen splits plus a b1 compatibility check, while action-value superiority and selective-vs-fixed-clamp significance remain unestablished. The b1 block is same-seed compatibility evidence, not an independent replication.
+
+\section{Related Work}
+\paragraph{Active learning, active sensing, and experimental design.}
+Active learning and Bayesian experimental design formalize the choice of which observation to acquire. MacKay proposes information-based objectives for selecting measurements, while Chaloner and Verdinelli review decision-theoretic Bayesian design. Cohn, Atlas, and Ladner study how controlled queries can improve generalization \cite{mackay1992,chaloner1995,cohn1994}. These frameworks motivate the expected-information-gain (EIG) diagnostic and the public mechanism-separation score in PhysExplore. Our setting has a fixed twelve-action catalogue and scores the selected action against a held-out target, so information gain is reported as an action-selection diagnostic rather than as a guarantee of downstream program quality. Active sensing therefore remains a related decision problem, while the post-measurement executable revision is evaluated as a separate endpoint.
+
+\paragraph{Selective prediction, calibration, and conformal risk control.}
+Selective prediction makes abstention an explicit risk--coverage trade-off. Geifman and El-Yaniv construct a selective classifier that targets a user-specified risk, and SelectiveNet jointly learns prediction and selection functions \cite{geifman2017,geifman2019}. Calibration studies show that modern neural probabilities can be miscalibrated and that post-hoc temperature scaling or calibrated regression can improve reliability without changing the underlying predictor \cite{guo2017,kuleshov2018}. Conformal prediction supplies finite-sample, distribution-free coverage under exchangeability, while risk-controlling prediction sets and conformal risk control extend calibration to general monotone losses \cite{angelopoulos2023,bates2021,angelopoulos2022}. PhysExplore uses a deterministic public-only selector over three observed fields. It does not claim conformal coverage or a distribution-free risk bound. The leave-one-observation-out score is an internal validation signal for executable revision, and action selection, calibration, and validity remain separate measurements.
+
+\paragraph{Model averaging, ensemble calibration, and cross-validation.}
+Combining forecasts and stacked generalization motivate learning mixtures from out-of-sample errors rather than selecting a single model \cite{bates1969,wolpert1992}. Deep ensembles provide a practical source of predictive uncertainty, and large-scale evaluations show that uncertainty calibration can degrade under dataset shift \cite{lakshminarayanan2017,ovadia2019}. Our candidate-family selector is related to these ideas but is narrower: it fits mixture, bias, and base-field-correction families on pairs of public fields, aggregates pair fits by a coordinate-wise median, and transfers the selected executable program to frozen splits. This is deterministic cross-observation calibration, not Bayesian model averaging or a learned ensemble posterior, and the reported evidence is endpoint-specific transfer evidence.
+
+\paragraph{Program verification and automated repair.}
+Automatic software-repair research distinguishes generate-and-validate approaches from synthesis and emphasizes the choice of test, contract, or crash oracle \cite{monperrus2018,martinez2019}. The Astor framework makes this design space explicit and shows that repair operators and validation oracles affect which patches are accepted. PhysExplore adopts the same separation of concerns at the benchmark boundary: pair validity and executable-program validity are checked independently from numerical program error, and evaluator-only annotations are applied after the action is frozen. The proposed correction-family search is therefore a calibrated revision procedure, not a claim of formal semantic verification or guaranteed bug repair.
+
+\paragraph{Scientific-agent systems.}
+Recent systems such as The AI Scientist, SciAgents, and SciAgent pursue broader tool-augmented or multi-agent scientific workflows \cite{lu2024,tang2024,ma2024}. PhysExplore complements these efforts with a deliberately small, auditable decision boundary in which one measurement, one executable revision, and their endpoint-specific scores can be replayed episode by episode.
+
+\section{Problem Formulation}
+Each episode begins with a public observation $o_e$ and a set of two candidate mechanisms. The agent constructs a public mechanism-separation score for each action $a$ in a catalogue $\mathcal{A}$ of 12 actions. It then chooses one action $a_e$, receives a follow-up measurement, and returns an updated executable program $p_e$ and a scientific conclusion.
+
+The protocol has one query. Let $y_e(a)$ be the frozen held-out target for action $a$, and let $\hat y_e(a_e)$ denote the agent's predicted outcome for its chosen action. The scorer first computes an episode-level field RMSE and then averages those values:
+\begin{equation}
+ r^{\mathrm{act}}_e=\sqrt{\frac{1}{HW}\sum_{x=1}^{W}\sum_{y=1}^{H}(\hat y_e(a_e;x,y)-y_e(a_e;x,y))^2},\qquad
+ \mathrm{RMSE}_{\mathrm{act}}=\frac{1}{N}\sum_{e=1}^{N}r^{\mathrm{act}}_e.
+\end{equation}
+The evaluator computes a paired difference between FIXED and the agent on the same episodes. Positive values favor the agent, but an interval crossing zero does not establish a reliable improvement.
+
+The calibration endpoint is evaluated separately. Episodes are annotated after decisions are frozen. The official scorer reports \texttt{distinguishable\_revision\_accuracy} over all 36 non-equivalent episodes, namely rows with \texttt{category != equivalent} (the distinguishable, null, and ood categories). Equivalent inconclusive is the fraction of the 12 equivalent episodes in which the agent reports that the evidence does not identify a unique mechanism. Validity records whether the predicted pair and executable program pass the frozen evaluator checks.
+
+For an episode $e$, the scorer first computes an episode-level action RMSE or program RMSE by taking the square root of the mean squared pixel error over that episode's field or six held-out fields. It then reports the arithmetic mean of these episode-level values over valid records. For the program endpoint,
+\begin{equation}
+r^{\mathrm{prog}}_e=\sqrt{\frac{1}{6HW}\sum_{t=1}^{6}\sum_{x=1}^{W}\sum_{y=1}^{H}(\hat p_{e,t}(x,y)-p^\star_{e,t}(x,y))^2},\qquad
+\mathrm{RMSE}_{\mathrm{prog}}=\frac{1}{|V|}\sum_{e\in V}r^{\mathrm{prog}}_e,
+\end{equation}
+where $V$ is the set of valid programs. The held-out target is read by the evaluator after policy and program records are written.
+
+\section{Method}
+\subsection{Public evidence gate}
+The E2E hard gate computes a public K/S mechanism-separation score over all actions. If the separation exceeds the predeclared threshold $\tau=0.25$, the policy selects the action that maximizes the public separation score. Otherwise it uses a predeclared DISAGREEMENT fallback. The uncertainty-gated policy uses a normalized public K/S surrogate and the same threshold and fallback. The gate never reads hidden truth, evaluator annotations, or post-measurement outcomes.
+
+For the controlled E2E policy, the public score for action $a$ is $q_a=|\bar K_a-\bar S_a|/\sigma$, where $\bar K_a$ and $\bar S_a$ are public pooled means and $\sigma$ is the public noise scale. The policy ranks $q_a$ in descending order with action identifier as deterministic tie-break. If $\max_a q_a<\tau$, it records a fallback and selects the action with largest unnormalized $|\bar K_a-\bar S_a|$ using the same tie-break.
+
+\subsection{Program-verified fusion}
+After the E2E action and its selected-action measurement are frozen, a verifier constructs K and S candidate fields from the executable model parameters. It searches $\alpha\in\{0.0,0.1,\ldots,1.0\}$ and minimizes
+\begin{equation}
+L(\alpha)=\mathrm{RMSE}_{\mathrm{obs}}/\sigma+0.5(\alpha-w_K)^2,
+\end{equation}
+where $\mathrm{RMSE}_{\mathrm{obs}}$ uses the two initial public fields and the selected-action measurement, $\sigma$ is the public noise scale, and $w_K$ is the executable model's public K weight. The verifier then writes the fused executable program. This stage is deliberately post-measurement and does not re-select an action. Hidden truth is used only by evaluator-only annotation to reproduce the frozen measurement before scoring.
+
+\subsection{Saturation-aware selective calibration}
+We retain standard full-field fusion and fixed multiplicative weighting as baselines. For each observed field, define normalized public disagreement $d_{\rm norm}=|K-S|/\operatorname{mean}|K-S|$ and normalized nominal magnitude $m_{\rm norm}=|\mathrm{nominal}|/\operatorname{mean}|\mathrm{nominal}|$, then use
+\begin{equation}
+ w(x,y)=(1+2d_{\rm norm})(1+0.25m_{\rm norm}).
+\end{equation}
+The multiplicative baseline searches $\alpha\in\{0.0,0.1,\ldots,1.0\}$ with the fixed $\lambda=0.5$ regularizer.
+
+For the cross-observation calibrator, let $d=K-S$, $y=o-S$, and let $b$ denote the nominal base field. The mixture family minimizes $\sum w(y-\alpha d)^2$ with $0\leq\alpha\leq1$. The bias family minimizes $\sum w(y-\alpha d-c)^2$, and the base-correction family minimizes $\sum w(y-\alpha d-cb)^2$, with $c\in[-0.25,0.25]$. The weights are
+\begin{equation}
+w=\left(1+2\frac{|K-S|}{\operatorname{mean}|K-S|+10^{-8}}\right)\left(1+0.25\frac{|b|}{\operatorname{mean}|b|+10^{-8}}\right).
+\end{equation}
+The mixture coefficient uses a $10^{-12}$ denominator stabilizer. Candidate-family ties follow the frozen source order $(\texttt{mixture},\texttt{mixture\_plus\_bias},\texttt{mixture\_plus\_base\_correction})$.
+
+Our default calibrator treats the three available observations as internal cross-validation folds. For each candidate family $c$, we fit its parameters on two fields and evaluate the resulting executable prediction on the omitted field. The candidate families are a plain mixture, a mixture plus a constant bias, and a mixture plus a correction to the nominal base field. Pair-fit parameters are aggregated by a coordinate-wise median across the three leave-one-out fits. We select the family with lowest held-out field error, breaking ties deterministically by family name. The default correction clamp is $[-0.25,0.25]$. A relaxed $[-0.50,0.50]$ candidate is admitted only when the base-correction family is selected, the default correction is at the negative clamp, the relaxed correction has the same sign, and every public leave-one-out error is no larger, mean improvement exceeds one standard error of the relaxed-fold errors, and the maximum-fold error improves. Otherwise the default program is retained. The selector consumes only the materialized public observed-field fixture and source-record metadata, never private truth or held-out action targets. It runs after the action and selected-action measurement are frozen, so action decisions and all action metrics are inherited unchanged. A pure record-only replay and the official scorer agree on all reported blocks.
+
+Concretely, if $o_h$ is the $h$th observed field and $f_{c,-h}$ is the correction-parameter fit made without that field, the selected family is
+\begin{equation}
+\hat c=\arg\min_c\frac{1}{3}\sum_{h=1}^{3}\mathrm{RMSE}(f_{c,-h},o_h),
+\qquad
+\hat\theta=\operatorname{median}_{h=1}^{3}\theta_{\hat c,-h}.
+\end{equation}
+The final program uses $\hat\theta$ and the already frozen action. The relaxed candidate is retained only when the two error vectors have equal shape, $e^{05}_h\leq e^{25}_h+10^{-12}$ for every fold, $\operatorname{mean}(e^{25}-e^{05})$ exceeds the sample standard error of $e^{05}$, and $\max(e^{25})-\max(e^{05})>0$. This is an observed-fold safety heuristic and does not guarantee the hidden program endpoint. Source K/S fields and source-record parameters remain fixed while correction parameters are refit, so this is conditional LOO rather than a fully independent re-estimation of every program parameter.
+
+\subsection{EIG tie-break diagnostic}
+For a supplementary diagnostic, we estimate expected information gain with 256 iid Gaussian full-field Monte Carlo samples. Within $10^{-8}$ EIG ties, we apply the public K/S separation score as a secondary criterion, followed by the lowest action identifier. This tie-aware policy is evaluated on the same action bank and scorer. It is a diagnostic of action resolution, not an oracle policy.
+
+\subsection{Executable revision loop}
+The agent's output is parsed into an action, a scientific update, and an executable program. The harness checks pair validity and program validity independently. Evaluator-only annotation occurs after the action is frozen. The records contain `private\_truth\_used=false` for decision stages. The public selector consumes a fixture materialized by the evaluator-side harness. Reconstructing that fixture and computing held-out endpoint RMSE require evaluator data, while the saved selector replay itself does not open private arrays. This keeps the policy boundary explicit without claiming that the full endpoint scorer is portable from public artifacts alone.
+
+\section{Experimental Setup}
+The P0 evaluation fixes seed \texttt{20261225}, 48 test episodes, one Round-2 query, a public 12-action catalogue, and a frozen scorer. Paired intervals use 5,000 episode-level bootstrap resamples with the frozen scorer seed. The independent ungated Sol replication is the baseline. The E2E hard-gated Sol row tests end-to-end action selection. The standard-fusion and spatial-fusion rows apply post-measurement verifiers to the same frozen E2E records after measurement. Standard fusion is the baseline, multiplicative fusion is the first candidate, and the fixed-clamp cross-observation calibrator is transferred without retuning. The saturation-aware selective gate is evaluated on v3\_002, v3\_003, and the b1 compatibility block. The EIG and uncertainty rows are mechanism-selection diagnostics. Astra and Luna are controlled agent-family transfer rows that replay the same frozen E2E public policy without remote API calls. A v3\_002 post-decision hard gate is retained as a calibration/program control.
+
+\begin{table*}[t]
+\caption{P0 matrix. All v3\_003 rows use seed \texttt{20261225}, 48 episodes, one query, the public 12-action catalogue, and the frozen scorer. The final row is an earlier-split calibration/program control and reuses its old action sequence.}
+\label{tab:p0}
+\centering\tiny
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{0.18\textwidth}p{0.21\textwidth}rrrrrrrp{0.22\textwidth}}
+\toprule
+Row & Protocol / model status & Action RMSE & Paired FIXED--agent 95\% CI & Program RMSE & Falsification & Dist. revision (36 non-equiv.) & Eq. inconcl. (12) & Valid pair / program / action & Action distribution / fallback \\
+\midrule
+Sol independent ungated & \texttt{gpt-6.2-sol} / \texttt{gpt-6.2-sol-high}; full-agent multimodal, public-only ungated & 0.040538 & [0, 0] & 0.040577 & 0.7500 & 1.0000 & 0.0000 & 1.000 / 1.000 / 1.000 & C02: 48 (100\%); fallback 0 \\
+Sol E2E hard gate & \texttt{gpt-6.2-sol-high}; public K/S separation, $\tau=0.25$, predeclared fallback & 0.040502 & [-0.000352, 0.000396] & 0.078132 & 0.6458 & 0.8611 & 0.0833 & 1.000 / 1.000 / 1.000 & C04:15, C07:17, C08:8, C10:8; fallback 0 \\
+Sol E2E + verified fusion & Same E2E action policy; post-measurement public-fit verifier, $\alpha$ grid, $\lambda=0.5$ & 0.040502 & [-0.000352, 0.000415] & \textbf{0.037553} & 0.6458 & 0.8611 & 0.0833 & 1.000 / 1.000 / 1.000 & C04:15, C07:17, C08:8, C10:8; fallback 0 \\
+Sol E2E + multiplicative fusion & Same E2E action policy; fixed public multiplicative baseline, same $\alpha$ grid and $\lambda=0.5$ & 0.040502 & [-0.000352, 0.000415] & \textbf{0.036622} & 0.6458 & 0.8611 & 0.0833 & 1.000 / 1.000 / 1.000 & C04:15, C07:17, C08:8, C10:8; fallback 0 \\
+Sol E2E + selective calibration & Same E2E action policy; saturation-aware public-only gate with default clamp $[-0.25,0.25]$ & 0.040502 & [-0.000352, 0.000415] & \textbf{0.018859} & 0.6458 & 0.8611 & 0.0833 & 1.000 / 1.000 / 1.000 & same E2E actions; 2/48 switches \\
+Risk-aware verifier & Same E2E action policy; fixture-only candidate selection with fixed fit, complexity, and tail-risk score & 0.040502 & [-0.000352, 0.000415] & \textbf{0.035131} & 0.6458 & 0.8611 & 0.0833 & 1.000 / 1.000 / 1.000 & same E2E actions; fallback 0 \\
+Sol E2E + spatial-fit ablation & Same E2E action policy; additive public spatial weighting, same $\alpha$ grid and $\lambda=0.5$ & 0.040502 & [-0.000352, 0.000415] & 0.036917 & 0.6458 & 0.8611 & 0.0833 & 1.000 / 1.000 / 1.000 & C04:15, C07:17, C08:8, C10:8; fallback 0 \\
+Sol EIG tie-break & \texttt{sol\_eig\_tiebreak}; 256-sample public EIG with tie-break & 0.040408 & [0, 0.000388] & 0.041173 & 0.7500 & 1.0000 & 1.0000 & 1.000 / 1.000 / 1.000 & C01:3, C02:33, C03:1, C05:3, C08:1, C09:2, C10:1, C11:3, C12:1; fallback 0 \\
+Sol uncertainty gate & \texttt{Sol-high-controlled-public-policy}; normalized K/S surrogate, $\tau=0.25$ & 0.040538 & [0, 0] & 0.041173 & 0.6042 & 0.8056 & 1.0000 & 1.000 / 1.000 / 1.000 & C02: 48 (100\%); fallback 0 \\
+Astra E2E controlled agent-family & Controlled agent-family run; same frozen E2E policy and seed, no remote API call & 0.040502 & [-0.000352, 0.000415] & 0.078132 & 0.6458 & 0.8611 & 0.0833 & 1.000 / 1.000 / 1.000 & C04:15, C07:17, C08:8, C10:8; fallback 0 \\
+Luna E2E controlled agent-family & Controlled agent-family run; same frozen E2E policy and seed, no remote API call & 0.040502 & [-0.000352, 0.000415] & 0.078132 & 0.6458 & 0.8611 & 0.0833 & 1.000 / 1.000 / 1.000 & C04:15, C07:17, C08:8, C10:8; fallback 0 \\
+v3\_002 post-decision hard gate & Earlier frozen split; $\tau=0.25$ after measurement, old action sequence reused & 0.038191 & [-0.000072, 0.000805] & 0.033312 & 0.5000 & 0.6667 & 0.1667 & 1.000 / 1.000 / 1.000 & inherited C02:48; E2E fallback N/A \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\section{Results}
+\subsection{Action selection and executable quality}
+The independent ungated Sol replication collapses to C02 in all 48 episodes and ties FIXED exactly on action RMSE. The E2E gate spreads actions across C04, C07, C08, and C10, demonstrating that the gate changes the policy rather than simply replaying the baseline. However, the paired interval crosses zero. The action RMSE difference is therefore not evidence of action-value superiority.
+
+The E2E gate retains 1.000 pair validity and 1.000 program validity, so the action change does not break the execution interface. In these frozen rows, program RMSE is 0.040577 for the independent ungated run and 0.078132 for the E2E run. Because the run metadata also differ in model status and revision protocol, we treat this as an endpoint separation rather than a causal estimate of the action gate's effect.
+
+The standard verified-fusion step keeps the E2E action sequence fixed and changes only the post-measurement executable program. Fixed multiplicative fusion reaches 0.036622 on v3\_003 and 0.039936 on v3\_002. The saturation-aware selective gate lowers this to 0.018859 and 0.020188, respectively. In the b1 compatibility block it reaches 0.026661 versus 0.045399 for fixed multiplicative fusion. All verifier rows preserve the E2E action sequence and have valid pair/program/action rates of 1.0.
+
+Table~\ref{tab:selective_blocks} reports the two heterogeneous frozen splits together with the b1 compatibility check. Relative to fixed multiplicative fusion, the paired mean deltas are $-0.017762$, $-0.019748$, and $-0.018738$ for v3\_003, v3\_002, and b1. The corresponding bootstrap 95\% intervals are strictly negative. Against the fixed-clamp calibrator, strict improvement/tie/worsening counts are 2/46/0, 3/45/0, and 1/15/0. These sparse comparisons have upper CI endpoint zero and sign/permutation checks that do not establish statistical superiority over the fixed clamp.
+
+The uncertainty gate collapses to C02 and has the same action RMSE as the independent baseline. Its program RMSE is 0.041173. The EIG policy obtains 0.040408 action RMSE and 0.041173 program RMSE, but its score is dominated by ties. These rows are useful diagnostics of policy behavior and do not support a broad ranking of agents.
+
+\begin{table}[t]
+\caption{Saturation-aware selective calibration on two heterogeneous frozen splits and one b1 compatibility check. RMSE is program error. The action sequence is copied from the frozen source record.}
+\label{tab:selective_blocks}
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Block & $n$ & Fixed mult. & Fixed clamp & Selective & Switches & Validity \\
+\midrule
+v3\_002 & 48 & 0.039936 & 0.023792 & \textbf{0.020188} & 3 & 1/1/1 \\
+v3\_003 & 48 & 0.036622 & 0.021734 & \textbf{0.018859} & 2 & 1/1/1 \\
+b1 compatibility & 16 & 0.045399 & 0.031137 & \textbf{0.026661} & 1 & 1/1/1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Calibration and transfer rows}
+The E2E gate reaches 0.8611 official-scorer distinguishable revision accuracy over 36 non-equivalent episodes and 0.0833 equivalent inconclusive over 12 equivalent episodes. The independent ungated row reaches 1.0000 and 0.0000 on the same respective denominators. The earlier v3\_002 post-decision gate reaches 0.6667 official-scorer distinguishable revision accuracy and 0.1667 equivalent inconclusive, but it reuses the old C02 action sequence. It is therefore a calibration/program-output control rather than evidence that gate-driven action selection improved.
+
+Astra and Luna reproduce the E2E action distribution and metrics under controlled agent-family runs. These rows verify that the frozen policy can be transferred to the two agent-family labels used in the course workflow. They are not live remote Astra or Luna API experiments, and they should not be interpreted as deployment evidence.
+
+As a supporting cross-split audit, standard fusion on v3\_002 reaches 0.041631, multiplicative fusion reaches 0.039936, fixed-clamp calibration reaches 0.023792, and the selective gate reaches 0.020188. The v3\_002 and v3\_003 action and calibration values are not pooled because their splits and base action policies differ. All verifier rows have valid pair/program/action rates of 1.0 and preserve their base action sequences. The positive claim is limited to program-quality improvement under the fixed public fixture-only selective calibrator. The b1 block is a compatibility check and duplicates v3\_002 fixtures.
+
+
+\subsection{Method ablation}
+Table~\ref{tab:ablation} isolates failed weighting and robustness alternatives while keeping the action sequence, alpha grid, regularizer, and scorer fixed. The selective gate is evaluated separately because it changes only a bound-saturated subset. Among the fixed $\lambda=0.5$ weighting choices, multiplicative weighting is the lowest-RMSE choice on both frozen splits. The $\lambda=0.25$ spatial setting is slightly better on v3\_003 but transfers less well on v3\_002. The product expands as $1+2d+0.25m+0.5dm$, so its difference from the additive ablation is an interaction term that emphasizes pixels where disagreement and nominal magnitude are both high. This is an operational reliability heuristic, not a causal physical explanation.
+
+\begin{table}[t]
+\caption{Method ablation for the post-measurement verifier. Negative deltas improve over same-split standard fusion. The selective saturation gate is the proposed method. All rows preserve the frozen action sequence and have valid pair/program/action rates of 1.0.}
+\label{tab:ablation}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & $\lambda$ & v3\_003 RMSE & $\Delta$ & v3\_002 RMSE & $\Delta$ & Sign \\
+\midrule
+Standard full-field & 0.50 & 0.037553 & 0.000000 & 0.041631 & 0.000000 & -- \\
+Disagreement-only & 0.50 & 0.036809 & -0.000744 & 0.040247 & -0.001384 & $\downarrow/\downarrow$ \\
+Nominal-only & 0.50 & 0.036863 & -0.000691 & 0.040787 & -0.000844 & $\downarrow/\downarrow$ \\
+\textbf{Selective saturation gate (proposed)} & fixed & \textbf{0.018859} & \textbf{-0.018694} & \textbf{0.020188} & \textbf{-0.021443} & $\downarrow/\downarrow$ \\
+Risk-aware ensemble & fixed & \textbf{0.035131} & \textbf{-0.002422} & \textbf{0.038819} & \textbf{-0.002812} & $\downarrow/\downarrow$ \\
+\textbf{Multiplicative} & 0.50 & \textbf{0.036622} & \textbf{-0.000932} & \textbf{0.039936} & \textbf{-0.001695} & $\downarrow/\downarrow$ \\
+Additive spatial & 0.50 & 0.036917 & -0.000637 & 0.040226 & -0.001406 & $\downarrow/\downarrow$ \\
+Spatial weighting & 0.25 & 0.036214 & -0.001339 & 0.040298 & -0.001333 & $\downarrow/\downarrow$ \\
+Spatial weighting & 0.75 & 0.038582 & +0.001029 & 0.042667 & +0.001036 & $\uparrow/\uparrow$ \\
+Median field & 0.50 & 0.037618 & +0.000065 & 0.041971 & +0.000340 & $\uparrow/\uparrow$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Interaction, Huber, median, trimmed, spatial, ensemble, and family-stacking variants did not improve the selective gate on all blocks. Strict dominance and saturation diagnostics selected the same 3/2/1 episodes, while threshold sweeps produced identical choices. These robustness ablations support the interpretation that the gain comes from detecting a bound-saturated correction, not from tuning a free threshold.
+
+\section{EIG Tie-Aware Diagnostic}
+EIG is a shared supplementary diagnostic computed once from the frozen public action bank and scorer. The mean minimum-action tie count is 11.4167 of 12 and the unique-best action rate is 0.0000. The EIG minimum-tied rate is 0.9792 and the DISAGREEMENT minimum-tied rate is 0.9375. Mean EIG rank is 1.1875, compared with 1.5833 for DISAGREEMENT.
+
+The EIG policy audit reports a mean EIG tie-set size of 6.9792. The K/S separation tie-break is used in 29 of 48 episodes. The selected action belongs to both the EIG tie set and the maximum-separation set in 48 of 48 episodes. Its paired interval is [0, 0.00038764] with 47 paired ties. These results show that the action scorer has low resolution under the current catalogue. The EIG diagnostic should therefore be reported as tie-aware analysis, not as an oracle comparison.
+
+\section{Discussion}
+The P0 evidence supports a narrow systems conclusion. Public evidence gating is implementable within the multimodal scientific loop, can alter the selected measurement, and can preserve the executable interface. The same experiment does not establish that the altered actions have higher held-out value. The paired interval crosses zero, and the program endpoint moves in the opposite direction.
+
+This distinction matters for claims about scientific agents. An action policy can be useful for exploration even when it does not improve a low-resolution scorer. A post-measurement verifier can lower mean program error without changing action selection. The saturation-aware gate is more conservative than always relaxing the correction bound: it changes only a few episodes and does not worsen the held-out program endpoint in these blocks. This gain is confined to executable-program quality. A multimodal agent benchmark should therefore expose action, calibration, and execution endpoints separately. PhysExplore contributes a small, auditable testbed and an endpoint-specific selective calibration method rather than a claim of autonomous laboratory science.
+
+\section{Limitations and Scope}
+The benchmark is a controlled simulator rather than a physical laboratory. The catalogue is researcher-specified, so autonomous experiment design is bounded by the public menu. The evaluation has one query, one independent seed, and 48 test episodes. Action utility is low resolution because many actions tie under the scorer. The gate uses only three observed fields, and b1 repeats 16 v3\_002 fixture rows. Most episode differences are exact ties, so the selective improvement is sparse and its per-block comparison with the fixed clamp is not a statistically significant margin. The one-SE rule is a heuristic based on three folds and has no coverage guarantee. Source-record parameters and observation-index designs differ between v3\_002 and v3\_003, so these are heterogeneous transfer artifacts rather than same-protocol replications. More independent episodes, validation fields, and untouched method-selection splits are needed before deployment claims. Astra and Luna are controlled agent-family runs, not remote API experiments.
+
+\section{Reproducibility and Data Boundary}
+The headline numbers are transcribed from the frozen split audits and the selective-gate records. The public delivery archive excludes private evaluator arrays. The selector replay package verifies the public fixture-only decisions and switch counts from a clean directory. Recomputing held-out program RMSE, action intervals, and official endpoint metrics still requires the evaluator-side scorer and private arrays. The v3\_003 decision records retain \texttt{private\_truth\_used=false}; action decisions are frozen before evaluator annotation. The b1 block reuses the v3\_002 seed and is a compatibility check, not an independent replication. This distinction separates replayable policy behavior from evaluator-only endpoint scoring.
+
+\section{Conclusion}
+PhysExplore implements an auditable multimodal scientific loop in which a public evidence gate chooses one measurement and produces an executable revision. On the frozen P0 protocol, hard gating changes actions and preserves validity. The official scorer gives the ungated row 1.0000 distinguishable revision accuracy and the E2E-derived rows 0.8611 over 36 non-equivalent episodes, with equivalent inconclusive rates of 0.0000 and 0.0833 over 12 equivalent episodes. Fixed multiplicative fusion reaches program RMSE 0.036622 on v3\_003. Saturation-aware selective calibration reduces this to 0.018859 and reaches 0.020188 on v3\_002 and 0.026661 on b1, with 1.0 validity and unchanged actions. The fixed-clamp baselines are 0.021734, 0.023792, and 0.031137. The evidence does not establish improved action value. The bounded claim is endpoint-specific and concerns lower mean executable-program error than fixed multiplicative fusion on two heterogeneous frozen splits plus a b1 compatibility check. The selective-vs-fixed-clamp comparison is sparse and does not support a significance claim.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{settles2009} B. Settles. \emph{Active Learning Literature Survey}. Computer Sciences Technical Report 1648, University of Wisconsin--Madison, 2009. \url{https://minds.wisc.edu/items/37538f44-36ae-413e-8967-e6c831e17a8e}.
+\bibitem{lindley1956} D. V. Lindley. On a measure of the information provided by an experiment. \emph{The Annals of Mathematical Statistics}, 27(4):986--1005, 1956. \url{https://doi.org/10.1214/aoms/1177728069}.
+\bibitem{lu2024} Chris Lu, Cong Lu, Robert Tjarko Lange, Jakob Foerster, Jeff Clune, and David Ha. The AI Scientist: Towards fully automated open-ended scientific discovery. arXiv:2408.06292, 2024. \url{https://arxiv.org/abs/2408.06292}.
+\bibitem{tang2024} Alireza Ghafarollahi and Markus J. Buehler. SciAgents: Automating scientific discovery through multi-agent intelligent graph reasoning. arXiv:2409.05556, 2024. \url{https://arxiv.org/abs/2409.05556}.
+\bibitem{ma2024} Y. Ma, Z. Gou, J. Hao, et al. SciAgent: Tool-augmented language models for scientific reasoning. arXiv:2402.11451, 2024. \url{https://arxiv.org/abs/2402.11451}.
+\bibitem{mackay1992}
+D. J. C. MacKay. Information-based objective functions for active data selection. \emph{Neural Computation}, 4(4):590--604, 1992. \url{https://doi.org/10.1162/neco.1992.4.4.590}.
+
+\bibitem{chaloner1995}
+K. Chaloner and I. Verdinelli. Bayesian experimental design: A review. \emph{Statistical Science}, 10(3):273--304, 1995. \url{https://doi.org/10.1214/ss/1177009939}.
+
+\bibitem{cohn1994}
+D. A. Cohn, L. Atlas, and R. E. Ladner. Improving generalization with active learning. \emph{Machine Learning}, 15:201--221, 1994. \url{https://doi.org/10.1007/BF00993277}.
+
+\bibitem{geifman2017}
+Y. Geifman and R. El-Yaniv. Selective classification for deep neural networks. arXiv:1705.08500, 2017. \url{https://arxiv.org/abs/1705.08500}.
+
+\bibitem{geifman2019}
+Y. Geifman and R. El-Yaniv. SelectiveNet: A deep neural network with an integrated reject option. arXiv:1901.09192, 2019. \url{https://arxiv.org/abs/1901.09192}.
+
+\bibitem{guo2017}
+C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger. On calibration of modern neural networks. arXiv:1706.04599, 2017. \url{https://arxiv.org/abs/1706.04599}.
+
+\bibitem{kuleshov2018}
+V. Kuleshov, N. Fenner, and S. Ermon. Accurate uncertainties for deep learning using calibrated regression. arXiv:1807.00263, 2018. \url{https://arxiv.org/abs/1807.00263}.
+
+\bibitem{angelopoulos2023}
+A. N. Angelopoulos and S. Bates. A gentle introduction to conformal prediction and distribution-free uncertainty quantification. \emph{Foundations and Trends in Machine Learning}, 16(4):494--591, 2023. \url{https://doi.org/10.1561/2200000101}. Also available at \url{https://arxiv.org/abs/2107.07511}.
+
+\bibitem{bates2021}
+S. Bates, A. N. Angelopoulos, L. Lei, J. Malik, and M. I. Jordan. Distribution-free, risk-controlling prediction sets. \emph{Journal of the ACM}, 68(5), 2021. \url{https://arxiv.org/abs/2101.02703}.
+
+\bibitem{angelopoulos2022}
+A. N. Angelopoulos, S. Bates, A. Fisch, L. Lei, and T. Schuster. Conformal risk control. arXiv:2208.02814, 2022. \url{https://arxiv.org/abs/2208.02814}.
+
+\bibitem{bates1969}
+J. M. Bates and C. W. J. Granger. The combination of forecasts. \emph{Journal of the Operational Research Society}, 20(4):451--468, 1969. \url{https://doi.org/10.1057/jors.1969.103}.
+
+\bibitem{wolpert1992}
+D. H. Wolpert. Stacked generalization. \emph{Neural Networks}, 5(2):241--259, 1992. \url{https://doi.org/10.1016/S0893-6080(05)80023-1}.
+
+\bibitem{lakshminarayanan2017}
+B. Lakshminarayanan, A. Pritzel, and C. Blundell. Simple and scalable predictive uncertainty estimation using deep ensembles. arXiv:1612.01474, 2017. \url{https://arxiv.org/abs/1612.01474}.
+
+\bibitem{ovadia2019}
+Y. Ovadia, E. Fertig, J. Ren, Z. Nado, D. Sculley, S. Nowozin, J. V. Dillon, B. Lakshminarayanan, and J. Snoek. Can you trust your model's uncertainty? Evaluating predictive uncertainty under dataset shift. arXiv:1906.02530, 2019. \url{https://arxiv.org/abs/1906.02530}.
+
+\bibitem{monperrus2018}
+M. Monperrus. Automatic software repair: A bibliography. \emph{ACM Computing Surveys}, 51(1), 2018. \url{https://doi.org/10.1145/3105906}. Also available at \url{https://arxiv.org/abs/1807.00515}.
+
+\bibitem{martinez2019}
+M. Martinez and M. Monperrus. Astor: Exploring the design space of generate-and-validate program repair beyond GenProg. \emph{Journal of Systems and Software}, 151:65--80, 2019. \url{https://doi.org/10.1016/j.jss.2019.01.069}.
+\end{thebibliography}
+
+\end{document}
+
+
+
+
+
+
+
+
+
+
+

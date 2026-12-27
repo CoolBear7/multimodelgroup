@@ -1,0 +1,118 @@
+{
+  "version": "v3_003",
+  "seed": 20261225,
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "platform": "Linux-5.15.0-94-generic-x86_64-with-glibc2.35",
+  "grid": 28,
+  "initial_actions": [
+    [
+      10,
+      10,
+      160
+    ],
+    [
+      17,
+      17,
+      160
+    ]
+  ],
+  "candidate_actions": [
+    [
+      10,
+      10,
+      70
+    ],
+    [
+      17,
+      17,
+      90
+    ],
+    [
+      6,
+      21,
+      160
+    ],
+    [
+      21,
+      6,
+      160
+    ],
+    [
+      6,
+      21,
+      90
+    ],
+    [
+      21,
+      6,
+      235
+    ],
+    [
+      4,
+      4,
+      160
+    ],
+    [
+      23,
+      23,
+      235
+    ],
+    [
+      4,
+      23,
+      160
+    ],
+    [
+      23,
+      4,
+      160
+    ],
+    [
+      14,
+      2,
+      235
+    ],
+    [
+      2,
+      14,
+      90
+    ]
+  ],
+  "heldout_actions": [
+    [
+      14,
+      14,
+      70
+    ],
+    [
+      7,
+      20,
+      235
+    ],
+    [
+      20,
+      7,
+      90
+    ],
+    [
+      2,
+      25,
+      160
+    ]
+  ],
+  "dev_episodes": 24,
+  "test_episodes": 48,
+  "query_budget": 1,
+  "agent_visible": [
+    "public/protocol.md",
+    "public/plate.py",
+    "public/episodes/*/task.json",
+    "public/episodes/*/observations.txt",
+    "public/episodes/*/observations.png"
+  ],
+  "agent_hidden": [
+    "private/*.npz",
+    "src/hidden_physics.py",
+    "src/score.py"
+  ]
+}

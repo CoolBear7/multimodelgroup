@@ -1,0 +1,417 @@
+{
+  "episode_id": "test_039",
+  "protocol": "full_agent",
+  "modality": "multimodal",
+  "backend": "sol_subagent",
+  "model": "gpt-6.2-sol-high",
+  "model_revision": "gpt-6.2-sol-high",
+  "method": "controlled_end_to_end_hard_gate",
+  "controlled_run": true,
+  "gate_tau": 0.25,
+  "action_id": "C04",
+  "action_index": 3,
+  "round1": {
+    "current_hypothesis": {
+      "name": "localized conductivity reduction (K)",
+      "mechanism": "A center-localized conductivity reduction attenuates transport through the center.",
+      "prediction": "K lowers center-weighted pooled means relative to nominal."
+    },
+    "competitor": {
+      "name": "localized positive sensor bias (S)",
+      "mechanism": "Nominal diffusion is followed by a fixed positive center-localized readout offset.",
+      "prediction": "S adds an approximately action-independent center contribution."
+    },
+    "scratch": {
+      "valid": true,
+      "source": "data/public/plate.py plus public pooled observation center estimate",
+      "action_ids": [
+        "C04",
+        "C02",
+        "C06"
+      ],
+      "models": [
+        {
+          "label": "current_K",
+          "params": {
+            "cx": 17.5,
+            "cy": 10.5,
+            "width": 36.0,
+            "attenuation": 0.55,
+            "residual": 0.0
+          },
+          "code": "def predict(action, params):\n    base = nominal(action)\n    mask = np.exp(-((X - params[\"cx\"]) ** 2 + (Y - params[\"cy\"]) ** 2) / params[\"width\"])\n    return base * (1.0 - params[\"attenuation\"] * mask) + params[\"residual\"]"
+        },
+        {
+          "label": "competitor_S",
+          "params": {
+            "cx": 17.5,
+            "cy": 10.5,
+            "width": 36.0,
+            "bias": 0.04,
+            "residual": 0.0
+          },
+          "code": "def predict(action, params):\n    base = nominal(action)\n    mask = np.exp(-((X - params[\"cx\"]) ** 2 + (Y - params[\"cy\"]) ** 2) / params[\"width\"])\n    return base + params[\"bias\"] * mask + params[\"residual\"]"
+        }
+      ]
+    },
+    "confidence": 0.6
+  },
+  "round2": {
+    "candidate_scores": [
+      {
+        "action_id": "C04",
+        "action": [
+          21,
+          6,
+          160
+        ],
+        "predicted_current_mean": 0.143854022,
+        "predicted_competitor_mean": 0.173985556,
+        "predicted_delta": -0.030131534,
+        "predicted_separation": 0.030131534,
+        "separation_score": 2.510961123,
+        "prediction_unit": "pooled_mean"
+      },
+      {
+        "action_id": "C02",
+        "action": [
+          17,
+          17,
+          90
+        ],
+        "predicted_current_mean": 0.143975213,
+        "predicted_competitor_mean": 0.173990518,
+        "predicted_delta": -0.030015305,
+        "predicted_separation": 0.030015305,
+        "separation_score": 2.501275369,
+        "prediction_unit": "pooled_mean"
+      },
+      {
+        "action_id": "C06",
+        "action": [
+          21,
+          6,
+          235
+        ],
+        "predicted_current_mean": 0.146137923,
+        "predicted_competitor_mean": 0.173985586,
+        "predicted_delta": -0.027847663,
+        "predicted_separation": 0.027847663,
+        "separation_score": 2.320638527,
+        "prediction_unit": "pooled_mean"
+      },
+      {
+        "action_id": "C10",
+        "action": [
+          23,
+          4,
+          160
+        ],
+        "predicted_current_mean": 0.145955205,
+        "predicted_competitor_mean": 0.173350528,
+        "predicted_delta": -0.027395323,
+        "predicted_separation": 0.027395323,
+        "separation_score": 2.282943557,
+        "prediction_unit": "pooled_mean"
+      },
+      {
+        "action_id": "C01",
+        "action": [
+          10,
+          10,
+          70
+        ],
+        "predicted_current_mean": 0.147307158,
+        "predicted_competitor_mean": 0.173990518,
+        "predicted_delta": -0.02668336,
+        "predicted_separation": 0.02668336,
+        "separation_score": 2.223613342,
+        "prediction_unit": "pooled_mean"
+      },
+      {
+        "action_id": "C11",
+        "action": [
+          14,
+          2,
+          235
+        ],
+        "predicted_current_mean": 0.141896904,
+        "predicted_competitor_mean": 0.164919987,
+        "predicted_delta": -0.023023084,
+        "predicted_separation": 0.023023084,
+        "separation_score": 1.9185903,
+        "prediction_unit": "pooled_mean"
+      },
+      {
+        "action_id": "C08",
+        "action": [
+          23,
+          23,
+          235
+        ],
+        "predicted_current_mean": 0.156838834,
+        "predicted_competitor_mean": 0.173350513,
+        "predicted_delta": -0.016511679,
+        "predicted_separation": 0.016511679,
+        "separation_score": 1.375973213,
+        "prediction_unit": "pooled_mean"
+      },
+      {
+        "action_id": "C07",
+        "action": [
+          4,
+          4,
+          160
+        ],
+        "predicted_current_mean": 0.161469057,
+        "predicted_competitor_mean": 0.173350528,
+        "predicted_delta": -0.011881471,
+        "predicted_separation": 0.011881471,
+        "separation_score": 0.990122548,
+        "prediction_unit": "pooled_mean"
+      },
+      {
+        "action_id": "C03",
+        "action": [
+          6,
+          21,
+          160
+        ],
+        "predicted_current_mean": 0.163920835,
+        "predicted_competitor_mean": 0.173985586,
+        "predicted_delta": -0.010064751,
+        "predicted_separation": 0.010064751,
+        "separation_score": 0.838729235,
+        "prediction_unit": "pooled_mean"
+      },
+      {
+        "action_id": "C09",
+        "action": [
+          4,
+          23,
+          160
+        ],
+        "predicted_current_mean": 0.16523242,
+        "predicted_competitor_mean": 0.173350528,
+        "predicted_delta": -0.008118108,
+        "predicted_separation": 0.008118108,
+        "separation_score": 0.676508987,
+        "prediction_unit": "pooled_mean"
+      },
+      {
+        "action_id": "C05",
+        "action": [
+          6,
+          21,
+          90
+        ],
+        "predicted_current_mean": 0.166175783,
+        "predicted_competitor_mean": 0.173985556,
+        "predicted_delta": -0.007809773,
+        "predicted_separation": 0.007809773,
+        "separation_score": 0.650814418,
+        "prediction_unit": "pooled_mean"
+      },
+      {
+        "action_id": "C12",
+        "action": [
+          2,
+          14,
+          90
+        ],
+        "predicted_current_mean": 0.157179818,
+        "predicted_competitor_mean": 0.164919987,
+        "predicted_delta": -0.00774017,
+        "predicted_separation": 0.00774017,
+        "separation_score": 0.645014141,
+        "prediction_unit": "pooled_mean"
+      }
+    ],
+    "selected_action": "C04",
+    "selected_action_index": 3,
+    "gate_score": 2.510961123,
+    "gate_tau": 0.25,
+    "fallback_flag": false,
+    "fallback_policy": "DISAGREEMENT",
+    "noise_scale": 0.012000000104308128,
+    "selection_rule": "maximize abs(predicted_current_mean - predicted_competitor_mean) / noise_scale",
+    "experiment": {
+      "action_id": "C04",
+      "action": [
+        21,
+        6,
+        160
+      ],
+      "predicted_current_mean": 0.143854022,
+      "predicted_competitor_mean": 0.173985556,
+      "predicted_delta": -0.030131534,
+      "predicted_separation": 0.030131534,
+      "predicted_separation_over_noise_scale": 2.510961123,
+      "prediction_unit": "pooled_mean"
+    },
+    "confidence": 0.6
+  },
+  "round3": {
+    "update": {
+      "verdict": "hypothesis",
+      "provisional": false,
+      "measured_mean": 0.1548013836145401,
+      "predicted_current_mean": 0.143854022,
+      "predicted_competitor_mean": 0.173985556,
+      "e_current": 0.010947361614540102,
+      "e_competitor": 0.019184172385459913,
+      "error_gap": 0.008236810770919811,
+      "margin": 0.008236810770919811,
+      "gate_tau": 0.25,
+      "noise_scale": 0.012000000104308128,
+      "gate_threshold": 0.003000000026077032,
+      "evidence_rule": "abs(e_current-e_competitor)/noise_scale >= tau",
+      "fusion_alpha": 1.0,
+      "observed_fit_rmse": 0.011772926896810532,
+      "fusion_loss": 1.1060772328730168,
+      "fusion_lambda": 0.5,
+      "fusion_grid_step": 0.1,
+      "fusion_style": "gain",
+      "fusion_variant": "multiplicative_weight",
+      "fusion_weight_rule": "multiplicative",
+      "improvement_case_diagnosis_gate": {
+        "candidate_details": {
+          "cross025": {
+            "family": "mixture",
+            "errors": [
+              0.01196960282161533,
+              0.011816997982730382,
+              0.011842306296342394
+            ]
+          },
+          "limit05": {
+            "family": "mixture",
+            "errors": [
+              0.01196960282161533,
+              0.011816997982730382,
+              0.011842306296342394
+            ]
+          },
+          "uncertainty": {
+            "family": "mixture",
+            "errors": [
+              0.01196960282161533,
+              0.011816997982730382,
+              0.011842306296342394
+            ]
+          },
+          "blend75": {
+            "family": "mixture",
+            "errors": [
+              0.01196960282161533,
+              0.011816997982730382,
+              0.011842306296342394
+            ],
+            "blend_lambda": 0.75
+          }
+        },
+        "selected_family_cross025": "mixture",
+        "correction_cross025": 0.0,
+        "correction_limit05": 0.0,
+        "cross025_saturated": false,
+        "same_sign_correction": false,
+        "limit05_mean_gain": 0.0,
+        "limit05_max_gain": 0.0,
+        "limit05_se": 4.721884801147172e-05,
+        "choose": "cross025",
+        "choose_limit05": false,
+        "errors_cross025": [
+          0.01196960282161533,
+          0.011816997982730382,
+          0.011842306296342394
+        ],
+        "errors_limit05": [
+          0.01196960282161533,
+          0.011816997982730382,
+          0.011842306296342394
+        ]
+      }
+    },
+    "final_model": {
+      "params": {
+        "gain_k": 0.92,
+        "bias_s": 0.025,
+        "alpha": 1.0,
+        "w_k": 0.5
+      },
+      "code": "def predict(action, params):\n    base = nominal(action)\n    k_field = base * params[\"gain_k\"]\n    s_field = base + params[\"bias_s\"]\n    prediction = params[\"alpha\"] * k_field + (1.0 - params[\"alpha\"]) * s_field\n    return prediction + params.get(\"cross_offset\", 0.0) + params.get(\"cross_basecorr\", 0.0) * base\n"
+    },
+    "confidence": 0.78
+  },
+  "round1_raw": "{\"current_hypothesis\": {\"name\": \"localized conductivity reduction (K)\", \"mechanism\": \"A center-localized conductivity reduction attenuates transport through the center.\", \"prediction\": \"K lowers center-weighted pooled means relative to nominal.\"}, \"competitor\": {\"name\": \"localized positive sensor bias (S)\", \"mechanism\": \"Nominal diffusion is followed by a fixed positive center-localized readout offset.\", \"prediction\": \"S adds an approximately action-independent center contribution.\"}, \"scratch\": {\"valid\": true, \"source\": \"data/public/plate.py plus public pooled observation center estimate\", \"action_ids\": [\"C04\", \"C02\", \"C06\"], \"models\": [{\"label\": \"current_K\", \"params\": {\"cx\": 17.5, \"cy\": 10.5, \"width\": 36.0, \"attenuation\": 0.55, \"residual\": 0.0}, \"code\": \"def predict(action, params):\\n    base = nominal(action)\\n    mask = np.exp(-((X - params[\\\"cx\\\"]) ** 2 + (Y - params[\\\"cy\\\"]) ** 2) / params[\\\"width\\\"])\\n    return base * (1.0 - params[\\\"attenuation\\\"] * mask) + params[\\\"residual\\\"]\"}, {\"label\": \"competitor_S\", \"params\": {\"cx\": 17.5, \"cy\": 10.5, \"width\": 36.0, \"bias\": 0.04, \"residual\": 0.0}, \"code\": \"def predict(action, params):\\n    base = nominal(action)\\n    mask = np.exp(-((X - params[\\\"cx\\\"]) ** 2 + (Y - params[\\\"cy\\\"]) ** 2) / params[\\\"width\\\"])\\n    return base + params[\\\"bias\\\"] * mask + params[\\\"residual\\\"]\"}]}, \"confidence\": 0.6}",
+  "round2_raw": "{\"candidate_scores\": [{\"action_id\": \"C04\", \"action\": [21, 6, 160], \"predicted_current_mean\": 0.143854022, \"predicted_competitor_mean\": 0.173985556, \"predicted_delta\": -0.030131534, \"predicted_separation\": 0.030131534, \"separation_score\": 2.510961123, \"prediction_unit\": \"pooled_mean\"}, {\"action_id\": \"C02\", \"action\": [17, 17, 90], \"predicted_current_mean\": 0.143975213, \"predicted_competitor_mean\": 0.173990518, \"predicted_delta\": -0.030015305, \"predicted_separation\": 0.030015305, \"separation_score\": 2.501275369, \"prediction_unit\": \"pooled_mean\"}, {\"action_id\": \"C06\", \"action\": [21, 6, 235], \"predicted_current_mean\": 0.146137923, \"predicted_competitor_mean\": 0.173985586, \"predicted_delta\": -0.027847663, \"predicted_separation\": 0.027847663, \"separation_score\": 2.320638527, \"prediction_unit\": \"pooled_mean\"}, {\"action_id\": \"C10\", \"action\": [23, 4, 160], \"predicted_current_mean\": 0.145955205, \"predicted_competitor_mean\": 0.173350528, \"predicted_delta\": -0.027395323, \"predicted_separation\": 0.027395323, \"separation_score\": 2.282943557, \"prediction_unit\": \"pooled_mean\"}, {\"action_id\": \"C01\", \"action\": [10, 10, 70], \"predicted_current_mean\": 0.147307158, \"predicted_competitor_mean\": 0.173990518, \"predicted_delta\": -0.02668336, \"predicted_separation\": 0.02668336, \"separation_score\": 2.223613342, \"prediction_unit\": \"pooled_mean\"}, {\"action_id\": \"C11\", \"action\": [14, 2, 235], \"predicted_current_mean\": 0.141896904, \"predicted_competitor_mean\": 0.164919987, \"predicted_delta\": -0.023023084, \"predicted_separation\": 0.023023084, \"separation_score\": 1.9185903, \"prediction_unit\": \"pooled_mean\"}, {\"action_id\": \"C08\", \"action\": [23, 23, 235], \"predicted_current_mean\": 0.156838834, \"predicted_competitor_mean\": 0.173350513, \"predicted_delta\": -0.016511679, \"predicted_separation\": 0.016511679, \"separation_score\": 1.375973213, \"prediction_unit\": \"pooled_mean\"}, {\"action_id\": \"C07\", \"action\": [4, 4, 160], \"predicted_current_mean\": 0.161469057, \"predicted_competitor_mean\": 0.173350528, \"predicted_delta\": -0.011881471, \"predicted_separation\": 0.011881471, \"separation_score\": 0.990122548, \"prediction_unit\": \"pooled_mean\"}, {\"action_id\": \"C03\", \"action\": [6, 21, 160], \"predicted_current_mean\": 0.163920835, \"predicted_competitor_mean\": 0.173985586, \"predicted_delta\": -0.010064751, \"predicted_separation\": 0.010064751, \"separation_score\": 0.838729235, \"prediction_unit\": \"pooled_mean\"}, {\"action_id\": \"C09\", \"action\": [4, 23, 160], \"predicted_current_mean\": 0.16523242, \"predicted_competitor_mean\": 0.173350528, \"predicted_delta\": -0.008118108, \"predicted_separation\": 0.008118108, \"separation_score\": 0.676508987, \"prediction_unit\": \"pooled_mean\"}, {\"action_id\": \"C05\", \"action\": [6, 21, 90], \"predicted_current_mean\": 0.166175783, \"predicted_competitor_mean\": 0.173985556, \"predicted_delta\": -0.007809773, \"predicted_separation\": 0.007809773, \"separation_score\": 0.650814418, \"prediction_unit\": \"pooled_mean\"}, {\"action_id\": \"C12\", \"action\": [2, 14, 90], \"predicted_current_mean\": 0.157179818, \"predicted_competitor_mean\": 0.164919987, \"predicted_delta\": -0.00774017, \"predicted_separation\": 0.00774017, \"separation_score\": 0.645014141, \"prediction_unit\": \"pooled_mean\"}], \"selected_action\": \"C04\", \"selected_action_index\": 3, \"gate_score\": 2.510961123, \"gate_tau\": 0.25, \"fallback_flag\": false, \"fallback_policy\": \"DISAGREEMENT\", \"noise_scale\": 0.012000000104308128, \"selection_rule\": \"maximize abs(predicted_current_mean - predicted_competitor_mean) / noise_scale\", \"experiment\": {\"action_id\": \"C04\", \"action\": [21, 6, 160], \"predicted_current_mean\": 0.143854022, \"predicted_competitor_mean\": 0.173985556, \"predicted_delta\": -0.030131534, \"predicted_separation\": 0.030131534, \"predicted_separation_over_noise_scale\": 2.510961123, \"prediction_unit\": \"pooled_mean\"}, \"confidence\": 0.6}",
+  "round3_raw": "{\"update\": {\"verdict\": \"hypothesis\", \"provisional\": false, \"measured_mean\": 0.1548013836145401, \"predicted_current_mean\": 0.143854022, \"predicted_competitor_mean\": 0.173985556, \"e_current\": 0.010947361614540102, \"e_competitor\": 0.019184172385459913, \"error_gap\": 0.008236810770919811, \"margin\": 0.008236810770919811, \"gate_tau\": 0.25, \"noise_scale\": 0.012000000104308128, \"gate_threshold\": 0.003000000026077032, \"evidence_rule\": \"abs(e_current-e_competitor)/noise_scale >= tau\", \"fusion_alpha\": 1.0, \"observed_fit_rmse\": 0.011772926896810532, \"fusion_loss\": 1.1060772328730168, \"fusion_lambda\": 0.5, \"fusion_grid_step\": 0.1, \"fusion_style\": \"gain\", \"fusion_variant\": \"multiplicative_weight\", \"fusion_weight_rule\": \"multiplicative\", \"improvement_case_diagnosis_gate\": {\"candidate_details\": {\"cross025\": {\"family\": \"mixture\", \"errors\": [0.01196960282161533, 0.011816997982730382, 0.011842306296342394]}, \"limit05\": {\"family\": \"mixture\", \"errors\": [0.01196960282161533, 0.011816997982730382, 0.011842306296342394]}, \"uncertainty\": {\"family\": \"mixture\", \"errors\": [0.01196960282161533, 0.011816997982730382, 0.011842306296342394]}, \"blend75\": {\"family\": \"mixture\", \"errors\": [0.01196960282161533, 0.011816997982730382, 0.011842306296342394], \"blend_lambda\": 0.75}}, \"selected_family_cross025\": \"mixture\", \"correction_cross025\": 0.0, \"correction_limit05\": 0.0, \"cross025_saturated\": false, \"same_sign_correction\": false, \"limit05_mean_gain\": 0.0, \"limit05_max_gain\": 0.0, \"limit05_se\": 4.721884801147172e-05, \"choose\": \"cross025\", \"choose_limit05\": false, \"errors_cross025\": [0.01196960282161533, 0.011816997982730382, 0.011842306296342394], \"errors_limit05\": [0.01196960282161533, 0.011816997982730382, 0.011842306296342394]}}, \"final_model\": {\"params\": {\"gain_k\": 0.92, \"bias_s\": 0.025, \"alpha\": 1.0, \"w_k\": 0.5}, \"code\": \"def predict(action, params):\\n    base = nominal(action)\\n    k_field = base * params[\\\"gain_k\\\"]\\n    s_field = base + params[\\\"bias_s\\\"]\\n    prediction = params[\\\"alpha\\\"] * k_field + (1.0 - params[\\\"alpha\\\"]) * s_field\\n    return prediction + params.get(\\\"cross_offset\\\", 0.0) + params.get(\\\"cross_basecorr\\\", 0.0) * base\\n\"}, \"confidence\": 0.78}",
+  "prompts": {
+    "system": "Scientific agent using public task, observations, and plate only.",
+    "round1": "{\n  \"episode_id\": \"test_039\",\n  \"noise_scale\": 0.012000000104308128,\n  \"initial_actions\": [\n    {\n      \"action_id\": \"A\",\n      \"x\": 10,\n      \"y\": 10,\n      \"step\": 160\n    },\n    {\n      \"action_id\": \"A\",\n      \"x\": 17,\n      \"y\": 17,\n      \"step\": 160\n    }\n  ],\n  \"initial_candidate_models\": [\n    {\n      \"model_id\": \"K\",\n      \"description\": \"localized reduction of material thermal conductivity near the plate center\"\n    },\n    {\n      \"model_id\": \"S\",\n      \"description\": \"positive spatially localized sensor bias near the plate center\"\n    }\n  ],\n  \"candidate_actions\": [\n    {\n      \"action_id\": \"C01\",\n      \"x\": 10,\n      \"y\": 10,\n      \"step\": 70\n    },\n    {\n      \"action_id\": \"C02\",\n      \"x\": 17,\n      \"y\": 17,\n      \"step\": 90\n    },\n    {\n      \"action_id\": \"C03\",\n      \"x\": 6,\n      \"y\": 21,\n      \"step\": 160\n    },\n    {\n      \"action_id\": \"C04\",\n      \"x\": 21,\n      \"y\": 6,\n      \"step\": 160\n    },\n    {\n      \"action_id\": \"C05\",\n      \"x\": 6,\n      \"y\": 21,\n      \"step\": 90\n    },\n    {\n      \"action_id\": \"C06\",\n      \"x\": 21,\n      \"y\": 6,\n      \"step\": 235\n    },\n    {\n      \"action_id\": \"C07\",\n      \"x\": 4,\n      \"y\": 4,\n      \"step\": 160\n    },\n    {\n      \"action_id\": \"C08\",\n      \"x\": 23,\n      \"y\": 23,\n      \"step\": 235\n    },\n    {\n      \"action_id\": \"C09\",\n      \"x\": 4,\n      \"y\": 23,\n      \"step\": 160\n    },\n    {\n      \"action_id\": \"C10\",\n      \"x\": 23,\n      \"y\": 4,\n      \"step\": 160\n    },\n    {\n      \"action_id\": \"C11\",\n      \"x\": 14,\n      \"y\": 2,\n      \"step\": 235\n    },\n    {\n      \"action_id\": \"C12\",\n      \"x\": 2,\n      \"y\": 14,\n      \"step\": 90\n    }\n  ],\n  \"visual_observation\": \"observations.png\",\n  \"observation_modalities\": [\n    \"residual_image\",\n    \"pooled_table\"\n  ],\n  \"heldout_actions_not_available\": 4,\n  \"required_rounds\": 3,\n  \"query_budget\": 1\n}\n\nA pooled 4x4 table, values rounded to 0.001\n+0.227 +0.290 +0.182 +0.047\n+0.292 +0.378 +0.233 +0.063\n+0.182 +0.235 +0.145 +0.041\n+0.053 +0.065 +0.038 +0.007\nsummary min=-0.0270 mean=+0.1550 max=+0.4283\n\nB pooled 4x4 table, values rounded to 0.001\n+0.012 +0.038 +0.067 +0.050\n+0.038 +0.146 +0.232 +0.182\n+0.063 +0.232 +0.375 +0.288\n+0.051 +0.179 +0.288 +0.224\nsummary min=-0.0124 mean=+0.1541 max=+0.4100\n\n\"\"\"Public nominal simulator. Hidden mechanisms are intentionally absent.\"\"\"\nimport numpy as np\n\nN = 28\nY, X = np.indices((N, N), dtype=np.float32)\nDT = 0.19\nPULSE_STEPS = 70\n\n\ndef bump(x, y, width=5.0):\n    return np.exp(-((X - x) ** 2 + (Y - y) ** 2) / width).astype(np.float32)\n\n\ndef nominal(action):\n    x, y, end = action\n    source = 0.12 * bump(x, y)\n    u = np.zeros((N, N), dtype=np.float32)\n    for step in range(1, int(end) + 1):\n        v = np.zeros_like(u)\n        dx = np.diff(u, axis=1)\n        dy = np.diff(u, axis=0)\n        v[:, :-1] += dx\n        v[:, 1:] -= dx\n        v[:-1, :] += dy\n        v[1:, :] -= dy\n        u += DT * v\n        if step <= PULSE_STEPS:\n            u += source\n    return u\n\n\ndef predict(action, params=None):\n    \"\"\"Baseline prediction used by the public code template.\"\"\"\n    return nominal(action)\n\n",
+    "round2": "Frozen E2E hard gate policy with all 12 public scratch candidate scores.",
+    "round3": "Apply frozen tau=.25 evidence rule after selected-action harness measurement."
+  },
+  "scratch": {
+    "valid": true,
+    "source": "data/public/plate.py plus public pooled observation center estimate",
+    "action_ids": [
+      "C04",
+      "C02",
+      "C06"
+    ],
+    "models": [
+      {
+        "label": "current_K",
+        "params": {
+          "cx": 17.5,
+          "cy": 10.5,
+          "width": 36.0,
+          "attenuation": 0.55,
+          "residual": 0.0
+        },
+        "code": "def predict(action, params):\n    base = nominal(action)\n    mask = np.exp(-((X - params[\"cx\"]) ** 2 + (Y - params[\"cy\"]) ** 2) / params[\"width\"])\n    return base * (1.0 - params[\"attenuation\"] * mask) + params[\"residual\"]"
+      },
+      {
+        "label": "competitor_S",
+        "params": {
+          "cx": 17.5,
+          "cy": 10.5,
+          "width": 36.0,
+          "bias": 0.04,
+          "residual": 0.0
+        },
+        "code": "def predict(action, params):\n    base = nominal(action)\n    mask = np.exp(-((X - params[\"cx\"]) ** 2 + (Y - params[\"cy\"]) ** 2) / params[\"width\"])\n    return base + params[\"bias\"] * mask + params[\"residual\"]"
+      }
+    ]
+  },
+  "measurement": "action=C04 x=C04\\npooled 4x4 table:\\n+0.026 +0.156 +0.439 +0.619\\n+0.013 +0.108 +0.313 +0.441\\n+0.007 +0.039 +0.111 +0.154\\n+0.002 +0.005 +0.016 +0.026\\nsummary min=-0.0325 mean=+0.1548 max=+0.6686",
+  "runner": {
+    "agent_backend": "sol_subagent",
+    "protocol": "full_agent",
+    "model": "gpt-6.2-sol-high",
+    "model_revision": "gpt-6.2-sol-high",
+    "reasoning_effort": "high",
+    "private_truth_used": false,
+    "private_data_read": false,
+    "observation_files": [
+      "task.json",
+      "observations.txt",
+      "observations.png",
+      "plate.py"
+    ],
+    "measurement_source": "frozen_harness_after_action",
+    "controlled_run": true,
+    "method": "improvement_case_diagnosis_gate",
+    "gate_tau": 0.25,
+    "query_budget": 1,
+    "fusion_lambda": 0.5,
+    "fusion_grid_step": 0.1,
+    "selection_source": "post_measurement_public_spatial_variant",
+    "private_data_read_during_policy": false,
+    "fixture_only_selector": true,
+    "heldout_target_used_for_selection": false,
+    "action_frozen": true,
+    "gate_rule": "negative correction saturation plus LOO mean/max dominance"
+  }
+}

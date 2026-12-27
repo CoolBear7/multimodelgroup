@@ -1,0 +1,15 @@
+{
+  "schema": "frozen-harness-measurement-v1",
+  "rows": 48,
+  "source_records": "alt_spatial_multiplicative_weight",
+  "contains_private_truth": false,
+  "contains": [
+    "observed",
+    "public_base_fields",
+    "public_k_fields",
+    "public_s_fields",
+    "w_k",
+    "noise_scale"
+  ],
+  "sha256": "6279143154f89d7547c4a1b9fa957191a6feb57a495fcd6bf494e04e477f65ab"
+}

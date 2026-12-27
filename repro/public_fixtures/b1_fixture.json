@@ -1,0 +1,7 @@
+{
+  "schema": "frozen-harness-measurement-v1",
+  "rows": 16,
+  "contains_private_truth": false,
+  "source_records": "sol_soft_gate_b1/test_001..test_016",
+  "sha256": "7bb00e74e35fd451b31e5c81ccb636a41918a5fb3f8c011d382b8a2ad5d9d866"
+}

@@ -1,0 +1,3 @@
+PATH_PRIVATE_SCAN_PASS files=281 fixtures=3
+ABSOLUTE_PATH_PROVENANCE_FILES=13
+ABSOLUTE_PATH_PROVENANCE_LIST=audits/CROSS_OBSERVATION_CALIBRATION_RESULTS.json,results/IMPROVEMENT_CASE_DIAGNOSIS_RESULTS.json,results/b1/metrics.json,results/v3_002/metrics.json,results/v3_003/metrics.json,smoke/b1/results/metrics.json,smoke/b1/score.stdout.txt,smoke/v3_002/results/metrics.json,smoke/v3_002/score.stdout.txt,smoke/v3_003/results/metrics.json,smoke/v3_003/score.stdout.txt,source/cross_observation_calibrator.py,source/loo_one_se_selector.py

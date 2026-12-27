@@ -1,0 +1,79 @@
+{
+  "fixed_action": 1,
+  "fixed_action_spec": [
+    17,
+    17,
+    90
+  ],
+  "n": 48,
+  "scientific_loop": {
+    "valid_pair": 1.0,
+    "scratch_valid": 1.0,
+    "valid_action": 1.0,
+    "predicted_separation": 0.033241985125000005,
+    "falsification_success": 0.6458333333333334,
+    "revision_correct": 0.6666666666666666,
+    "equivalent_inconclusive": 0.020833333333333332,
+    "program_valid": 1.0
+  },
+  "calibration": {
+    "equivalent_episode_count": 12,
+    "equivalent_inconclusive_rate": 0.08333333333333333,
+    "distinguishable_revision_accuracy": 0.8611111111111112
+  },
+  "program_rmse_mean_valid": 0.018859309951039904,
+  "action_value": {
+    "agent_mean_rmse": 0.04050172650022432,
+    "fixed_mean_rmse": 0.04053768783342093,
+    "random_mean_rmse": 0.04063607678593447,
+    "disagreement_mean_rmse": 0.04053768783342093,
+    "eig_mean_rmse": 0.0404274244986785,
+    "rule_extension_mean_rmse": 0.03964651725254953,
+    "oracle_mean_rmse": 0.040372382247975715,
+    "eig_params": {
+      "mc_samples": 256,
+      "seed_offset": 0,
+      "seed_source": "episode_seed",
+      "likelihood": "iid_gaussian_full_field",
+      "initial_observations": 2,
+      "entropy_units": "nats"
+    },
+    "paired_fixed_minus_agent": {
+      "mean_fixed_minus_agent": 3.596133319661021e-05,
+      "lower_95": -0.00023669615087176986,
+      "upper_95": 0.00045171231419468904,
+      "improved": 3,
+      "tied": 44,
+      "worsened": 1
+    }
+  },
+  "action_distribution": {
+    "agent_selected_counts": {
+      "C04": 15,
+      "C07": 17,
+      "C08": 8,
+      "C10": 8
+    },
+    "agent_selected_rates": {
+      "C04": 0.3125,
+      "C07": 0.3541666666666667,
+      "C08": 0.16666666666666666,
+      "C10": 0.16666666666666666
+    },
+    "fallback_true_count": 0,
+    "fallback_rate": 0.0
+  },
+  "action_diagnostics": {
+    "mean_action_min_tie_count": 11.416666666666666,
+    "unique_best_rate": 0.0,
+    "eig_min_tied_rate": 0.9791666666666666,
+    "disagreement_min_tied_rate": 0.9375,
+    "mean_eig_rank": 1.1875,
+    "mean_disagreement_rank": 1.5833333333333333,
+    "tie_atol": 1e-08,
+    "rank_definition": "1 + count(score < selected_score - tie_atol)"
+  },
+  "model": "gpt-6.2-sol-high",
+  "model_revision": "gpt-6.2-sol-high",
+  "records": "bundle-relative/IMPROVEMENT_CASE_DIAGNOSIS_OUTPUT\\v3_003\\records"
+}

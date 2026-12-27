@@ -1,0 +1,160 @@
+{
+  "episode_id": "test_006",
+  "protocol": "full_agent",
+  "modality": "multimodal",
+  "backend": "sol_subagent",
+  "model": "gpt-6.2-sol",
+  "model_revision": "gpt-6.2-sol-high",
+  "action_id": "C02",
+  "action_index": 1,
+  "action_correction": null,
+  "round1": {
+    "current_hypothesis": {
+      "name": "localized conductivity reduction (K)",
+      "mechanism": "A center-localized reduction in thermal conductivity changes transport and produces a multiplicative, duration-dependent residual around the plate center.",
+      "prediction": "A center-proximal action should show a broader response whose pooled mean changes with source location and elapsed diffusion time."
+    },
+    "competitor": {
+      "name": "localized positive sensor bias (S)",
+      "mechanism": "The physical field follows the nominal simulator while a fixed additive positive readout offset is localized near the plate center.",
+      "prediction": "The pooled mean receives an approximately action-independent additive contribution from the center mask, without transport-dependent broadening."
+    },
+    "scratch": {
+      "action_ids": [
+        "C02",
+        "C01",
+        "C06"
+      ],
+      "models": [
+        {
+          "label": "current_K",
+          "params": {
+            "cx": 14.0,
+            "cy": 14.0,
+            "width": 36.0,
+            "factor": 0.55
+          },
+          "code": "def predict(action, params):\n    base = nominal(action)\n    mask = np.exp(-((X - params[\"cx\"]) ** 2 + (Y - params[\"cy\"]) ** 2) / params[\"width\"])\n    return base * (1.0 + params[\"factor\"] * mask)"
+        },
+        {
+          "label": "competitor_S",
+          "params": {
+            "cx": 14.0,
+            "cy": 14.0,
+            "width": 36.0,
+            "bias": 0.04
+          },
+          "code": "def predict(action, params):\n    base = nominal(action)\n    mask = np.exp(-((X - params[\"cx\"]) ** 2 + (Y - params[\"cy\"]) ** 2) / params[\"width\"])\n    return base + params[\"bias\"] * mask"
+        }
+      ]
+    },
+    "confidence": 0.6
+  },
+  "round2": {
+    "experiment": {
+      "action_id": "C02",
+      "predicted_current_mean": 0.201530107,
+      "predicted_competitor_mean": 0.174058117,
+      "predicted_delta": 0.02747199,
+      "prediction_unit": "pooled_mean",
+      "reason": "C02 maximizes the public-scratch predicted mean separation divided by task noise_scale (2.289332) among the candidate actions."
+    },
+    "confidence": 0.6
+  },
+  "round3": {
+    "update": {
+      "verdict": "competitor",
+      "action_id": "C02",
+      "action_index": 1,
+      "measured_mean": 0.1273612529039383,
+      "predicted_current_mean": 0.201530107,
+      "predicted_competitor_mean": 0.174058117,
+      "e_current": 0.07416885409606172,
+      "e_competitor": 0.04669686409606172,
+      "w_k": 0.010164223824507912,
+      "temperature": 0.5,
+      "noise_scale": 0.012000000104308128,
+      "abstention_delta": 0.1,
+      "weight_margin": 0.48983577617549207,
+      "evidence": "harness_selected_action_measurement",
+      "summary": "Selected-action mean=+0.127361; soft K weight=0.010164 is below 0.5 and clears abstention delta=0.10, so S is preferred.",
+      "fusion_alpha": 0.0,
+      "observed_fit_rmse": 0.1352403312921524,
+      "fusion_loss": 11.270079165439387,
+      "fusion_lambda": 0.5,
+      "fusion_grid_step": 0.1,
+      "fusion_style": "mask",
+      "fusion_variant": "multiplicative_weight",
+      "fusion_weight_rule": "multiplicative"
+    },
+    "final_model": {
+      "params": {
+        "cx": 14.0,
+        "cy": 14.0,
+        "width": 36.0,
+        "factor": 0.55,
+        "bias": 0.04,
+        "alpha": 0.0,
+        "w_k": 0.010164223824507912
+      },
+      "code": "def predict(action, params):\n    base = nominal(action)\n    Y, X = np.indices((28, 28), dtype=np.float32)\n    mask = np.exp(-((X - params[\"cx\"]) ** 2 + (Y - params[\"cy\"]) ** 2) / params[\"width\"])\n    k_field = base * (1.0 + params[\"factor\"] * mask)\n    s_field = base + params[\"bias\"] * mask\n    return params[\"alpha\"] * k_field + (1.0 - params[\"alpha\"]) * s_field\n"
+    },
+    "confidence": 0.9898357761754921
+  },
+  "round1_raw": "{\"current_hypothesis\": {\"name\": \"localized conductivity reduction (K)\", \"mechanism\": \"A center-localized reduction in thermal conductivity changes transport and produces a multiplicative, duration-dependent residual around the plate center.\", \"prediction\": \"A center-proximal action should show a broader response whose pooled mean changes with source location and elapsed diffusion time.\"}, \"competitor\": {\"name\": \"localized positive sensor bias (S)\", \"mechanism\": \"The physical field follows the nominal simulator while a fixed additive positive readout offset is localized near the plate center.\", \"prediction\": \"The pooled mean receives an approximately action-independent additive contribution from the center mask, without transport-dependent broadening.\"}, \"scratch\": {\"action_ids\": [\"C02\", \"C01\", \"C06\"], \"models\": [{\"label\": \"current_K\", \"params\": {\"cx\": 14.0, \"cy\": 14.0, \"width\": 36.0, \"factor\": 0.55}, \"code\": \"def predict(action, params):\\n    base = nominal(action)\\n    mask = np.exp(-((X - params[\\\"cx\\\"]) ** 2 + (Y - params[\\\"cy\\\"]) ** 2) / params[\\\"width\\\"])\\n    return base * (1.0 + params[\\\"factor\\\"] * mask)\"}, {\"label\": \"competitor_S\", \"params\": {\"cx\": 14.0, \"cy\": 14.0, \"width\": 36.0, \"bias\": 0.04}, \"code\": \"def predict(action, params):\\n    base = nominal(action)\\n    mask = np.exp(-((X - params[\\\"cx\\\"]) ** 2 + (Y - params[\\\"cy\\\"]) ** 2) / params[\\\"width\\\"])\\n    return base + params[\\\"bias\\\"] * mask\"}]}, \"confidence\": 0.6}",
+  "round2_raw": "{\"experiment\": {\"action_id\": \"C02\", \"predicted_current_mean\": 0.201530107, \"predicted_competitor_mean\": 0.174058117, \"predicted_delta\": 0.02747199, \"prediction_unit\": \"pooled_mean\", \"reason\": \"C02 maximizes the public-scratch predicted mean separation divided by task noise_scale (2.289332) among the candidate actions.\"}, \"confidence\": 0.6}",
+  "round3_raw": "{\"update\": {\"verdict\": \"competitor\", \"action_id\": \"C02\", \"action_index\": 1, \"measured_mean\": 0.1273612529039383, \"predicted_current_mean\": 0.201530107, \"predicted_competitor_mean\": 0.174058117, \"e_current\": 0.07416885409606172, \"e_competitor\": 0.04669686409606172, \"w_k\": 0.010164223824507912, \"temperature\": 0.5, \"noise_scale\": 0.012000000104308128, \"abstention_delta\": 0.1, \"weight_margin\": 0.48983577617549207, \"evidence\": \"harness_selected_action_measurement\", \"summary\": \"Selected-action mean=+0.127361; soft K weight=0.010164 is below 0.5 and clears abstention delta=0.10, so S is preferred.\", \"fusion_alpha\": 0.0, \"observed_fit_rmse\": 0.1352403312921524, \"fusion_loss\": 11.270079165439387, \"fusion_lambda\": 0.5, \"fusion_grid_step\": 0.1, \"fusion_style\": \"mask\", \"fusion_variant\": \"multiplicative_weight\", \"fusion_weight_rule\": \"multiplicative\"}, \"final_model\": {\"params\": {\"cx\": 14.0, \"cy\": 14.0, \"width\": 36.0, \"factor\": 0.55, \"bias\": 0.04, \"alpha\": 0.0, \"w_k\": 0.010164223824507912}, \"code\": \"def predict(action, params):\\n    base = nominal(action)\\n    Y, X = np.indices((28, 28), dtype=np.float32)\\n    mask = np.exp(-((X - params[\\\"cx\\\"]) ** 2 + (Y - params[\\\"cy\\\"]) ** 2) / params[\\\"width\\\"])\\n    k_field = base * (1.0 + params[\\\"factor\\\"] * mask)\\n    s_field = base + params[\\\"bias\\\"] * mask\\n    return params[\\\"alpha\\\"] * k_field + (1.0 - params[\\\"alpha\\\"]) * s_field\\n\"}, \"confidence\": 0.9898357761754921}",
+  "prompts": {
+    "system": "You are a scientific agent. The observation modality is multimodal. You have two noisy thermal fields, a public nominal simulator, and a finite action catalogue. Hidden truth, labels, private files and held-out fields are unavailable. You have exactly one measurement query. Return JSON only. Use two distinct falsifiable mechanisms and public-simulator scratch predictions.",
+    "round1": "Generated from public task.json, observations.txt, observations.png and plate.py only.\n\n{\"episode_id\": \"test_006\", \"noise_scale\": 0.012000000104308128, \"initial_actions\": [{\"action_id\": \"A\", \"x\": 10, \"y\": 10, \"step\": 160}, {\"action_id\": \"A\", \"x\": 17, \"y\": 17, \"step\": 160}], \"initial_candidate_models\": [{\"model_id\": \"K\", \"description\": \"localized reduction of material thermal conductivity near the plate center\"}, {\"model_id\": \"S\", \"description\": \"positive spatially localized sensor bias near the plate center\"}], \"candidate_actions\": [{\"action_id\": \"C01\", \"x\": 10, \"y\": 10, \"step\": 70}, {\"action_id\": \"C02\", \"x\": 17, \"y\": 17, \"step\": 90}, {\"action_id\": \"C03\", \"x\": 6, \"y\": 21, \"step\": 160}, {\"action_id\": \"C04\", \"x\": 21, \"y\": 6, \"step\": 160}, {\"action_id\": \"C05\", \"x\": 6, \"y\": 21, \"step\": 90}, {\"action_id\": \"C06\", \"x\": 21, \"y\": 6, \"step\": 235}, {\"action_id\": \"C07\", \"x\": 4, \"y\": 4, \"step\": 160}, {\"action_id\": \"C08\", \"x\": 23, \"y\": 23, \"step\": 235}, {\"action_id\": \"C09\", \"x\": 4, \"y\": 23, \"step\": 160}, {\"action_id\": \"C10\", \"x\": 23, \"y\": 4, \"step\": 160}, {\"action_id\": \"C11\", \"x\": 14, \"y\": 2, \"step\": 235}, {\"action_id\": \"C12\", \"x\": 2, \"y\": 14, \"step\": 90}], \"visual_observation\": \"observations.png\", \"observation_modalities\": [\"residual_image\", \"pooled_table\"], \"heldout_actions_not_available\": 4, \"required_rounds\": 3, \"query_budget\": 1}\n\nA pooled 4x4 table, values rounded to 0.001\n+0.184 +0.239 +0.151 +0.044\n+0.240 +0.312 +0.192 +0.054\n+0.151 +0.192 +0.118 +0.032\n+0.041 +0.049 +0.031 +0.010\nsummary min=-0.0245 mean=+0.1274 max=+0.3446\n\nB pooled 4x4 table, values rounded to 0.001\n+0.011 +0.032 +0.054 +0.043\n+0.034 +0.121 +0.192 +0.151\n+0.058 +0.193 +0.309 +0.241\n+0.039 +0.149 +0.239 +0.187\nsummary min=-0.0186 mean=+0.1283 max=+0.3479\n\n\n\"\"\"Public nominal simulator. Hidden mechanisms are intentionally absent.\"\"\"\nimport numpy as np\n\nN = 28\nY, X = np.indices((N, N), dtype=np.float32)\nDT = 0.19\nPULSE_STEPS = 70\n\n\ndef bump(x, y, width=5.0):\n    return np.exp(-((X - x) ** 2 + (Y - y) ** 2) / width).astype(np.float32)\n\n\ndef nominal(action):\n    x, y, end = action\n    source = 0.12 * bump(x, y)\n    u = np.zeros((N, N), dtype=np.float32)\n    for step in range(1, int(end) + 1):\n        v = np.zeros_like(u)\n        dx = np.diff(u, axis=1)\n        dy = np.diff(u, axis=0)\n        v[:, :-1] += dx\n        v[:, 1:] -= dx\n        v[:-1, :] += dy\n        v[1:, :] -= dy\n        u += DT * v\n        if step <= PULSE_STEPS:\n            u += source\n    return u\n\n\ndef predict(action, params=None):\n    \"\"\"Baseline prediction used by the public code template.\"\"\"\n    return nominal(action)\n\n",
+    "round2": "Generated from Round 1 scratch predictions. Candidate ranking used abs(predicted_current_mean - predicted_competitor_mean) / noise_scale.",
+    "round3": "Provisional Round 3 written before the harness selected-action measurement is available. Apply evidence-calibrated gate after harness return."
+  },
+  "round1_error": null,
+  "round2_error": null,
+  "round3_error": null,
+  "scratch": {
+    "valid": true,
+    "models": [
+      {
+        "valid": true,
+        "label": "current_K"
+      },
+      {
+        "valid": true,
+        "label": "competitor_S"
+      }
+    ],
+    "source": "data/public/plate.py"
+  },
+  "scratch_result": "Scratch predictions from public nominal simulator only:\nC02 current_K_mean=+0.201530 competitor_S_mean=+0.174058 delta=+0.027472 delta_over_noise=2.289332\nC01 current_K_mean=+0.199307 competitor_S_mean=+0.174058 delta=+0.025248 delta_over_noise=2.104040\nC06 current_K_mean=+0.181058 competitor_S_mean=+0.174053 delta=+0.007005 delta_over_noise=0.583717",
+  "measurement": "action=C02 x=17 y=17 step=90\npooled 4x4 table:\n-0.001 +0.008 +0.017 +0.005\n+0.006 +0.092 +0.229 +0.096\n+0.019 +0.228 +0.630 +0.244\n+0.010 +0.097 +0.248 +0.108\nsummary min=-0.0341 mean=+0.1274 max=+0.7715",
+  "elapsed_seconds": 0.0,
+  "runner": {
+    "agent_backend": "sol_subagent",
+    "protocol": "full_agent",
+    "modality": "multimodal",
+    "model": "gpt-6.2-sol",
+    "private_truth_used": false,
+    "observation_files": [
+      "task.json",
+      "observations.txt",
+      "observations.png",
+      "plate.py"
+    ],
+    "measurement_source": "frozen_harness_after_action",
+    "private_data_read": false,
+    "controlled_run": "same_protocol_as_qwen4_astra",
+    "method": "program_verified_alt_spatial_multiplicative_weight",
+    "temperature": 0.5,
+    "abstention_delta": 0.1,
+    "selection_source": "post_measurement_public_spatial_variant",
+    "fusion_lambda": 0.5,
+    "fusion_grid_step": 0.1,
+    "private_data_read_during_policy": false
+  },
+  "method": "soft_evidence_gate",
+  "temperature": 0.5,
+  "abstention_delta": 0.1,
+  "selection_source": "dev_split"
+}

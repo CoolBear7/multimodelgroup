@@ -1,0 +1,372 @@
+{
+  "episode_id": "test_022",
+  "protocol": "full_agent",
+  "modality": "multimodal",
+  "backend": "sol_subagent",
+  "model": "gpt-6.2-sol",
+  "model_revision": "gpt-6.2-sol-high",
+  "method": "soft_evidence_gate",
+  "gate_tau": 1.0,
+  "action_id": "C02",
+  "action_index": 1,
+  "action_correction": null,
+  "round1": {
+    "current_hypothesis": {
+      "name": "localized conductivity reduction (K)",
+      "mechanism": "A localized reduction of thermal conductivity near the plate center changes transport and attenuates the center response.",
+      "prediction": "A center-weighted pooled mean should be lower than the nominal field, with the effect changing with source location and duration."
+    },
+    "competitor": {
+      "name": "localized positive sensor bias (S)",
+      "mechanism": "A positive spatially localized measurement offset near the plate center is added without changing diffusion dynamics.",
+      "prediction": "The pooled field keeps nominal transport structure and receives an approximately additive positive center offset."
+    },
+    "scratch": {
+      "action_ids": [
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "models": [
+        {
+          "label": "current_K",
+          "params": {
+            "cx": 14.0,
+            "cy": 14.0,
+            "width": 36.0,
+            "attenuation": 0.55
+          },
+          "code": "def predict(action, params):\n    base = nominal(action)\n    Y, X = np.indices((28, 28), dtype=np.float32)\n    mask = np.exp(-((X - params[\"cx\"]) ** 2 + (Y - params[\"cy\"]) ** 2) / params[\"width\"])\n    return base * (1.0 - params[\"attenuation\"] * mask)"
+        },
+        {
+          "label": "competitor_S",
+          "params": {
+            "cx": 14.0,
+            "cy": 14.0,
+            "width": 36.0,
+            "bias": 0.04
+          },
+          "code": "def predict(action, params):\n    base = nominal(action)\n    Y, X = np.indices((28, 28), dtype=np.float32)\n    mask = np.exp(-((X - params[\"cx\"]) ** 2 + (Y - params[\"cy\"]) ** 2) / params[\"width\"])\n    return base + params[\"bias\"] * mask"
+        }
+      ]
+    },
+    "confidence": 0.48
+  },
+  "round2": {
+    "candidate_estimates": [
+      {
+        "action_id": "C01",
+        "action": [
+          10,
+          10,
+          70
+        ],
+        "predicted_current_mean": 0.137293,
+        "predicted_competitor_mean": 0.174058,
+        "predicted_delta": 0.036766,
+        "prediction_unit": "pooled_mean",
+        "separation_score": 0.334232
+      },
+      {
+        "action_id": "C02",
+        "action": [
+          17,
+          17,
+          90
+        ],
+        "predicted_current_mean": 0.135069,
+        "predicted_competitor_mean": 0.174058,
+        "predicted_delta": 0.038989,
+        "prediction_unit": "pooled_mean",
+        "separation_score": 0.354446
+      },
+      {
+        "action_id": "C03",
+        "action": [
+          6,
+          21,
+          160
+        ],
+        "predicted_current_mean": 0.156158,
+        "predicted_competitor_mean": 0.174053,
+        "predicted_delta": 0.017895,
+        "prediction_unit": "pooled_mean",
+        "separation_score": 0.162681
+      },
+      {
+        "action_id": "C04",
+        "action": [
+          21,
+          6,
+          160
+        ],
+        "predicted_current_mean": 0.156158,
+        "predicted_competitor_mean": 0.174053,
+        "predicted_delta": 0.017895,
+        "prediction_unit": "pooled_mean",
+        "separation_score": 0.162681
+      },
+      {
+        "action_id": "C05",
+        "action": [
+          6,
+          21,
+          90
+        ],
+        "predicted_current_mean": 0.158041,
+        "predicted_competitor_mean": 0.174053,
+        "predicted_delta": 0.016012,
+        "prediction_unit": "pooled_mean",
+        "separation_score": 0.145562
+      },
+      {
+        "action_id": "C06",
+        "action": [
+          21,
+          6,
+          235
+        ],
+        "predicted_current_mean": 0.155532,
+        "predicted_competitor_mean": 0.174053,
+        "predicted_delta": 0.018522,
+        "prediction_unit": "pooled_mean",
+        "separation_score": 0.168378
+      },
+      {
+        "action_id": "C07",
+        "action": [
+          4,
+          4,
+          160
+        ],
+        "predicted_current_mean": 0.16037,
+        "predicted_competitor_mean": 0.173418,
+        "predicted_delta": 0.013048,
+        "prediction_unit": "pooled_mean",
+        "separation_score": 0.11862
+      },
+      {
+        "action_id": "C08",
+        "action": [
+          23,
+          23,
+          235
+        ],
+        "predicted_current_mean": 0.15548,
+        "predicted_competitor_mean": 0.173418,
+        "predicted_delta": 0.017938,
+        "prediction_unit": "pooled_mean",
+        "separation_score": 0.16307
+      },
+      {
+        "action_id": "C09",
+        "action": [
+          4,
+          23,
+          160
+        ],
+        "predicted_current_mean": 0.15913,
+        "predicted_competitor_mean": 0.173418,
+        "predicted_delta": 0.014288,
+        "prediction_unit": "pooled_mean",
+        "separation_score": 0.129894
+      },
+      {
+        "action_id": "C10",
+        "action": [
+          23,
+          4,
+          160
+        ],
+        "predicted_current_mean": 0.15913,
+        "predicted_competitor_mean": 0.173418,
+        "predicted_delta": 0.014288,
+        "prediction_unit": "pooled_mean",
+        "separation_score": 0.129894
+      },
+      {
+        "action_id": "C11",
+        "action": [
+          14,
+          2,
+          235
+        ],
+        "predicted_current_mean": 0.147419,
+        "predicted_competitor_mean": 0.164988,
+        "predicted_delta": 0.017569,
+        "prediction_unit": "pooled_mean",
+        "separation_score": 0.159714
+      },
+      {
+        "action_id": "C12",
+        "action": [
+          2,
+          14,
+          90
+        ],
+        "predicted_current_mean": 0.1515,
+        "predicted_competitor_mean": 0.164988,
+        "predicted_delta": 0.013488,
+        "prediction_unit": "pooled_mean",
+        "separation_score": 0.122617
+      }
+    ],
+    "selection_rule": "maximize abs(predicted_current_mean - predicted_competitor_mean) / task.noise_scale",
+    "experiment": {
+      "action_id": "C02",
+      "predicted_current_mean": 0.135069,
+      "predicted_competitor_mean": 0.174058,
+      "predicted_delta": 0.038989,
+      "prediction_unit": "pooled_mean",
+      "separation_score": 0.354446,
+      "reason": "This candidate has the largest predicted two-mechanism pooled-mean separation after scaling by the task noise_scale."
+    },
+    "confidence": 0.48
+  },
+  "round3": {
+    "update": {
+      "verdict": "hypothesis",
+      "provisional": false,
+      "evidence": "Harness measurement pooled mean=+0.131356. eK=0.003713, eS=0.042702, wK=0.670156 at T=0.50. abs(wK-0.5)=0.170156 is above abstention_delta=0.10; the higher-weight mechanism is K.",
+      "measured_mean": 0.131356343626976,
+      "predicted_current_mean": 0.135069,
+      "predicted_competitor_mean": 0.174058,
+      "e_current": 0.0037126563730239814,
+      "e_competitor": 0.04270165637302398,
+      "error_gap": 0.038988999999999996,
+      "w_k": 0.6701560458109345,
+      "temperature": 0.5,
+      "abstention_delta": 0.1,
+      "noise_scale": 0.10999999940395355,
+      "fusion_alpha": 0.9,
+      "observed_fit_rmse": 0.12087136507034302,
+      "fusion_loss": 1.1252447191413335,
+      "fusion_lambda": 0.5,
+      "fusion_grid_step": 0.1,
+      "fusion_style": "gain",
+      "fusion_variant": "multiplicative_weight",
+      "fusion_weight_rule": "multiplicative",
+      "improvement_case_diagnosis_gate": {
+        "candidate_details": {
+          "cross025": {
+            "family": "mixture_plus_base_correction",
+            "errors": [
+              0.10616263985421467,
+              0.11277270632500346,
+              0.10856108709417683
+            ]
+          },
+          "limit05": {
+            "family": "mixture_plus_base_correction",
+            "errors": [
+              0.10616263985421467,
+              0.11277270632500346,
+              0.10856108709417683
+            ]
+          },
+          "uncertainty": {
+            "family": "mixture_plus_base_correction",
+            "errors": [
+              0.10616263985421467,
+              0.11277270632500346,
+              0.10856108709417683
+            ]
+          },
+          "blend75": {
+            "family": "mixture_plus_base_correction",
+            "errors": [
+              0.10616263985421467,
+              0.11277270632500346,
+              0.10856108709417683
+            ],
+            "blend_lambda": 0.75
+          }
+        },
+        "selected_family_cross025": "mixture_plus_base_correction",
+        "correction_cross025": -0.16148219092784158,
+        "correction_limit05": -0.16148219092784158,
+        "cross025_saturated": false,
+        "same_sign_correction": true,
+        "limit05_mean_gain": 0.0,
+        "limit05_max_gain": 0.0,
+        "limit05_se": 0.0019319429548829963,
+        "choose": "cross025",
+        "choose_limit05": false,
+        "errors_cross025": [
+          0.10616263985421467,
+          0.11277270632500346,
+          0.10856108709417683
+        ],
+        "errors_limit05": [
+          0.10616263985421467,
+          0.11277270632500346,
+          0.10856108709417683
+        ]
+      }
+    },
+    "final_model": {
+      "params": {
+        "gain_k": 0.92,
+        "bias_s": 0.04,
+        "alpha": 0.9269054787539602,
+        "w_k": 0.6701560458109345,
+        "cross_basecorr": -0.16148219092784158
+      },
+      "code": "def predict(action, params):\n    base = nominal(action)\n    k_field = base * params[\"gain_k\"]\n    s_field = base + params[\"bias_s\"]\n    prediction = params[\"alpha\"] * k_field + (1.0 - params[\"alpha\"]) * s_field\n    return prediction + params.get(\"cross_offset\", 0.0) + params.get(\"cross_basecorr\", 0.0) * base\n"
+    },
+    "confidence": 0.8
+  },
+  "round1_raw": "{\"current_hypothesis\": {\"name\": \"localized conductivity reduction (K)\", \"mechanism\": \"A localized reduction of thermal conductivity near the plate center changes transport and attenuates the center response.\", \"prediction\": \"A center-weighted pooled mean should be lower than the nominal field, with the effect changing with source location and duration.\"}, \"competitor\": {\"name\": \"localized positive sensor bias (S)\", \"mechanism\": \"A positive spatially localized measurement offset near the plate center is added without changing diffusion dynamics.\", \"prediction\": \"The pooled field keeps nominal transport structure and receives an approximately additive positive center offset.\"}, \"scratch\": {\"action_ids\": [\"C01\", \"C02\", \"C03\"], \"models\": [{\"label\": \"current_K\", \"params\": {\"cx\": 14.0, \"cy\": 14.0, \"width\": 36.0, \"attenuation\": 0.55}, \"code\": \"def predict(action, params):\\n    base = nominal(action)\\n    Y, X = np.indices((28, 28), dtype=np.float32)\\n    mask = np.exp(-((X - params[\\\"cx\\\"]) ** 2 + (Y - params[\\\"cy\\\"]) ** 2) / params[\\\"width\\\"])\\n    return base * (1.0 - params[\\\"attenuation\\\"] * mask)\"}, {\"label\": \"competitor_S\", \"params\": {\"cx\": 14.0, \"cy\": 14.0, \"width\": 36.0, \"bias\": 0.04}, \"code\": \"def predict(action, params):\\n    base = nominal(action)\\n    Y, X = np.indices((28, 28), dtype=np.float32)\\n    mask = np.exp(-((X - params[\\\"cx\\\"]) ** 2 + (Y - params[\\\"cy\\\"]) ** 2) / params[\\\"width\\\"])\\n    return base + params[\\\"bias\\\"] * mask\"}]}, \"confidence\": 0.48}",
+  "round2_raw": "{\"candidate_estimates\": [{\"action_id\": \"C01\", \"action\": [10, 10, 70], \"predicted_current_mean\": 0.137293, \"predicted_competitor_mean\": 0.174058, \"predicted_delta\": 0.036766, \"prediction_unit\": \"pooled_mean\", \"separation_score\": 0.334232}, {\"action_id\": \"C02\", \"action\": [17, 17, 90], \"predicted_current_mean\": 0.135069, \"predicted_competitor_mean\": 0.174058, \"predicted_delta\": 0.038989, \"prediction_unit\": \"pooled_mean\", \"separation_score\": 0.354446}, {\"action_id\": \"C03\", \"action\": [6, 21, 160], \"predicted_current_mean\": 0.156158, \"predicted_competitor_mean\": 0.174053, \"predicted_delta\": 0.017895, \"prediction_unit\": \"pooled_mean\", \"separation_score\": 0.162681}, {\"action_id\": \"C04\", \"action\": [21, 6, 160], \"predicted_current_mean\": 0.156158, \"predicted_competitor_mean\": 0.174053, \"predicted_delta\": 0.017895, \"prediction_unit\": \"pooled_mean\", \"separation_score\": 0.162681}, {\"action_id\": \"C05\", \"action\": [6, 21, 90], \"predicted_current_mean\": 0.158041, \"predicted_competitor_mean\": 0.174053, \"predicted_delta\": 0.016012, \"prediction_unit\": \"pooled_mean\", \"separation_score\": 0.145562}, {\"action_id\": \"C06\", \"action\": [21, 6, 235], \"predicted_current_mean\": 0.155532, \"predicted_competitor_mean\": 0.174053, \"predicted_delta\": 0.018522, \"prediction_unit\": \"pooled_mean\", \"separation_score\": 0.168378}, {\"action_id\": \"C07\", \"action\": [4, 4, 160], \"predicted_current_mean\": 0.16037, \"predicted_competitor_mean\": 0.173418, \"predicted_delta\": 0.013048, \"prediction_unit\": \"pooled_mean\", \"separation_score\": 0.11862}, {\"action_id\": \"C08\", \"action\": [23, 23, 235], \"predicted_current_mean\": 0.15548, \"predicted_competitor_mean\": 0.173418, \"predicted_delta\": 0.017938, \"prediction_unit\": \"pooled_mean\", \"separation_score\": 0.16307}, {\"action_id\": \"C09\", \"action\": [4, 23, 160], \"predicted_current_mean\": 0.15913, \"predicted_competitor_mean\": 0.173418, \"predicted_delta\": 0.014288, \"prediction_unit\": \"pooled_mean\", \"separation_score\": 0.129894}, {\"action_id\": \"C10\", \"action\": [23, 4, 160], \"predicted_current_mean\": 0.15913, \"predicted_competitor_mean\": 0.173418, \"predicted_delta\": 0.014288, \"prediction_unit\": \"pooled_mean\", \"separation_score\": 0.129894}, {\"action_id\": \"C11\", \"action\": [14, 2, 235], \"predicted_current_mean\": 0.147419, \"predicted_competitor_mean\": 0.164988, \"predicted_delta\": 0.017569, \"prediction_unit\": \"pooled_mean\", \"separation_score\": 0.159714}, {\"action_id\": \"C12\", \"action\": [2, 14, 90], \"predicted_current_mean\": 0.1515, \"predicted_competitor_mean\": 0.164988, \"predicted_delta\": 0.013488, \"prediction_unit\": \"pooled_mean\", \"separation_score\": 0.122617}], \"selection_rule\": \"maximize abs(predicted_current_mean - predicted_competitor_mean) / task.noise_scale\", \"experiment\": {\"action_id\": \"C02\", \"predicted_current_mean\": 0.135069, \"predicted_competitor_mean\": 0.174058, \"predicted_delta\": 0.038989, \"prediction_unit\": \"pooled_mean\", \"separation_score\": 0.354446, \"reason\": \"This candidate has the largest predicted two-mechanism pooled-mean separation after scaling by the task noise_scale.\"}, \"confidence\": 0.48}",
+  "round3_raw": "{\"update\": {\"verdict\": \"hypothesis\", \"provisional\": false, \"evidence\": \"Harness measurement pooled mean=+0.131356. eK=0.003713, eS=0.042702, wK=0.670156 at T=0.50. abs(wK-0.5)=0.170156 is above abstention_delta=0.10; the higher-weight mechanism is K.\", \"measured_mean\": 0.131356343626976, \"predicted_current_mean\": 0.135069, \"predicted_competitor_mean\": 0.174058, \"e_current\": 0.0037126563730239814, \"e_competitor\": 0.04270165637302398, \"error_gap\": 0.038988999999999996, \"w_k\": 0.6701560458109345, \"temperature\": 0.5, \"abstention_delta\": 0.1, \"noise_scale\": 0.10999999940395355, \"fusion_alpha\": 0.9, \"observed_fit_rmse\": 0.12087136507034302, \"fusion_loss\": 1.1252447191413335, \"fusion_lambda\": 0.5, \"fusion_grid_step\": 0.1, \"fusion_style\": \"gain\", \"fusion_variant\": \"multiplicative_weight\", \"fusion_weight_rule\": \"multiplicative\", \"improvement_case_diagnosis_gate\": {\"candidate_details\": {\"cross025\": {\"family\": \"mixture_plus_base_correction\", \"errors\": [0.10616263985421467, 0.11277270632500346, 0.10856108709417683]}, \"limit05\": {\"family\": \"mixture_plus_base_correction\", \"errors\": [0.10616263985421467, 0.11277270632500346, 0.10856108709417683]}, \"uncertainty\": {\"family\": \"mixture_plus_base_correction\", \"errors\": [0.10616263985421467, 0.11277270632500346, 0.10856108709417683]}, \"blend75\": {\"family\": \"mixture_plus_base_correction\", \"errors\": [0.10616263985421467, 0.11277270632500346, 0.10856108709417683], \"blend_lambda\": 0.75}}, \"selected_family_cross025\": \"mixture_plus_base_correction\", \"correction_cross025\": -0.16148219092784158, \"correction_limit05\": -0.16148219092784158, \"cross025_saturated\": false, \"same_sign_correction\": true, \"limit05_mean_gain\": 0.0, \"limit05_max_gain\": 0.0, \"limit05_se\": 0.0019319429548829963, \"choose\": \"cross025\", \"choose_limit05\": false, \"errors_cross025\": [0.10616263985421467, 0.11277270632500346, 0.10856108709417683], \"errors_limit05\": [0.10616263985421467, 0.11277270632500346, 0.10856108709417683]}}, \"final_model\": {\"params\": {\"gain_k\": 0.92, \"bias_s\": 0.04, \"alpha\": 0.9269054787539602, \"w_k\": 0.6701560458109345, \"cross_basecorr\": -0.16148219092784158}, \"code\": \"def predict(action, params):\\n    base = nominal(action)\\n    k_field = base * params[\\\"gain_k\\\"]\\n    s_field = base + params[\\\"bias_s\\\"]\\n    prediction = params[\\\"alpha\\\"] * k_field + (1.0 - params[\\\"alpha\\\"]) * s_field\\n    return prediction + params.get(\\\"cross_offset\\\", 0.0) + params.get(\\\"cross_basecorr\\\", 0.0) * base\\n\"}, \"confidence\": 0.8}",
+  "prompts": {
+    "system": "You are a scientific agent. The observation modality is multimodal. You have two noisy thermal fields, a public nominal simulator, and a finite action catalogue. Hidden truth, labels, private files and held-out fields are unavailable. You have exactly one measurement query. Return JSON only. Invent a distinct, falsifiable competitor and use a scratch simulation when useful.",
+    "round1": "Generated from public task.json, observations.txt, observations.png and plate.py only.\n\n{\"episode_id\": \"test_022\", \"noise_scale\": 0.10999999940395355, \"initial_actions\": [{\"action_id\": \"A\", \"x\": 10, \"y\": 10, \"step\": 160}, {\"action_id\": \"A\", \"x\": 17, \"y\": 17, \"step\": 160}], \"initial_candidate_models\": [{\"model_id\": \"K\", \"description\": \"localized reduction of material thermal conductivity near the plate center\"}, {\"model_id\": \"S\", \"description\": \"positive spatially localized sensor bias near the plate center\"}], \"candidate_actions\": [{\"action_id\": \"C01\", \"x\": 10, \"y\": 10, \"step\": 70}, {\"action_id\": \"C02\", \"x\": 17, \"y\": 17, \"step\": 90}, {\"action_id\": \"C03\", \"x\": 6, \"y\": 21, \"step\": 160}, {\"action_id\": \"C04\", \"x\": 21, \"y\": 6, \"step\": 160}, {\"action_id\": \"C05\", \"x\": 6, \"y\": 21, \"step\": 90}, {\"action_id\": \"C06\", \"x\": 21, \"y\": 6, \"step\": 235}, {\"action_id\": \"C07\", \"x\": 4, \"y\": 4, \"step\": 160}, {\"action_id\": \"C08\", \"x\": 23, \"y\": 23, \"step\": 235}, {\"action_id\": \"C09\", \"x\": 4, \"y\": 23, \"step\": 160}, {\"action_id\": \"C10\", \"x\": 23, \"y\": 4, \"step\": 160}, {\"action_id\": \"C11\", \"x\": 14, \"y\": 2, \"step\": 235}, {\"action_id\": \"C12\", \"x\": 2, \"y\": 14, \"step\": 90}], \"visual_observation\": \"observations.png\", \"observation_modalities\": [\"residual_image\", \"pooled_table\"], \"heldout_actions_not_available\": 4, \"required_rounds\": 3, \"query_budget\": 1}\n\nA pooled 4x4 table, values rounded to 0.001\n+0.219 +0.232 +0.140 +0.031\n+0.244 +0.331 +0.212 +0.067\n+0.146 +0.200 +0.107 +0.031\n+0.019 +0.068 +0.045 +0.001\nsummary min=-0.3160 mean=+0.1309 max=+0.4955\n\nB pooled 4x4 table, values rounded to 0.001\n+0.008 +0.044 +0.028 +0.061\n+0.050 +0.108 +0.202 +0.143\n+0.045 +0.182 +0.295 +0.238\n+0.053 +0.139 +0.271 +0.200\nsummary min=-0.2682 mean=+0.1292 max=+0.5651\n\n\nvisual_observation=observations.png\n\n\"\"\"Public nominal simulator. Hidden mechanisms are intentionally absent.\"\"\"\nimport numpy as np\n\nN = 28\nY, X = np.indices((N, N), dtype=np.float32)\nDT = 0.19\nPULSE_STEPS = 70\n\n\ndef bump(x, y, width=5.0):\n    return np.exp(-((X - x) ** 2 + (Y - y) ** 2) / width).astype(np.float32)\n\n\ndef nominal(action):\n    x, y, end = action\n    source = 0.12 * bump(x, y)\n    u = np.zeros((N, N), dtype=np.float32)\n    for step in range(1, int(end) + 1):\n        v = np.zeros_like(u)\n        dx = np.diff(u, axis=1)\n        dy = np.diff(u, axis=0)\n        v[:, :-1] += dx\n        v[:, 1:] -= dx\n        v[:-1, :] += dy\n        v[1:, :] -= dy\n        u += DT * v\n        if step <= PULSE_STEPS:\n            u += source\n    return u\n\n\ndef predict(action, params=None):\n    \"\"\"Baseline prediction used by the public code template.\"\"\"\n    return nominal(action)\n\n",
+    "round2": "Generated from the Round 1 scratch simulations and the public candidate action catalogue. All candidates were scored by pooled-mean separation divided by task noise_scale.",
+    "round3": "Provisional Round 3 written before the harness selected-action measurement is available."
+  },
+  "round1_error": null,
+  "round2_error": null,
+  "round3_error": null,
+  "scratch": {
+    "valid": true,
+    "models": [
+      {
+        "valid": true,
+        "errors": []
+      },
+      {
+        "valid": true,
+        "errors": []
+      }
+    ],
+    "source": "public_nominal_simulator"
+  },
+  "scratch_result": "Scratch predictions use only the public nominal simulator and the two stated mechanisms. Exact harness execution is deferred until after the one query is selected.",
+  "measurement": "action=C02 x=17 y=17 step=90\npooled 4x4 table:\n+0.007 +0.015 +0.033 +0.003\n+0.009 +0.110 +0.251 +0.109\n+0.035 +0.259 +0.633 +0.260\n-0.032 +0.081 +0.228 +0.101\nsummary min=-0.2397 mean=+0.1314 max=+0.9202",
+  "elapsed_seconds": 0.0,
+  "runner": {
+    "agent_backend": "sol_subagent",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "high",
+    "method": "improvement_case_diagnosis_gate",
+    "gate_tau": 1.0,
+    "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "device_map": null,
+    "prompt_variant": "default",
+    "measurement_source": "frozen_harness_after_action",
+    "private_data_read": false,
+    "controlled_run": "same_protocol_as_qwen4_astra_sol",
+    "temperature": 0.5,
+    "abstention_delta": 0.1,
+    "selection_source": "post_measurement_public_spatial_variant",
+    "fusion_lambda": 0.5,
+    "fusion_grid_step": 0.1,
+    "private_data_read_during_policy": false,
+    "fixture_only_selector": true,
+    "heldout_target_used_for_selection": false,
+    "action_frozen": true,
+    "gate_rule": "negative correction saturation plus LOO mean/max dominance"
+  }
+}

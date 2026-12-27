@@ -1,0 +1,628 @@
+{
+  "method": "dominance_stat_audit",
+  "created_utc": "2026-12-26T13:00:00Z",
+  "tolerance": 1e-10,
+  "statistical_methods": {
+    "episode_metric": "program_rmse from official case_metrics.csv, paired by episode_id",
+    "dominance": "gate wins when gate RMSE < comparator RMSE",
+    "sign_test": "exact two-sided binomial on non-tied episodes",
+    "permutation": "two-sided paired sign-flip test on non-tied deltas, exact for n<=20 and 200000 Monte Carlo draws otherwise",
+    "bootstrap": "50000 paired episode resamples, percentile 95% CI for mean delta"
+  },
+  "blocks": {
+    "v3_002": {
+      "n": 48,
+      "comparisons": {
+        "cross025": {
+          "n": 48,
+          "wins_gate_lower_rmse": 3,
+          "ties": 45,
+          "losses_gate_higher_rmse": 0,
+          "dominance_fraction_excluding_ties": 1.0,
+          "mean_delta_gate_minus_comparator": -0.0036037789347271123,
+          "median_delta": 0.0,
+          "min_delta": -0.07162221148610115,
+          "max_delta": 0.0,
+          "bootstrap_mean_delta_ci95": [
+            -0.008152630257730683,
+            0.0
+          ],
+          "bootstrap_probability_mean_delta_lt_zero": 0.95438,
+          "exact_sign_test_two_sided_p": 0.25,
+          "permutation_sign_flip": {
+            "p_two_sided": 0.25,
+            "method": "exact_sign_flip",
+            "draws": 8,
+            "non_tied_n": 3,
+            "null_mean_observed": -0.0576604629556338
+          }
+        },
+        "limit05": {
+          "n": 48,
+          "wins_gate_lower_rmse": 1,
+          "ties": 47,
+          "losses_gate_higher_rmse": 0,
+          "dominance_fraction_excluding_ties": 1.0,
+          "mean_delta_gate_minus_comparator": -0.00014901316414276758,
+          "median_delta": 0.0,
+          "min_delta": -0.007152631878852844,
+          "max_delta": 0.0,
+          "bootstrap_mean_delta_ci95": [
+            -0.00044703949242830276,
+            0.0
+          ],
+          "bootstrap_probability_mean_delta_lt_zero": 0.63786,
+          "exact_sign_test_two_sided_p": 1.0,
+          "permutation_sign_flip": {
+            "p_two_sided": 1.0,
+            "method": "exact_sign_flip",
+            "draws": 2,
+            "non_tied_n": 1,
+            "null_mean_observed": -0.007152631878852844
+          }
+        },
+        "uncertainty": {
+          "n": 48,
+          "wins_gate_lower_rmse": 25,
+          "ties": 3,
+          "losses_gate_higher_rmse": 20,
+          "dominance_fraction_excluding_ties": 0.5555555555555556,
+          "mean_delta_gate_minus_comparator": -0.002883095766264887,
+          "median_delta": -6.0092657804489136e-05,
+          "min_delta": -0.07546315714716911,
+          "max_delta": 0.0033372738398611546,
+          "bootstrap_mean_delta_ci95": [
+            -0.006515350487234173,
+            -0.0006700723922449469
+          ],
+          "bootstrap_probability_mean_delta_lt_zero": 0.9998,
+          "exact_sign_test_two_sided_p": 0.5514843298025198,
+          "permutation_sign_flip": {
+            "p_two_sided": 0.0029549852250738747,
+            "method": "monte_carlo_sign_flip",
+            "draws": 200000,
+            "non_tied_n": 45,
+            "null_mean_observed": -0.003075302150682546
+          }
+        },
+        "fixed": {
+          "n": 48,
+          "wins_gate_lower_rmse": 44,
+          "ties": 2,
+          "losses_gate_higher_rmse": 2,
+          "dominance_fraction_excluding_ties": 0.9565217391304348,
+          "mean_delta_gate_minus_comparator": -0.019748371859047136,
+          "median_delta": -0.006901347544044256,
+          "min_delta": -0.14725589379668236,
+          "max_delta": 0.002921847626566887,
+          "bootstrap_mean_delta_ci95": [
+            -0.029067002097644946,
+            -0.011949189820158305
+          ],
+          "bootstrap_probability_mean_delta_lt_zero": 1.0,
+          "exact_sign_test_two_sided_p": 3.0752289603697136e-11,
+          "permutation_sign_flip": {
+            "p_two_sided": 4.9999750001249995e-06,
+            "method": "monte_carlo_sign_flip",
+            "draws": 200000,
+            "non_tied_n": 46,
+            "null_mean_observed": -0.020606996722483967
+          }
+        }
+      },
+      "selection_counts": {
+        "cross025": 45,
+        "limit05": 3
+      },
+      "selection_diagnostics": {
+        "record_files": 48,
+        "record_unique_episode_ids": 48,
+        "duplicate_record_episode_ids": [],
+        "fixture_rows": 48,
+        "fixture_unique_episode_ids": 48,
+        "fixture_duplicate_episode_ids": [],
+        "fixture_duplicate_row_hashes": [],
+        "record_fixture_id_set_equal": true,
+        "fixture_metadata_exists": true,
+        "fixture_metadata_contains_private_truth": true,
+        "selection_consistency_failures": [],
+        "selection_consistency_pass": true,
+        "actions_unchanged": true,
+        "round3_raw_exact_all": true,
+        "round3_raw_full_exact_all": true,
+        "runner_claims_all_pass": true
+      },
+      "diagnostic_summary": {
+        "q_gap_zero_count": 47,
+        "coverage_below_2of3_any_count": 0,
+        "eligible_count_distribution": {
+          "3": 47,
+          "1": 1
+        },
+        "chosen_q_max_range": [
+          0.012181548596390116,
+          0.13825714318774823
+        ],
+        "chosen_q_max_mean": 0.06811514747528617,
+        "chosen_loo_mean_range": [
+          0.011847726180224694,
+          0.12616659683001738
+        ],
+        "chosen_coverage_range": [
+          1.0,
+          1.0
+        ],
+        "chosen_coverage_mean": 1.0,
+        "fallback_cross025_count": 45
+      }
+    },
+    "v3_003": {
+      "n": 48,
+      "comparisons": {
+        "cross025": {
+          "n": 48,
+          "wins_gate_lower_rmse": 2,
+          "ties": 46,
+          "losses_gate_higher_rmse": 0,
+          "dominance_fraction_excluding_ties": 1.0,
+          "mean_delta_gate_minus_comparator": -0.002874775634457668,
+          "median_delta": 0.0,
+          "min_delta": -0.06955815479159355,
+          "max_delta": 0.0,
+          "bootstrap_mean_delta_ci95": [
+            -0.007198679493740201,
+            0.0
+          ],
+          "bootstrap_probability_mean_delta_lt_zero": 0.8697,
+          "exact_sign_test_two_sided_p": 0.5,
+          "permutation_sign_flip": {
+            "p_two_sided": 0.5,
+            "method": "exact_sign_flip",
+            "draws": 4,
+            "non_tied_n": 2,
+            "null_mean_observed": -0.06899461522698402
+          }
+        },
+        "limit05": {
+          "n": 48,
+          "wins_gate_lower_rmse": 0,
+          "ties": 48,
+          "losses_gate_higher_rmse": 0,
+          "dominance_fraction_excluding_ties": 0.5,
+          "mean_delta_gate_minus_comparator": 0.0,
+          "median_delta": 0.0,
+          "min_delta": 0.0,
+          "max_delta": 0.0,
+          "bootstrap_mean_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_probability_mean_delta_lt_zero": 0.0,
+          "exact_sign_test_two_sided_p": 1.0,
+          "permutation_sign_flip": {
+            "p_two_sided": 1.0,
+            "method": "exact_sign_flip",
+            "draws": 1,
+            "null_mean_observed": 0.0
+          }
+        },
+        "uncertainty": {
+          "n": 48,
+          "wins_gate_lower_rmse": 28,
+          "ties": 3,
+          "losses_gate_higher_rmse": 17,
+          "dominance_fraction_excluding_ties": 0.6222222222222222,
+          "mean_delta_gate_minus_comparator": -0.0013911878018954364,
+          "median_delta": -0.0001215110023622401,
+          "min_delta": -0.02157207578420639,
+          "max_delta": 0.011777501553297043,
+          "bootstrap_mean_delta_ci95": [
+            -0.002847378163963773,
+            -0.00010992075501926903
+          ],
+          "bootstrap_probability_mean_delta_lt_zero": 0.98348,
+          "exact_sign_test_two_sided_p": 0.1351564508456704,
+          "permutation_sign_flip": {
+            "p_two_sided": 0.051359743201283996,
+            "method": "monte_carlo_sign_flip",
+            "draws": 200000,
+            "non_tied_n": 45,
+            "null_mean_observed": -0.0014839336553551321
+          }
+        },
+        "fixed": {
+          "n": 48,
+          "wins_gate_lower_rmse": 35,
+          "ties": 6,
+          "losses_gate_higher_rmse": 7,
+          "dominance_fraction_excluding_ties": 0.8333333333333334,
+          "mean_delta_gate_minus_comparator": -0.017762248441613337,
+          "median_delta": -0.00421379879117012,
+          "min_delta": -0.13699105009436607,
+          "max_delta": 0.00924411416053772,
+          "bootstrap_mean_delta_ci95": [
+            -0.027216139928517197,
+            -0.009671023577622388
+          ],
+          "bootstrap_probability_mean_delta_lt_zero": 1.0,
+          "exact_sign_test_two_sided_p": 1.5097200957825407e-05,
+          "permutation_sign_flip": {
+            "p_two_sided": 4.9999750001249995e-06,
+            "method": "monte_carlo_sign_flip",
+            "draws": 200000,
+            "non_tied_n": 42,
+            "null_mean_observed": -0.020299712504700956
+          }
+        }
+      },
+      "selection_counts": {
+        "cross025": 46,
+        "limit05": 2
+      },
+      "selection_diagnostics": {
+        "record_files": 48,
+        "record_unique_episode_ids": 48,
+        "duplicate_record_episode_ids": [],
+        "fixture_rows": 48,
+        "fixture_unique_episode_ids": 48,
+        "fixture_duplicate_episode_ids": [],
+        "fixture_duplicate_row_hashes": [],
+        "record_fixture_id_set_equal": true,
+        "fixture_metadata_exists": true,
+        "fixture_metadata_contains_private_truth": true,
+        "selection_consistency_failures": [],
+        "selection_consistency_pass": true,
+        "actions_unchanged": true,
+        "round3_raw_exact_all": true,
+        "round3_raw_full_exact_all": true,
+        "runner_claims_all_pass": true
+      },
+      "diagnostic_summary": {
+        "q_gap_zero_count": 48,
+        "coverage_below_2of3_any_count": 0,
+        "eligible_count_distribution": {
+          "3": 48
+        },
+        "chosen_q_max_range": [
+          0.01181007657125281,
+          0.17122417036984136
+        ],
+        "chosen_q_max_mean": 0.06980033489685944,
+        "chosen_loo_mean_range": [
+          0.011786728545623536,
+          0.13078998170627187
+        ],
+        "chosen_coverage_range": [
+          1.0,
+          1.0
+        ],
+        "chosen_coverage_mean": 1.0,
+        "fallback_cross025_count": 46
+      }
+    },
+    "b1": {
+      "n": 16,
+      "comparisons": {
+        "cross025": {
+          "n": 16,
+          "wins_gate_lower_rmse": 1,
+          "ties": 15,
+          "losses_gate_higher_rmse": 0,
+          "dominance_fraction_excluding_ties": 1.0,
+          "mean_delta_gate_minus_comparator": -0.004476388217881322,
+          "median_delta": 0.0,
+          "min_delta": -0.07162221148610115,
+          "max_delta": 0.0,
+          "bootstrap_mean_delta_ci95": [
+            -0.013429164653643966,
+            0.0
+          ],
+          "bootstrap_probability_mean_delta_lt_zero": 0.64674,
+          "exact_sign_test_two_sided_p": 1.0,
+          "permutation_sign_flip": {
+            "p_two_sided": 1.0,
+            "method": "exact_sign_flip",
+            "draws": 2,
+            "non_tied_n": 1,
+            "null_mean_observed": -0.07162221148610115
+          }
+        },
+        "limit05": {
+          "n": 16,
+          "wins_gate_lower_rmse": 0,
+          "ties": 16,
+          "losses_gate_higher_rmse": 0,
+          "dominance_fraction_excluding_ties": 0.5,
+          "mean_delta_gate_minus_comparator": 0.0,
+          "median_delta": 0.0,
+          "min_delta": 0.0,
+          "max_delta": 0.0,
+          "bootstrap_mean_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_probability_mean_delta_lt_zero": 0.0,
+          "exact_sign_test_two_sided_p": 1.0,
+          "permutation_sign_flip": {
+            "p_two_sided": 1.0,
+            "method": "exact_sign_flip",
+            "draws": 1,
+            "null_mean_observed": 0.0
+          }
+        },
+        "uncertainty": {
+          "n": 16,
+          "wins_gate_lower_rmse": 7,
+          "ties": 3,
+          "losses_gate_higher_rmse": 6,
+          "dominance_fraction_excluding_ties": 0.5384615384615384,
+          "mean_delta_gate_minus_comparator": -0.000540737179107964,
+          "median_delta": 0.0,
+          "min_delta": -0.006661110557615757,
+          "max_delta": 0.0018646763637661934,
+          "bootstrap_mean_delta_ci95": [
+            -0.0015969691274221986,
+            0.0002471851476002486
+          ],
+          "bootstrap_probability_mean_delta_lt_zero": 0.87072,
+          "exact_sign_test_two_sided_p": 1.0,
+          "permutation_sign_flip": {
+            "p_two_sided": 0.39404296875,
+            "method": "exact_sign_flip",
+            "draws": 8192,
+            "non_tied_n": 13,
+            "null_mean_observed": -0.0006655226819790327
+          }
+        },
+        "fixed": {
+          "n": 16,
+          "wins_gate_lower_rmse": 14,
+          "ties": 2,
+          "losses_gate_higher_rmse": 0,
+          "dominance_fraction_excluding_ties": 1.0,
+          "mean_delta_gate_minus_comparator": -0.01873783569317311,
+          "median_delta": -0.001382376067340374,
+          "min_delta": -0.14725589379668236,
+          "max_delta": 0.0,
+          "bootstrap_mean_delta_ci95": [
+            -0.04107475393393543,
+            -0.0014031977349077346
+          ],
+          "bootstrap_probability_mean_delta_lt_zero": 1.0,
+          "exact_sign_test_two_sided_p": 0.0001220703125,
+          "permutation_sign_flip": {
+            "p_two_sided": 0.0001220703125,
+            "method": "exact_sign_flip",
+            "draws": 16384,
+            "non_tied_n": 14,
+            "null_mean_observed": -0.02141466936362641
+          }
+        }
+      },
+      "selection_counts": {
+        "cross025": 15,
+        "limit05": 1
+      },
+      "selection_diagnostics": {
+        "record_files": 16,
+        "record_unique_episode_ids": 16,
+        "duplicate_record_episode_ids": [],
+        "fixture_rows": 16,
+        "fixture_unique_episode_ids": 16,
+        "fixture_duplicate_episode_ids": [],
+        "fixture_duplicate_row_hashes": [],
+        "record_fixture_id_set_equal": true,
+        "fixture_metadata_exists": true,
+        "fixture_metadata_contains_private_truth": true,
+        "selection_consistency_failures": [],
+        "selection_consistency_pass": true,
+        "actions_unchanged": true,
+        "round3_raw_exact_all": true,
+        "round3_raw_full_exact_all": true,
+        "runner_claims_all_pass": true
+      },
+      "diagnostic_summary": {
+        "q_gap_zero_count": 16,
+        "coverage_below_2of3_any_count": 0,
+        "eligible_count_distribution": {
+          "3": 16
+        },
+        "chosen_q_max_range": [
+          0.015921077090292897,
+          0.13825714318774823
+        ],
+        "chosen_q_max_mean": 0.07626918030148468,
+        "chosen_loo_mean_range": [
+          0.015817133146028763,
+          0.12616659683001738
+        ],
+        "chosen_coverage_range": [
+          1.0,
+          1.0
+        ],
+        "chosen_coverage_mean": 1.0,
+        "fallback_cross025_count": 15
+      }
+    }
+  },
+  "cross_block_overlap": [
+    {
+      "blocks": [
+        "v3_002",
+        "v3_003"
+      ],
+      "episode_id_overlap_count": 48,
+      "fixture_exact_duplicate_count": 0,
+      "fixture_exact_duplicate_episode_ids": []
+    },
+    {
+      "blocks": [
+        "v3_002",
+        "b1"
+      ],
+      "episode_id_overlap_count": 16,
+      "fixture_exact_duplicate_count": 16,
+      "fixture_exact_duplicate_episode_ids": [
+        "test_001",
+        "test_002",
+        "test_003",
+        "test_004",
+        "test_005",
+        "test_006",
+        "test_007",
+        "test_008",
+        "test_009",
+        "test_010",
+        "test_011",
+        "test_012",
+        "test_013",
+        "test_014",
+        "test_015",
+        "test_016"
+      ]
+    },
+    {
+      "blocks": [
+        "v3_003",
+        "b1"
+      ],
+      "episode_id_overlap_count": 16,
+      "fixture_exact_duplicate_count": 0,
+      "fixture_exact_duplicate_episode_ids": []
+    }
+  ],
+  "pooled_unique_episode_rows": 384,
+  "pooled_unique_comparisons": {
+    "cross025": {
+      "n": 96,
+      "wins_gate_lower_rmse": 5,
+      "ties": 91,
+      "losses_gate_higher_rmse": 0,
+      "dominance_fraction_excluding_ties": 1.0,
+      "mean_delta_gate_minus_comparator": -0.00323927728459239,
+      "median_delta": 0.0,
+      "min_delta": -0.07162221148610115,
+      "max_delta": 0.0,
+      "bootstrap_mean_delta_ci95": [
+        -0.006304087534469242,
+        -0.0007245641124124328
+      ],
+      "bootstrap_probability_mean_delta_lt_zero": 0.99396,
+      "exact_sign_test_two_sided_p": 0.0625,
+      "permutation_sign_flip": {
+        "p_two_sided": 0.0625,
+        "method": "exact_sign_flip",
+        "draws": 32,
+        "non_tied_n": 5,
+        "null_mean_observed": -0.06219412386417389
+      }
+    },
+    "fixed": {
+      "n": 96,
+      "wins_gate_lower_rmse": 79,
+      "ties": 8,
+      "losses_gate_higher_rmse": 9,
+      "dominance_fraction_excluding_ties": 0.8977272727272727,
+      "mean_delta_gate_minus_comparator": -0.018755310150330235,
+      "median_delta": -0.005681215901859105,
+      "min_delta": -0.14725589379668236,
+      "max_delta": 0.00924411416053772,
+      "bootstrap_mean_delta_ci95": [
+        -0.025194972151200545,
+        -0.012967961493177424
+      ],
+      "bootstrap_probability_mean_delta_lt_zero": 1.0,
+      "exact_sign_test_two_sided_p": 4.152441283052301e-15,
+      "permutation_sign_flip": {
+        "p_two_sided": 4.9999750001249995e-06,
+        "method": "monte_carlo_sign_flip",
+        "draws": 200000,
+        "non_tied_n": 88,
+        "null_mean_observed": -0.020460338345814802
+      }
+    },
+    "limit05": {
+      "n": 96,
+      "wins_gate_lower_rmse": 1,
+      "ties": 95,
+      "losses_gate_higher_rmse": 0,
+      "dominance_fraction_excluding_ties": 1.0,
+      "mean_delta_gate_minus_comparator": -7.450658207138379e-05,
+      "median_delta": 0.0,
+      "min_delta": -0.007152631878852844,
+      "max_delta": 0.0,
+      "bootstrap_mean_delta_ci95": [
+        -0.00022351974621415138,
+        0.0
+      ],
+      "bootstrap_probability_mean_delta_lt_zero": 0.63216,
+      "exact_sign_test_two_sided_p": 1.0,
+      "permutation_sign_flip": {
+        "p_two_sided": 1.0,
+        "method": "exact_sign_flip",
+        "draws": 2,
+        "non_tied_n": 1,
+        "null_mean_observed": -0.007152631878852844
+      }
+    },
+    "uncertainty": {
+      "n": 96,
+      "wins_gate_lower_rmse": 53,
+      "ties": 6,
+      "losses_gate_higher_rmse": 37,
+      "dominance_fraction_excluding_ties": 0.5888888888888889,
+      "mean_delta_gate_minus_comparator": -0.002137141784080162,
+      "median_delta": -6.417878466891125e-05,
+      "min_delta": -0.07546315714716911,
+      "max_delta": 0.011777501553297043,
+      "bootstrap_mean_delta_ci95": [
+        -0.004109540159276055,
+        -0.0007548399569723566
+      ],
+      "bootstrap_probability_mean_delta_lt_zero": 0.9999,
+      "exact_sign_test_two_sided_p": 0.11334435404342065,
+      "permutation_sign_flip": {
+        "p_two_sided": 0.00047999760001199996,
+        "method": "monte_carlo_sign_flip",
+        "draws": 200000,
+        "non_tied_n": 90,
+        "null_mean_observed": -0.0022796179030188392
+      }
+    }
+  },
+  "duplicate_block_pairs": [
+    {
+      "blocks": [
+        "v3_002",
+        "b1"
+      ],
+      "episode_id_overlap_count": 16,
+      "fixture_exact_duplicate_count": 16,
+      "fixture_exact_duplicate_episode_ids": [
+        "test_001",
+        "test_002",
+        "test_003",
+        "test_004",
+        "test_005",
+        "test_006",
+        "test_007",
+        "test_008",
+        "test_009",
+        "test_010",
+        "test_011",
+        "test_012",
+        "test_013",
+        "test_014",
+        "test_015",
+        "test_016"
+      ]
+    }
+  ],
+  "pooling_note": "b1 exact fixture rows duplicate v3_002 test_001..test_016 and is excluded from pooled unique summary; v3_003 has same labels but distinct fixture rows.",
+  "leakage_review": {
+    "selector_inputs": "frozen fixture fields plus source-record parameters",
+    "selection_excludes": "private truth, held-out target, scorer metrics",
+    "selection_flags_all_pass": true,
+    "official_scorer_private_access": "score.py reads private test arrays after records are written for endpoint reporting. This is outside gate selection."
+  }
+}
