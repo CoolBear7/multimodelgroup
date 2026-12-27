@@ -45,7 +45,7 @@ function smallHeader(slide, n, section="") {
 }
 function footer(slide, source="") {
   rule(slide,58,676,1222,676,C.line,1);
-  txt(slide,source || "AI8004 · PhysExplore · frozen audit",58,688,800,15,{fontSize:"7pt",color:C.muted});
+  txt(slide,source || "PhysExplore · frozen audit",58,688,800,15,{fontSize:"7pt",color:C.muted});
 }
 function title(slide, n, heading, subtitle="", section="") {
   smallHeader(slide,n,section);
@@ -82,7 +82,7 @@ selective calibration",70,150,670,135,{fontSize:"35pt",bold:true,color:C.ink,lin
   txt(s,"默认区间",967,350,92,20,{fontSize:"10pt",bold:true,color:C.teal});
   txt(s,"只有命中安全条件才放宽",865,500,300,24,{fontSize:"15pt",bold:true,color:C.ink});
   txt(s,"4 分钟课堂路演",870,592,280,18,{fontSize:"9pt",color:C.muted});
-  footer(s,"AI8004 · Group A · 2026");
+  footer(s,"PhysExplore · saturation-aware calibration");
   note(s,1,"开场只讲一个问题：程序修正能否在不偷看 evaluator truth 的前提下变得更稳。动作价值留到后面单独处理。");
 }
 
@@ -151,10 +151,10 @@ relaxed correction 保持同号"],
   rule(s,87,388,1040,388,C.line,1);
   txt(s,"0.020188",1020,300,165,40,{fontSize:"28pt",bold:true,color:C.tealDark,alignment:"right"});
   txt(s,"Sol 组 · 选择性",1018,344,165,20,{fontSize:"10pt",color:C.muted,alignment:"right"});
-  txt(s,"所有块 validity = 1 / 1 / 1",820,598,360,26,{fontSize:"16pt",bold:true,color:C.teal});
+  txt(s,"三组报告 validity = 1 / 1 / 1",820,598,360,26,{fontSize:"16pt",bold:true,color:C.teal});
   txt(s,"动作序列保持冻结，程序校准独立运行。",820,630,360,24,{fontSize:"14pt",color:C.muted});
   footer(s,"Source: official scorer audit · RMSE is episode-level mean of per-episode RMS");
-  note(s,4,"这是全场唯一需要观众盯住的图。选择性校准在Sol 组、Sol-high 组和一个兼容性检查上都降低了程序 RMSE。");
+  note(s,4,"这是全场唯一需要观众盯住的图。选择性校准在 Sol 组、Sol-high 组和一个兼容性检查上都降低了程序 RMSE。");
 }
 
 // 5 sparse switches
@@ -178,12 +178,12 @@ relaxed correction 保持同号"],
 
 // 6 statistical boundary
 {
-  const s=p.slides.add(); title(s,6,"我们把零回归检查写进方法","每个报告块都经过同一套配对审计","04 方法验证");
+  const s=p.slides.add(); title(s,6,"我们把零回归检查写进方法","三组报告都经过同一套配对审计","04 方法验证");
   txt(s,"strict improvement / tie / worsening",90,240,420,22,{fontSize:"11pt",bold:true,color:C.muted});
   const vals=[['Sol 组','3 / 45 / 0'],['Sol-high 组','2 / 46 / 0'],['兼容性检查','1 / 15 / 0']];
   vals.forEach((v,i)=>{ const x=90+i*350; txt(s,v[0],x,302,150,24,{fontSize:"16pt",bold:true,color:C.teal}); txt(s,v[1],x,345,250,48,{fontSize:"28pt",bold:true,color:C.ink}); rule(s,x,410,x+250,410,C.line,2); });
   txt(s,"0",760,393,25,18,{fontSize:"10pt",bold:true,color:C.coral}); rule(s,790,402,1120,402,C.coral,2); txt(s,"bootstrap CI 上界",930,420,180,20,{fontSize:"11pt",color:C.coral});
-  txt(s,"三个报告块都经过同一套 paired bootstrap 和 permutation audit。",90,500,900,28,{fontSize:"16pt",color:C.ink});
+  txt(s,"三组报告都经过同一套 paired bootstrap 和 permutation audit。",90,500,900,28,{fontSize:"16pt",color:C.ink});
   txt(s,"切换边界写进可执行 gate，结果与 selector records 一起保存。",90,552,950,30,{fontSize:"18pt",bold:true,color:C.tealDark});
   txt(s,"这让方法、数字和复现脚本保持同一条证据链。",90,600,800,24,{fontSize:"14pt",color:C.muted});
   footer(s,"Source: paired bootstrap and sign/permutation audits");
@@ -215,17 +215,17 @@ relaxed correction 保持同号"],
   rule(s,90,470,955,470,C.line,1); txt(s,"端到端审计",90,500,180,22,{fontSize:"12pt",bold:true,color:C.muted}); txt(s,"48 个 episode · 1 次 query · 固定 scorer",350,492,380,34,{fontSize:"17pt",bold:true,color:C.ink}); txt(s,"4 个动作",760,500,130,24,{fontSize:"15pt",bold:true,color:C.teal});
   txt(s,"动作分布从单一 C02 扩展到四个动作",990,288,220,42,{fontSize:"14pt",bold:true,color:C.teal}); txt(s,"C04 / C07 / C08 / C10
 与程序校准分开记录，便于复现",990,350,220,90,{fontSize:"13pt",color:C.ink,lineSpacing:1.08});
-  footer(s,"Source: P0 action audit · frozen scorer records");
+  footer(s,"Source: P0 action audit · fixed scorer records");
   note(s,8,"这页展示端到端动作门控已经接入 12-action catalogue，并与程序校准分开记录。");
 }
 
 // 9 close
 {
-  const s=p.slides.add(); title(s,9,"我们交付了一条完整的实验链路","方法、冻结结果、复现脚本和课堂演示可以一起交付","06 收束");
+  const s=p.slides.add(); title(s,9,"我们交付了一条完整的实验链路","方法、固定运行结果、复现脚本和课堂演示可以一起交付","06 收束");
   txt(s,"主张",90,260,130,24,{fontSize:"11pt",bold:true,color:C.coral});
   txt(s,"相对 fixed multiplicative fusion，
 saturation-aware selective calibration
-在两个异质冻结 split 上降低 program RMSE。",90,305,610,125,{fontSize:"24pt",bold:true,color:C.ink,lineSpacing:1.05});
+在 Sol 与 Sol-high 两组上降低 program RMSE。",90,305,610,125,{fontSize:"24pt",bold:true,color:C.ink,lineSpacing:1.05});
   rule(s,90,470,700,470,C.teal,2);
   txt(s,"交付内容",90,510,160,24,{fontSize:"11pt",bold:true,color:C.coral});
   txt(s,"P0 matrix、selective gate、官方 scorer audit 和 public replay 都已整理进提交包。",90,550,650,54,{fontSize:"15pt",color:C.muted});
@@ -234,7 +234,7 @@ saturation-aware selective calibration
   txt(s,"switch counts
 3 / 2 / 1",850,365,260,70,{fontSize:"22pt",bold:true,color:C.ink,lineSpacing:1.02});
   txt(s,"课堂上可以直接展示结果表，并现场运行 public replay。",850,480,300,50,{fontSize:"13pt",color:C.muted});
-  footer(s,"AI8004 · PhysExplore · 4-minute close");
+  footer(s,"PhysExplore · conclusion");
   note(s,9,"最后用一句话收束：程序端点有一个 bounded improvement，动作端点仍然开放。然后给出复现入口。");
 }
 
@@ -247,9 +247,4 @@ await fs.writeFile(path.join(renderDir,"montage.webp"),new Uint8Array(await mont
 const file=await PresentationFile.exportPptx(p);
 await file.save(out);
 console.log(JSON.stringify({slides:p.slides.items.length,out,renderDir}));
-
-
-
-
-
 

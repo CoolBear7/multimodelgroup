@@ -79,7 +79,7 @@ Saturation-aware selective calibration 默认保留固定 clamp。只有在候�
 
 ### 作者信息
 
-作者姓名已经写入论文模板：熊祺、周俊祐、肖畅、谢宇凡、冯云飞。贡献比例目前按每人 20% 编译，组内最终核算不同时直接修改 `../paper/authors.tex`。
+公开仓库不重复个人姓名。作者和贡献比例由 `../paper/authors.tex` 维护。
 
 所有成员都应记住主张边界。当前证据支持冻结动作下的可执行程序误差降低，不支持动作价值提高或广泛的模型家族优势。
 ## 先看什么
@@ -144,4 +144,3 @@ multimodelgroup/
 ```
 
 课堂展示时，先讲 `docs/讲稿_代讲版.md`，再打开 `deliverables/展示PPT.pptx`。现场复现时，从仓库根目录运行上面的 public replay 命令。
-

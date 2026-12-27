@@ -4,8 +4,10 @@ The portable smoke test runs from an empty working directory. The wrapper
 resolves its source records and public fixtures relative to its own file, so no
 repository-specific working directory is required.
 
+Run this block from the repository root.
+
 ```powershell
-$bundle = (Resolve-Path .\SATURATION_GATE_REPRO_BUNDLE_DRAFT)
+$bundle = (Resolve-Path .\repro)
 $clean = Join-Path $env:TEMP ("saturation_gate_smoke_" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $clean | Out-Null
 Push-Location $clean

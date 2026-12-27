@@ -26,8 +26,3 @@ Saturation-aware selective calibration 默认保留固定的 cross-observation c
 - `../paper/authors.tex` 保留 5 行作者和贡献比例模板。
 - `../presentation/notes.txt` 是逐页讲稿。
 - `../presentation/slides.in` 和 `../presentation/build_ppt_master.mjs` 是 PPT 源文件。
-
-
-
-
-

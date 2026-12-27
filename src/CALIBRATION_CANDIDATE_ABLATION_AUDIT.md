@@ -31,4 +31,8 @@ All-three and cross025+limit05 match exactly in every block, including records a
 
 Reproduction
 
-`python C:\projects\Multi-model\CALIBRATION_CANDIDATE_ABLATION.py`
+The archived ablation run used evaluator-side handoff inputs and is not a
+portable command in this repository. From the repository root, run the public
+fixture-only replay instead.
+
+`python .\repro\public_selector_replay.py --output .\replay_output`

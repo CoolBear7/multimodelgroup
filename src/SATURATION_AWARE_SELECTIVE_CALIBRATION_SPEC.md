@@ -54,11 +54,12 @@ of broad action-value or model-family superiority.
 
 ## Reproduction
 
+The archived audit scripts use evaluator-side handoff inputs and are not the
+portable entry point for this repository. From the repository root, run the
+public fixture-only replay instead.
+
 ```powershell
-python -m py_compile C:\projects\Multi-model\IMPROVEMENT_CASE_DIAGNOSIS_GATE.py
-python C:\projects\Multi-model\IMPROVEMENT_CASE_DIAGNOSIS_GATE.py
-python C:\projects\Multi-model\DOMINANCE_STAT_AUDIT.py
-python C:\projects\Multi-model\INDEPENDENT_SEED_RECHECK.py
+python .\repro\public_selector_replay.py --output .\replay_output
 ```
 
 Official `score.py` and `verify.py` pass for v3_002, v3_003, and b1. The

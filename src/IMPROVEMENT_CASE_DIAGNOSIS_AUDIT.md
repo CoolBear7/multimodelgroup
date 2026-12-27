@@ -25,13 +25,17 @@ against the fixed 1.10/2-of-3 gate because its decisions are identical.
 
 ## Validation commands
 
-```text
-python -m py_compile C:\projects\Multi-model\IMPROVEMENT_CASE_DIAGNOSIS_GATE.py
-python C:\projects\Multi-model\IMPROVEMENT_CASE_DIAGNOSIS_GATE.py
+The archived scorer run used evaluator-side handoff inputs and is not a
+portable command in this repository. From the repository root, run the public
+fixture-only replay instead.
+
+```powershell
+python .\repro\public_selector_replay.py --output .\replay_output
 ```
 
-`py_compile` passed. The scorer and verifier subprocesses in the second command
-passed for all three blocks with pair, program, and action validity equal to 1.
+The historical scorer and verifier subprocesses passed for all three blocks
+with pair, program, and action validity equal to 1. Their evaluator-side input
+arrays are not included in this public repository.
 
 ## Artifacts
 

@@ -162,7 +162,7 @@ b1 compatibility & 16 & 0.045399 & 0.031137 & \textbf{0.026661} & 1 & 1/1/1 \\
 \subsection{Calibration and transfer rows}
 The E2E gate reaches 0.8611 official-scorer distinguishable revision accuracy over 36 non-equivalent episodes and 0.0833 equivalent inconclusive over 12 equivalent episodes. The independent ungated row reaches 1.0000 and 0.0000 on the same respective denominators. The earlier v3\_002 post-decision gate reaches 0.6667 official-scorer distinguishable revision accuracy and 0.1667 equivalent inconclusive, but it reuses the old C02 action sequence. It is therefore a calibration/program-output control rather than evidence that gate-driven action selection improved.
 
-Astra and Luna reproduce the E2E action distribution and metrics under controlled agent-family runs. These rows verify that the frozen policy can be transferred to the two agent-family labels used in the course workflow. They are not live remote Astra or Luna API experiments, and they should not be interpreted as deployment evidence.
+Astra and Luna reproduce the E2E action distribution and metrics under controlled agent-family runs. These rows verify that the frozen policy can be transferred to the two agent-family labels used in the evaluated workflow. They are not live remote Astra or Luna API experiments, and they should not be interpreted as deployment evidence.
 
 As a supporting cross-split audit, standard fusion on v3\_002 reaches 0.041631, multiplicative fusion reaches 0.039936, fixed-clamp calibration reaches 0.023792, and the selective gate reaches 0.020188. The v3\_002 and v3\_003 action and calibration values are not pooled because their splits and base action policies differ. All verifier rows have valid pair/program/action rates of 1.0 and preserve their base action sequences. The positive claim is limited to program-quality improvement under the fixed public fixture-only selective calibrator. The b1 block is a compatibility check and duplicates v3\_002 fixtures.
 
@@ -271,14 +271,3 @@ M. Martinez and M. Monperrus. Astor: Exploring the design space of generate-and-
 \end{thebibliography}
 
 \end{document}
-
-
-
-
-
-
-
-
-
-
-

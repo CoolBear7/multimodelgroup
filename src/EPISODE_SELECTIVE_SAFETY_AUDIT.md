@@ -15,6 +15,10 @@ Paired intervals are 20,000 episode-bootstrap draws of method-minus-cross025 pro
 
 ## Reproduction
 
-`python C:\projects\Multi-model\EPISODE_SELECTIVE_SAFETY.py`
+The archived safety sweep used evaluator-side handoff inputs and is not a
+portable command in this repository. From the repository root, run the public
+fixture-only replay instead.
+
+`python .\repro\public_selector_replay.py --output .\replay_output`
 
 Each variant/block invokes the frozen official score.py and verify.py. Outputs are isolated under EPISODE_SELECTIVE_SAFETY_RECORDS, EPISODE_SELECTIVE_SAFETY_RESULTS, and EPISODE_SELECTIVE_SAFETY_DETAILS. No paper or presentation file is modified.

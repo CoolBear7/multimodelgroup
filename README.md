@@ -1,11 +1,11 @@
 # PhysExplore-5
 
-这是上交 SAI 多模态课程大作业的可协作源码仓库。项目研究一个窄而完整的多模态科学代理循环：模型先根据公开观测选择测量动作，动作冻结后修订可执行程序，最后由 scorer 评估。
+这是 PhysExplore-5 的公开研究源码仓库。项目研究一个窄而完整的多模态科学代理循环：模型先根据公开观测选择测量动作，动作冻结后修订可执行程序，最后由 scorer 评估。
 
 ## 先看什么
 
 1. 打开 [`docs/START_HERE.md`](docs/START_HERE.md)，先看完整故事和逐项结果。
-2. 打开 [`docs/讲稿_代讲版.md`](docs/讲稿_代讲版.md)，组员可以直接代讲 9 页 PPT。
+2. 打开 [`docs/讲稿_代讲版.md`](docs/讲稿_代讲版.md)，协作者可以直接代讲 9 页 PPT。
 3. 查看 [`deliverables/展示PPT.pptx`](deliverables/展示PPT.pptx) 和 [`deliverables/论文.pdf`](deliverables/论文.pdf)。
 
 ## 我们做了什么
@@ -38,20 +38,12 @@ python -m pip install numpy
 - `src/` 方法规范和审计脚本。
 - `paper/` NeurIPS 论文源文件和作者模板。
 - `presentation/` PPT 源文件、逐页 notes 和构建脚本。
-- `deliverables/` 当前论文 PDF 和课堂 PPT。
-- `docs/` 组员交接、故事线和代讲稿。
+- `deliverables/` 当前论文 PDF 和展示 PPT。
+- `docs/` 协作者交接、故事线和代讲稿。
 
-## 组员
+## Contributors
 
-- 熊祺（组长）
-- 周俊祐
-- 肖畅
-- 谢宇凡
-- 冯云飞
-
-讲稿不预设讲解分工，组员自行决定一人连续讲或多人接力。
-
-论文作者模板当前按每人 20% 编译，组内最终核算不同时直接修改 `paper/authors.tex`。
+作者和具体贡献比例由 `paper/authors.tex` 维护，公开 README 不重复个人信息。
 
 ## 公开性边界
 
@@ -60,5 +52,4 @@ python -m pip install numpy
 
 ## 从源码重新生成
 
-论文源码位于 `paper/`，在该目录运行 `tectonic -X compile main.tex` 可重新编译。PPT 的可编辑源文件位于 `presentation/`。构建脚本需要设置 `ARTIFACT_TOOL_RUNTIME` 指向本机的 artifact-tool runtime，当前提交包已经包含可直接展示的 `deliverables/展示PPT.pptx`，组员不需要重新构建才能代讲。
-
+论文源码位于 `paper/`，在该目录运行 `tectonic -X compile main.tex` 可重新编译。PPT 的可编辑源文件位于 `presentation/`。构建脚本需要设置 `ARTIFACT_TOOL_RUNTIME` 指向本机的 artifact-tool runtime，当前仓库已经包含可直接展示的 `deliverables/展示PPT.pptx`，协作者不需要重新构建即可展示。

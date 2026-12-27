@@ -272,7 +272,7 @@ def main() -> None:
         p = s["paired_vs_cross025"]
         v = s["validity"]
         lines.append(f"| {s['variant']} | {s['block']} | {s['program_rmse']:.10f} | [{p['ci95'][0]:.10f}, {p['ci95'][1]:.10f}] | {p['improved_count']}/{p['tied_count']}/{p['worsened_count']} | {s['adoption_count']}/{s['n']} ({s['adoption_rate']:.4f}) | {s['gate_counts']} | pair={v['valid_pair']:.1f}, program={v['program_valid']:.1f}, action={v['valid_action']:.1f} | {s['action_unchanged']} |")
-    lines += ["", "## Reproduction", "", "`python C:\\projects\\Multi-model\\EPISODE_SELECTIVE_SAFETY.py`", "", "Each variant/block invokes the frozen official score.py and verify.py. Outputs are isolated under EPISODE_SELECTIVE_SAFETY_RECORDS, EPISODE_SELECTIVE_SAFETY_RESULTS, and EPISODE_SELECTIVE_SAFETY_DETAILS. No paper or presentation file is modified."]
+    lines += ["", "## Reproduction", "", "The archived safety sweep used evaluator-side handoff inputs. For the portable public check, run `python .\\repro\\public_selector_replay.py --output .\\replay_output` from the repository root.", "", "Each historical variant/block invoked the frozen official score.py and verify.py. Outputs are isolated under EPISODE_SELECTIVE_SAFETY_RECORDS, EPISODE_SELECTIVE_SAFETY_RESULTS, and EPISODE_SELECTIVE_SAFETY_DETAILS. No paper or presentation file is modified."]
     (ROOT / "EPISODE_SELECTIVE_SAFETY_AUDIT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(json.dumps(summaries, indent=2))
 
