@@ -10,11 +10,11 @@ Saturation-aware selective calibration 默认保留固定的 cross-observation c
 
 | 课堂名称 | 复现包内部 ID | selective RMSE | fixed clamp | fixed multiplicative | 选择性切换 | validity |
 |---|---|---:|---:|---:|---:|---|
-| 冻结块 A | `v3_002` | 0.020188 | 0.023792 | 0.039936 | 3/48 | 1/1/1 |
-| 冻结块 B | `v3_003` | 0.018859 | 0.021734 | 0.036622 | 2/48 | 1/1/1 |
-| 兼容性块 | `b1` | 0.026661 | 0.031137 | 0.045399 | 1/16 | 1/1/1 |
+| Sol 组 | `v3_002` | 0.020188 | 0.023792 | 0.039936 | 3/48 | 1/1/1 |
+| Sol-high 组 | `v3_003` | 0.018859 | 0.021734 | 0.036622 | 2/48 | 1/1/1 |
+| 兼容性检查 | `b1` | 0.026661 | 0.031137 | 0.045399 | 1/16 | 1/1/1 |
 
-相对 fixed multiplicative fusion，三组 paired interval 都严格为负。fixed-clamp 对比是稀疏样本并含有 exact ties，因此论文把它表述为有界的 zero-regression 结果，不写成逐块显著性结论。兼容性块复用了冻结块 A 的 fixture rows，用于检查兼容性。
+相对 fixed multiplicative fusion，三组 paired interval 都严格为负。fixed-clamp 对比是稀疏样本并含有 exact ties，因此论文把它表述为有界的 zero-regression 结果，不写成逐块显著性结论。兼容性检查复用了 Sol 组的 fixture rows，用于检查兼容性。
 
 ## 复现入口
 
@@ -26,4 +26,8 @@ Saturation-aware selective calibration 默认保留固定的 cross-observation c
 - `../paper/authors.tex` 保留 5 行作者和贡献比例模板。
 - `../presentation/notes.txt` 是逐页讲稿。
 - `../presentation/slides.in` 和 `../presentation/build_ppt_master.mjs` 是 PPT 源文件。
+
+
+
+
 

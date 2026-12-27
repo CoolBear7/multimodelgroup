@@ -139,28 +139,28 @@ relaxed correction 保持同号"],
 
 // 4. Main result
 {
-  const s=p.slides.add(); title(s,4,"程序误差大约减半","三个冻结块都朝同一个方向","03 结果");
+  const s=p.slides.add(); title(s,4,"程序误差大约减半","Sol 与 Sol-high 都朝同一个方向","03 结果");
   txt(s,"program RMSE",90,232,180,20,{fontSize:"11pt",bold:true,color:C.muted});
   const xLabel=90, xBar=330, xVal=900, max=0.05;
   const rows=[
-    ["冻结块 A · 固定乘法",0.039936,C.grid,C.muted], ["冻结块 A · 选择性校准",0.020188,C.teal,C.tealDark],
-    ["冻结块 B · 固定乘法",0.036622,C.grid,C.muted], ["冻结块 B · 选择性校准",0.018859,C.teal,C.tealDark],
-    ["兼容性块 · 固定乘法",0.045399,C.grid,C.muted], ["兼容性块 · 选择性校准",0.026661,C.teal,C.tealDark]
+    ["Sol 组 · 固定乘法",0.039936,C.grid,C.muted], ["Sol 组 · 选择性校准",0.020188,C.teal,C.tealDark],
+    ["Sol-high 组 · 固定乘法",0.036622,C.grid,C.muted], ["Sol-high 组 · 选择性校准",0.018859,C.teal,C.tealDark],
+    ["兼容性检查 · 固定乘法",0.045399,C.grid,C.muted], ["兼容性检查 · 选择性校准",0.026661,C.teal,C.tealDark]
   ];
   rows.forEach((r,i)=>{ const y=275+i*52; txt(s,r[0],xLabel,y+5,220,20,{fontSize:"11pt",bold:i%2===1,color:r[3]}); bar(s,xBar,y,500,23,r[1],max,r[2]); txt(s,r[1].toFixed(6),xVal,y+3,110,22,{fontSize:"12pt",bold:true,color:r[3],alignment:"right"}); });
   rule(s,87,388,1040,388,C.line,1);
   txt(s,"0.020188",1020,300,165,40,{fontSize:"28pt",bold:true,color:C.tealDark,alignment:"right"});
-  txt(s,"冻结块 A · 选择性",1018,344,165,20,{fontSize:"10pt",color:C.muted,alignment:"right"});
+  txt(s,"Sol 组 · 选择性",1018,344,165,20,{fontSize:"10pt",color:C.muted,alignment:"right"});
   txt(s,"所有块 validity = 1 / 1 / 1",820,598,360,26,{fontSize:"16pt",bold:true,color:C.teal});
   txt(s,"动作序列保持冻结，程序校准独立运行。",820,630,360,24,{fontSize:"14pt",color:C.muted});
   footer(s,"Source: official scorer audit · RMSE is episode-level mean of per-episode RMS");
-  note(s,4,"这是全场唯一需要观众盯住的图。选择性校准在两个异质冻结块和一个兼容性块上都降低了程序 RMSE。");
+  note(s,4,"这是全场唯一需要观众盯住的图。选择性校准在Sol 组、Sol-high 组和一个兼容性检查上都降低了程序 RMSE。");
 }
 
 // 5 sparse switches
 {
   const s=p.slides.add(); title(s,5,"收益来自 6 个 episode","大多数样本完全不动","03 结果");
-  const blocks=[['冻结块 A',48,3,45],['冻结块 B',48,2,46],['兼容性块',16,1,15]];
+  const blocks=[['Sol 组',48,3,45],['Sol-high 组',48,2,46],['兼容性检查',16,1,15]];
   blocks.forEach((b,i)=>{
     const y=260+i*105; txt(s,b[0],90,y,150,28,{fontSize:"20pt",bold:true,color:C.ink});
     txt(s,`${b[2]} 次切换`,270,y+2,150,24,{fontSize:"15pt",bold:true,color:C.coral});
@@ -171,23 +171,23 @@ relaxed correction 保持同号"],
   rule(s,90,570,1180,570,C.line,1);
   txt(s,"3 + 2 + 1",90,602,190,36,{fontSize:"27pt",bold:true,color:C.tealDark});
   txt(s,"只有命中边界的少数 episode 被放宽，固定 clamp 保持 0 个回归。",310,606,720,28,{fontSize:"16pt",color:C.ink});
-  txt(s,"兼容性块沿用一组已有 fixture",930,646,250,18,{fontSize:"9pt",color:C.muted,alignment:"right"});
+  txt(s,"兼容性检查沿用一组已有 fixture",930,646,250,18,{fontSize:"9pt",color:C.muted,alignment:"right"});
   footer(s,"Source: public selector records · compatibility block");
   note(s,5,"把稀疏性讲清楚。这个方法的价值在于不改变大多数 episode，而不是靠一次大范围重排序获得收益。");
 }
 
 // 6 statistical boundary
 {
-  const s=p.slides.add(); title(s,6,"我们把零回归检查写进方法","每个冻结块都经过同一套配对审计","04 方法验证");
+  const s=p.slides.add(); title(s,6,"我们把零回归检查写进方法","每个报告块都经过同一套配对审计","04 方法验证");
   txt(s,"strict improvement / tie / worsening",90,240,420,22,{fontSize:"11pt",bold:true,color:C.muted});
-  const vals=[['冻结块 A','3 / 45 / 0'],['冻结块 B','2 / 46 / 0'],['兼容性块','1 / 15 / 0']];
+  const vals=[['Sol 组','3 / 45 / 0'],['Sol-high 组','2 / 46 / 0'],['兼容性检查','1 / 15 / 0']];
   vals.forEach((v,i)=>{ const x=90+i*350; txt(s,v[0],x,302,150,24,{fontSize:"16pt",bold:true,color:C.teal}); txt(s,v[1],x,345,250,48,{fontSize:"28pt",bold:true,color:C.ink}); rule(s,x,410,x+250,410,C.line,2); });
   txt(s,"0",760,393,25,18,{fontSize:"10pt",bold:true,color:C.coral}); rule(s,790,402,1120,402,C.coral,2); txt(s,"bootstrap CI 上界",930,420,180,20,{fontSize:"11pt",color:C.coral});
-  txt(s,"三个冻结块都经过同一套 paired bootstrap 和 permutation audit。",90,500,900,28,{fontSize:"16pt",color:C.ink});
+  txt(s,"三个报告块都经过同一套 paired bootstrap 和 permutation audit。",90,500,900,28,{fontSize:"16pt",color:C.ink});
   txt(s,"切换边界写进可执行 gate，结果与 selector records 一起保存。",90,552,950,30,{fontSize:"18pt",bold:true,color:C.tealDark});
   txt(s,"这让方法、数字和复现脚本保持同一条证据链。",90,600,800,24,{fontSize:"14pt",color:C.muted});
   footer(s,"Source: paired bootstrap and sign/permutation audits");
-  note(s,6,"这一页展示方法验证流程。三个冻结块使用统一的配对审计，结果和 selector records 一起保存。");
+  note(s,6,"这一页展示方法验证流程。三个报告块使用统一的配对审计，结果和 selector records 一起保存。");
 }
 
 // 7 ablations
@@ -247,6 +247,7 @@ await fs.writeFile(path.join(renderDir,"montage.webp"),new Uint8Array(await mont
 const file=await PresentationFile.exportPptx(p);
 await file.save(out);
 console.log(JSON.stringify({slides:p.slides.items.length,out,renderDir}));
+
 
 
 

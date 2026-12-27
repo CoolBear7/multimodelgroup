@@ -8,13 +8,13 @@
 默认固定 clamp，三个条件同时满足才切换到 relaxed clamp。
 
 [04] 程序误差大约减半
-冻结块 A 0.039936 -> 0.020188，冻结块 B 0.036622 -> 0.018859，兼容性块 0.045399 -> 0.026661。
+Sol 组 0.039936 -> 0.020188，Sol-high 组 0.036622 -> 0.018859，兼容性检查 0.045399 -> 0.026661。
 
 [05] 收益来自 6 个 episode
-冻结块 A 3 switches，冻结块 B 2 switches，兼容性块 1 switch。
+Sol 组 3 switches，Sol-high 组 2 switches，兼容性检查 1 switch。
 
 [06] 我们把零回归检查写进方法
-三个冻结块经过同一套 paired bootstrap 和 permutation audit。
+三组报告经过同一套 paired bootstrap 和 permutation audit。
 
 [07] 我们比较了多种校准变体
 最终实现为可执行的 saturation-aware gate。
@@ -24,3 +24,4 @@
 
 [09] 我们交付了一条完整的实验链路
 P0 matrix、selective gate、scorer audit、public replay 和课堂演示一起交付。
+

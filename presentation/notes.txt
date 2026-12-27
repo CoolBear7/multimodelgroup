@@ -8,13 +8,13 @@
 方法是一个安全门。默认固定 clamp。只有 base correction 命中下界、relaxed correction 同号、三个公开 fold 都不变差且最差 fold 也变好时，才切换。
 
 第 4 页 1:20-1:55
-主结果是程序误差大约减半。冻结块 A、冻结块 B 和兼容性块都朝同一个方向，validity 保持 1/1/1，动作序列保持冻结。
+主结果是程序误差大约减半。Sol 组、Sol-high 组 和兼容性检查都朝同一个方向，validity 保持 1/1/1，动作序列保持冻结。
 
 第 5 页 1:55-2:20
-收益集中在 6 个 episode。冻结块 A 切换 3 个，冻结块 B 切换 2 个，兼容性块切换 1 个。点阵展示 selector 的实际切换分布。
+收益集中在 6 个 episode。Sol 组 切换 3 个，Sol-high 组 切换 2 个，兼容性检查切换 1 个。点阵展示 selector 的实际切换分布。
 
 第 6 页 2:20-2:45
-我们把零回归检查写进方法。三个冻结块经过同一套 paired bootstrap 和 permutation audit，结果与 selector records 一起保存。
+我们把零回归检查写进方法。三组报告经过同一套 paired bootstrap 和 permutation audit，结果与 selector records 一起保存。
 
 第 7 页 2:45-3:05
 我们比较了多种校准变体，最后保留最清晰的可执行边界。主方法只在边界命中时切换，统一使用 fixture-only 流程。
@@ -24,3 +24,4 @@
 
 第 9 页 3:30-4:00
 我们交付了一条完整实验链路，包括 P0 matrix、selective gate、官方 scorer audit、public replay 和课堂演示。最后现场运行 public replay。
+

@@ -12,9 +12,9 @@
 
 我们把动作、程序修订和执行评分拆成三个端点。主方法是 saturation-aware selective calibration。它默认使用固定 clamp，只有在修订命中边界、方向一致，并且三个公开 leave-one-out fold 都不变差、平均收益超过一个标准误、最差 fold 也改善时，才放宽程序修正。动作和源记录保持冻结。
 
-主结果是两个异质冻结块和一个 b1 兼容性检查的 executable-program RMSE 都低于 fixed multiplicative fusion，validity 保持 `1/1/1`，选择性切换为 `3/48、2/48、1/16`。b1 是兼容性检查，不是第三个独立复现。
+主结果是 Sol 与 Sol-high 两组，以及一个 b1 兼容性检查的 executable-program RMSE 都低于 fixed multiplicative fusion，validity 保持 `1/1/1`，选择性切换为 `3/48、2/48、1/16`。b1 是兼容性检查，不是第三个独立复现。
 
-实验对象具体是 PhysExplore 的 one-query 热学模拟器。每个 episode 有 task、文本和图像观测以及初始 `plate.py`，模型从 12 个动作里选一次测量。冻结块 A（`v3_002`）来自 Sol 的 48 条冻结记录，冻结块 B（`v3_003`）来自 Sol-high 的 48 条冻结记录，b1 是复用 A 的 16 条兼容性检查。我们在这些已有记录上测试后测程序校准 gate，不重新训练模型，也不重选动作。
+实验对象具体是 PhysExplore 的 one-query 热学模拟器。每个 episode 有 task、文本和图像观测以及初始 `plate.py`，模型从 12 个动作里选一次测量。Sol 组（`v3_002`）来自 Sol 的 48 条固定记录，Sol-high 组（`v3_003`）来自 Sol-high 的 48 条固定记录，b1 是复用 Sol 组的 16 条兼容性检查。我们在这些已有记录上测试后测程序校准 gate，不重新训练模型，也不重选动作。
 
 ## 快速复现
 
@@ -61,5 +61,4 @@ python -m pip install numpy
 ## 从源码重新生成
 
 论文源码位于 `paper/`，在该目录运行 `tectonic -X compile main.tex` 可重新编译。PPT 的可编辑源文件位于 `presentation/`。构建脚本需要设置 `ARTIFACT_TOOL_RUNTIME` 指向本机的 artifact-tool runtime，当前提交包已经包含可直接展示的 `deliverables/展示PPT.pptx`，组员不需要重新构建才能代讲。
-
 
