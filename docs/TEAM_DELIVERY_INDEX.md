@@ -9,13 +9,23 @@
 我们研究的是一个窄而完整的多模态科学循环。模型先从公开观测中选择测量动作，动作冻结后再把测量结果写回可执行程序。我们的主方法不重新优化动作，而是用公开重复观测做 leave-one-out 内部验证，判断是否安全放宽程序修正的 clamp。默认路径保持不变，只有通过逐折安全检查的少数边界 episode 才切换。
 
 课堂上按这条线讲就够了：**先拆开动作、程序和评分三个端点 → 用安全 gate 选择程序修订 → 在三个冻结块上验证 RMSE 和 validity → 展示同一 gate 已接入端到端动作链路**。主结果是程序修订相对 fixed multiplicative fusion 更准，切换很稀疏，validity 保持 `1/1/1`。
+## 实验对象和报告块
+
+实验对象不是抽象的模型分数，而是 PhysExplore 的 one-query 热学模拟器 episode。每个 episode 有 task、文本和图像观测以及初始 `plate.py`，模型从 12 个动作里选一次测量，再更新可执行程序。我们冻结已有的多模态源记录，只对动作冻结后的程序修订做实验。
+
+- 冻结块 A（`v3_002`）是 Sol 的 48 条冻结记录。
+- 冻结块 B（`v3_003`）是 Sol-high 的 48 条冻结记录。
+- 兼容性块（`b1`）是复用冻结块 A fixture rows 的 16 条检查，不是第三个独立复现。
+
+实验比较 fixed multiplicative fusion、固定 clamp `cross025` 和 selective gate。主输出是 executable-program RMSE、validity 和 switch count。
+
 ## 交付物
 
 - `../deliverables/论文.pdf` 是 9 页 NeurIPS 格式论文。
 - `../deliverables/展示PPT.pptx` 是课堂上的 9 页、约 4 分钟展示稿。
 - `SATURATION_GATE_README.md` 是方法摘要和结果边界。
 - `../repro/` 是可以独立解压运行的公开 selector replay 包。
-- `../src/` 保存方法规范、审计记录、论文源码、PPT 源文件和讲稿。
+- `saturation_gate/` 保存方法规范、审计记录、论文源码、PPT 源文件和讲稿。
 
 ## 一句话讲清楚我们做了什么
 

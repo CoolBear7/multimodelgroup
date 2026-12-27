@@ -20,6 +20,18 @@
 | 如何现场复现 | 本文件“复现的最短路径” |
 | 课堂上怎么讲 | `讲稿_代讲版.md`、`../presentation/notes.txt` |
 
+## 实验对象和冻结块对应关系
+
+我们不是对一个抽象的“模型能力”做实验，而是在 **PhysExplore** 上做一次受控的后测程序校准实验。PhysExplore 是一个 one-query 热学模拟器。每个 episode 给模型公开的 `task.json`、`observations.txt`、`observations.png` 和初始 `plate.py`，模型从冻结的 12-action catalogue 里选一次测量动作，然后把测量结果写回可执行程序。我们拿到的是模型已经跑完的多模态 episode 记录，实验阶段不再训练或微调模型，也不重选动作。
+
+| 课堂名称 | 复现包 ID | 实验对象 | 规模和作用 |
+|---|---|---|---|
+| 冻结块 A | `v3_002` | Sol（`gpt-6.2-sol`）的一组冻结记录，源运行标记为 `soft_evidence_gate` | 48 个 held-out episodes，主冻结块 |
+| 冻结块 B | `v3_003` | Sol-high（`gpt-6.2-sol-high`）的一组冻结记录，源运行标记为 controlled end-to-end hard gate | 48 个 held-out episodes，第二个异质冻结块，query budget = 1 |
+| 兼容性块 | `b1` | 从冻结块 A 复用的 fixture rows | 16 条兼容性检查，不是第三个独立复现 |
+
+在这些冻结记录上，我们逐 episode 比较三条程序路径：fixed multiplicative fusion、固定 clamp `cross025`，以及我们的 selective gate（只有安全条件通过时才使用 relaxed clamp `limit05`）。观测输入和源记录保持公开、固定，主输出是 executable-program RMSE、validity 和 selector switch count。
+
 ## 完整故事（从头讲到尾）
 
 ### 1. 我们从什么问题出发
@@ -28,11 +40,11 @@
 
 ### 2. 我们怎样把问题变成可测实验
 
-PhysExplore 是一个受控的热学模拟器，动作来自冻结的 12 个动作目录，程序在一次测量后更新。动作和源记录先冻结，gate 只读取公开 fixture 和已有记录。这样每个实验都回答同一个问题：在不看 evaluator truth 的情况下，公开重复观测能不能告诉我们某个程序修订是否值得采用。
+PhysExplore 是一个 one-query 热学模拟器。每个 episode 包含 task、文本和图像观测以及初始 plate.py，模型从冻结的 12-action catalogue 选一次动作，再更新可执行程序。我们不重新训练模型，也不重选动作，而是冻结 Sol/Sol-high 已经产生的源记录，只在后测阶段测试程序修订 gate。这样每个实验都回答同一个问题：在不看 evaluator truth 的情况下，公开重复观测能不能告诉我们某个程序修订是否值得采用。
 
 ### 3. 我们观察到的关键现象
 
-固定 clamp 对大多数 episode 已经足够，但少数程序修订会撞到负边界，出现明显的欠修正。直接把边界全部放宽会把安全性和收益混在一起，所以我们需要一个只在确有证据时才放宽的选择器。
+我们先在每条冻结记录上对比 fixed multiplicative fusion 和固定 clamp `cross025`。大多数 episode 不需要改变，但少数程序修订会撞到负边界，出现明显的欠修正。直接把边界全部放宽会把安全性和收益混在一起，所以我们需要一个只在确有证据时才放宽的选择器。
 
 ### 4. 我们提出的方法
 
@@ -63,17 +75,9 @@ Saturation-aware selective calibration 默认保留固定 clamp。只有在候�
 
 这三个块的动作序列都保持不变。`b1` 复用了冻结块 A 的 fixture rows，是兼容性检查，不是第三个独立复现。相对 fixed clamp 的比较很稀疏，不能讲成逐块显著优越性。公开 replay 能验证 selector 决策和切换次数，RMSE 需要 evaluator-side 数据。
 
-### 每个人怎么分工
+### 作者信息
 
-`authors.tex` 已填入五位成员的罗马字母姓名和当前默认分工。贡献比例先按每人 20% 编译，若组内最终核算不同，直接编辑该文件即可。
-
-| 成员 | 主责 | 必读文件和交付 |
-|---|---|---|
-| 熊祺 | 组长、课堂讲解与总协调 | `展示PPT.pptx`、`../presentation/notes.txt`，负责 4 分钟叙事和结果边界 |
-| 周俊祐 | 方法复核与 gate 实现 | `SATURATION_AWARE_SELECTIVE_CALIBRATION_SPEC.md`、`IMPROVEMENT_CASE_DIAGNOSIS_GATE.py`，核对 gate 条件 |
-| 肖畅 | 实验复现与现场演示 | `../repro/` 和本页命令，记录退出码与 `replay_report.json` |
-| 谢宇凡 | 结果审计与分析 | `SATURATION_GATE_README.md`、`TEAM_DELIVERY_INDEX.md`，核对 RMSE、switch count、validity 和 b1 边界 |
-| 冯云飞 | 论文与展示整合 | `论文.pdf`、`../paper/main.tex`、`authors.tex`，汇总最终交付 |
+作者姓名已经写入论文模板：熊祺、周俊祐、肖畅、谢宇凡、冯云飞。贡献比例目前按每人 20% 编译，组内最终核算不同时直接修改 `../paper/authors.tex`。
 
 所有成员都应记住主张边界。当前证据支持冻结动作下的可执行程序误差降低，不支持动作价值提高或广泛的模型家族优势。
 ## 先看什么

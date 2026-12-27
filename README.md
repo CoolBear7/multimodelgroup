@@ -14,6 +14,8 @@
 
 主结果是两个异质冻结块和一个 b1 兼容性检查的 executable-program RMSE 都低于 fixed multiplicative fusion，validity 保持 `1/1/1`，选择性切换为 `3/48、2/48、1/16`。b1 是兼容性检查，不是第三个独立复现。
 
+实验对象具体是 PhysExplore 的 one-query 热学模拟器。每个 episode 有 task、文本和图像观测以及初始 `plate.py`，模型从 12 个动作里选一次测量。冻结块 A（`v3_002`）来自 Sol 的 48 条冻结记录，冻结块 B（`v3_003`）来自 Sol-high 的 48 条冻结记录，b1 是复用 A 的 16 条兼容性检查。我们在这些已有记录上测试后测程序校准 gate，不重新训练模型，也不重选动作。
+
 ## 快速复现
 
 在仓库根目录运行：
@@ -41,11 +43,13 @@ python -m pip install numpy
 
 ## 组员
 
-- 熊祺，组长、总协调和课堂讲解
-- 周俊祐，方法与 gate 实现
-- 肖畅，实验复现与现场演示
-- 谢宇凡，结果审计与分析
-- 冯云飞，论文与展示整合
+- 熊祺（组长）
+- 周俊祐
+- 肖畅
+- 谢宇凡
+- 冯云飞
+
+讲稿不预设讲解分工，组员自行决定一人连续讲或多人接力。
 
 论文作者模板当前按每人 20% 编译，组内最终核算不同时直接修改 `paper/authors.tex`。
 
@@ -57,3 +61,5 @@ python -m pip install numpy
 ## 从源码重新生成
 
 论文源码位于 `paper/`，在该目录运行 `tectonic -X compile main.tex` 可重新编译。PPT 的可编辑源文件位于 `presentation/`。构建脚本需要设置 `ARTIFACT_TOOL_RUNTIME` 指向本机的 artifact-tool runtime，当前提交包已经包含可直接展示的 `deliverables/展示PPT.pptx`，组员不需要重新构建才能代讲。
+
+
