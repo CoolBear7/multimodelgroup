@@ -23,4 +23,4 @@
 动作门控也完成了端到端接入。公开 K/S 分离度驱动 12 个动作，从单一 C02 扩展到 C04、C07、C08、C10 四个动作分布。
 
 第 9 页 3:30-4:00
-我们交付了一条完整实验链路，包括 P0 matrix、selective gate、官方 scorer audit、public replay 和课堂演示。最后现场运行 public replay。
+我们交付了一条完整实验链路，包括 P0 matrix、selective gate、官方 scorer audit、public replay 和完整展示。最后现场运行 public replay。

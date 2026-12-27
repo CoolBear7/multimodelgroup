@@ -1,6 +1,6 @@
 # PhysExplore 方法摘要
 
-第一次拿到包的组员请先读同目录的 `START_HERE.md`。下面这份文件用于快速理解方法和论文结果。
+第一次拿到包的协作者请先读同目录的 `START_HERE.md`。下面这份文件用于快速理解方法和论文结果。
 
 ## 我们实现了什么
 
@@ -8,7 +8,7 @@ Saturation-aware selective calibration 默认保留固定的 cross-observation c
 
 ## 主结果
 
-| 课堂名称 | 复现包内部 ID | selective RMSE | fixed clamp | fixed multiplicative | 选择性切换 | validity |
+| 报告组 | 复现包内部 ID | selective RMSE | fixed clamp | fixed multiplicative | 选择性切换 | validity |
 |---|---|---:|---:|---:|---:|---|
 | Sol 组 | `v3_002` | 0.020188 | 0.023792 | 0.039936 | 3/48 | 1/1/1 |
 | Sol-high 组 | `v3_003` | 0.018859 | 0.021734 | 0.036622 | 2/48 | 1/1/1 |

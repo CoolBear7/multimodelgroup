@@ -2,7 +2,7 @@
 
 This directory is the public-only reproduction bundle for the saturation-aware selective calibration gate. It is assembled from the frozen source records, public fixtures, gate outputs, audits, and official verifier/scorer code. Existing delivery artifacts were not modified.
 
-## 组员最快复现路径
+## 协作者最快复现路径
 
 如果你是第一次拿到这个仓库，只需要从仓库根目录的 `docs/START_HERE.md` 开始。进入 `repro/` 目录后，运行下面的命令就能完成公开 selector replay。
 
@@ -57,4 +57,4 @@ The official scorer is permitted to read private evaluator arrays only after rec
 
 ## 关于归档文件
 
-目录中保留了部分历史审计和统计文件，用于论文追溯。它们不是组员复现的入口，也不需要逐个运行。课堂演示和复现验收统一以 `public_selector_replay.py` 的输出为准。
+目录中保留了部分历史审计和统计文件，用于论文追溯。它们不是协作者复现的入口，也不需要逐个运行。完整展示和复现验收统一以 `public_selector_replay.py` 的输出为准。

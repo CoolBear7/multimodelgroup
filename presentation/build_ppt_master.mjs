@@ -1,17 +1,14 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import {createRequire} from "node:module";
-import {fileURLToPath} from "node:url";
 
-const runtime = process.env.ARTIFACT_TOOL_RUNTIME;
-if (!runtime) throw new Error("Set ARTIFACT_TOOL_RUNTIME to the artifact-tool runtime directory before building the deck.");
+const runtime = String.raw`C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt\\dependencies\\node\\node_modules`;
 const requireRuntime = createRequire(path.join(runtime, "__runtime__.cjs"));
 const { Presentation, PresentationFile } = requireRuntime("@oai/artifact-tool");
 
-const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const out = path.join(dir, "deliverables", "展示PPT.pptx");
-const renderDir = path.join(dir, "presentation", "render_master");
-await fs.mkdir(path.dirname(out), { recursive: true });
+const dir = String.raw`C:\\projects\\Multi-model\\PAPER_SATURATION_AWARE_DRAFT\\presentation`;
+const out = path.join(dir, "saturation_aware_9slides_master.pptx");
+const renderDir = path.join(dir, "render_master");
 await fs.mkdir(renderDir, { recursive: true });
 
 const p = Presentation.create({ slideSize: { width: 1280, height: 720 } });
@@ -61,8 +58,7 @@ function bar(slide, x,y,w,h,value,max,fill=C.teal,base=C.grid){ rect(slide,x,y,w
 {
   const s=p.slides.add(); s.background.fill=C.paper;
   txt(s,"PhysExplore",70,62,220,30,{fontSize:"20pt",bold:true,color:C.teal});
-  txt(s,"Saturation-aware
-selective calibration",70,150,670,135,{fontSize:"35pt",bold:true,color:C.ink,lineSpacing:0.98});
+  txt(s,"Saturation-aware\nselective calibration",70,150,670,135,{fontSize:"35pt",bold:true,color:C.ink,lineSpacing:0.98});
   txt(s,"一个小而可审计的方法：只在公开证据支持时放宽程序修正边界",74,315,670,32,{fontSize:"16pt",color:C.muted});
   rule(s,74,390,700,390,C.teal,2);
   txt(s,"这次实现了什么",74,430,180,24,{fontSize:"11pt",bold:true,color:C.coral});
@@ -81,7 +77,7 @@ selective calibration",70,150,670,135,{fontSize:"35pt",bold:true,color:C.ink,lin
   txt(s,"+0.50",1170,430,70,20,{fontSize:"10pt",color:C.muted,alignment:"center"});
   txt(s,"默认区间",967,350,92,20,{fontSize:"10pt",bold:true,color:C.teal});
   txt(s,"只有命中安全条件才放宽",865,500,300,24,{fontSize:"15pt",bold:true,color:C.ink});
-  txt(s,"4 分钟课堂路演",870,592,280,18,{fontSize:"9pt",color:C.muted});
+  txt(s,"4 分钟展示路演",870,592,280,18,{fontSize:"9pt",color:C.muted});
   footer(s,"PhysExplore · saturation-aware calibration");
   note(s,1,"开场只讲一个问题：程序修正能否在不偷看 evaluator truth 的前提下变得更稳。动作价值留到后面单独处理。");
 }
@@ -91,12 +87,7 @@ selective calibration",70,150,670,135,{fontSize:"35pt",bold:true,color:C.ink,lin
   const s=p.slides.add(); title(s,2,"我们把三个端点拆开看","动作、修订和评分接成一条可复核链路","01 研究问题");
   const xs=[90,470,850];
   const heads=["动作","程序修订","执行评分"];
-  const bodies=["12 个公开动作
-硬门控完成端到端接入
-输出四个动作分布","动作冻结之后
-只读三个公开观测字段
-做 leave-one-out 校准","pair / program / action validity
-scorer 最后才读取私有数组"];
+  const bodies=["12 个公开动作\n硬门控完成端到端接入\n输出四个动作分布","动作冻结之后\n只读三个公开观测字段\n做 leave-one-out 校准","pair / program / action validity\nscorer 最后才读取私有数组"];
   xs.forEach((x,i)=>{
     num(s,`0${i+1}`,x,250,i===1?C.coral:C.teal);
     txt(s,heads[i],x+52,248,250,30,{fontSize:"22pt",bold:true,color:C.ink});
@@ -114,13 +105,9 @@ scorer 最后才读取私有数组"];
 {
   const s=p.slides.add(); title(s,3,"方法就是一个安全门","默认不放宽，只有三个条件同时满足才切换","02 方法");
   const steps=[
-    ["01","固定基线","三字段 leave-one-out 选 family
-坐标中位数聚合"],
-    ["02","确认饱和","base correction 命中 −0.25
-relaxed correction 保持同号"],
-    ["03","检查零回归","三个 fold 都不变差
-平均改善 > 1 个标准误
-最差 fold 也改善"]
+    ["01","固定基线","三字段 leave-one-out 选 family\n坐标中位数聚合"],
+    ["02","确认饱和","base correction 命中 −0.25\nrelaxed correction 保持同号"],
+    ["03","检查零回归","三个 fold 都不变差\n平均改善 > 1 个标准误\n最差 fold 也改善"]
   ];
   steps.forEach((st,i)=>{
     const y=245+i*118; num(s,st[0],90,y,i===1?C.coral:C.teal); txt(s,st[1],145,y+2,240,28,{fontSize:"19pt",bold:true,color:C.ink}); txt(s,st[2],430,y,390,65,{fontSize:"14pt",color:C.muted,lineSpacing:1.1}); if(i<2) rule(s,106,y+84,106,y+111,C.line,2);
@@ -213,27 +200,23 @@ relaxed correction 保持同号"],
   const acts=[['无门控',0.040538,C.grid,C.muted],['端到端硬门控',0.040502,C.teal,C.tealDark]];
   acts.forEach((r,i)=>{ const y=300+i*72; txt(s,r[0],90,y+3,190,24,{fontSize:"14pt",bold:i===1,color:r[3]}); bar(s,310,y,510,30,r[1],0.045,r[2]); txt(s,r[1].toFixed(6),850,y+3,115,24,{fontSize:"14pt",bold:true,color:r[3],alignment:"right"}); });
   rule(s,90,470,955,470,C.line,1); txt(s,"端到端审计",90,500,180,22,{fontSize:"12pt",bold:true,color:C.muted}); txt(s,"48 个 episode · 1 次 query · 固定 scorer",350,492,380,34,{fontSize:"17pt",bold:true,color:C.ink}); txt(s,"4 个动作",760,500,130,24,{fontSize:"15pt",bold:true,color:C.teal});
-  txt(s,"动作分布从单一 C02 扩展到四个动作",990,288,220,42,{fontSize:"14pt",bold:true,color:C.teal}); txt(s,"C04 / C07 / C08 / C10
-与程序校准分开记录，便于复现",990,350,220,90,{fontSize:"13pt",color:C.ink,lineSpacing:1.08});
+  txt(s,"动作分布从单一 C02 扩展到四个动作",990,288,220,42,{fontSize:"14pt",bold:true,color:C.teal}); txt(s,"C04 / C07 / C08 / C10\n与程序校准分开记录，便于复现",990,350,220,90,{fontSize:"13pt",color:C.ink,lineSpacing:1.08});
   footer(s,"Source: P0 action audit · fixed scorer records");
   note(s,8,"这页展示端到端动作门控已经接入 12-action catalogue，并与程序校准分开记录。");
 }
 
 // 9 close
 {
-  const s=p.slides.add(); title(s,9,"我们交付了一条完整的实验链路","方法、固定运行结果、复现脚本和课堂演示可以一起交付","06 收束");
+  const s=p.slides.add(); title(s,9,"我们交付了一条完整的实验链路","方法、固定运行结果、复现脚本和完整展示可以一起交付","06 收束");
   txt(s,"主张",90,260,130,24,{fontSize:"11pt",bold:true,color:C.coral});
-  txt(s,"相对 fixed multiplicative fusion，
-saturation-aware selective calibration
-在 Sol 与 Sol-high 两组上降低 program RMSE。",90,305,610,125,{fontSize:"24pt",bold:true,color:C.ink,lineSpacing:1.05});
+  txt(s,"相对 fixed multiplicative fusion，\nsaturation-aware selective calibration\n在 Sol 与 Sol-high 两组上降低 program RMSE。",90,305,610,125,{fontSize:"24pt",bold:true,color:C.ink,lineSpacing:1.05});
   rule(s,90,470,700,470,C.teal,2);
   txt(s,"交付内容",90,510,160,24,{fontSize:"11pt",bold:true,color:C.coral});
-  txt(s,"P0 matrix、selective gate、官方 scorer audit 和 public replay 都已整理进提交包。",90,550,650,54,{fontSize:"15pt",color:C.muted});
+  txt(s,"P0 matrix、selective gate、官方 scorer audit 和 public replay 都已整理进发布包。",90,550,650,54,{fontSize:"15pt",color:C.muted});
   txt(s,"复现入口",850,260,160,24,{fontSize:"11pt",bold:true,color:C.teal});
   txt(s,"public_selector_replay.py",850,305,330,30,{fontSize:"18pt",bold:true,color:C.tealDark});
-  txt(s,"switch counts
-3 / 2 / 1",850,365,260,70,{fontSize:"22pt",bold:true,color:C.ink,lineSpacing:1.02});
-  txt(s,"课堂上可以直接展示结果表，并现场运行 public replay。",850,480,300,50,{fontSize:"13pt",color:C.muted});
+  txt(s,"switch counts\n3 / 2 / 1",850,365,260,70,{fontSize:"22pt",bold:true,color:C.ink,lineSpacing:1.02});
+  txt(s,"展示时可以直接展示结果表，并现场运行 public replay。",850,480,300,50,{fontSize:"13pt",color:C.muted});
   footer(s,"PhysExplore · conclusion");
   note(s,9,"最后用一句话收束：程序端点有一个 bounded improvement，动作端点仍然开放。然后给出复现入口。");
 }
@@ -247,4 +230,10 @@ await fs.writeFile(path.join(renderDir,"montage.webp"),new Uint8Array(await mont
 const file=await PresentationFile.exportPptx(p);
 await file.save(out);
 console.log(JSON.stringify({slides:p.slides.items.length,out,renderDir}));
+
+
+
+
+
+
 

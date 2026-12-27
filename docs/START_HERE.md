@@ -1,6 +1,6 @@
-# PhysExplore 组员交接说明
+# PhysExplore 协作者交接说明
 
-这份说明按第一次拿到压缩包的组员来写。课堂展示只需要看 PPT 和论文。想复现实验时，只需要运行一个 public replay 脚本，不需要先理解目录里的所有审计文件。
+这份说明按第一次拿到压缩包的协作者来写。展示只需要看 PPT 和论文。想复现实验时，只需要运行一个 public replay 脚本，不需要先理解目录里的所有审计文件。
 
 ## 先用 60 秒理解我们做了什么
 
@@ -10,7 +10,7 @@
 
 **我们得到的结果**：方法只在少数边界命中的 episode 上切换，但 Sol 组、Sol-high 组和兼容性检查都保持 validity `1/1/1`，并且相对 fixed multiplicative fusion 的程序 RMSE 更低。Sol 组、Sol-high 组和兼容性检查分别有 3、2、1 次切换。PPT 第 3–6 页讲方法和结果，第 8 页展示它如何接入端到端动作链路。
 
-**这份作业的贡献**：我们交付了一个可审计的 selective calibration gate、一套官方 scorer/audit 记录、一个公开 selector replay，以及能在课堂上讲清楚的端到端演示。核心贡献是“在不打开 evaluator truth 的情况下，用公开重复观测做程序修订的安全筛选”。
+**这个项目的贡献**：我们交付了一个可审计的 selective calibration gate、一套官方 scorer/audit 记录、一个公开 selector replay，以及能在展示时讲清楚的端到端演示。核心贡献是“在不打开 evaluator truth 的情况下，用公开重复观测做程序修订的安全筛选”。
 
 | 你想回答的问题 | 直接看哪里 |
 |---|---|
@@ -18,7 +18,7 @@
 | gate 到底怎么决定是否放宽 | PPT 第 3 页、方法规范 |
 | 数字结果是什么 | PPT 第 4–6 页、`TEAM_DELIVERY_INDEX.md` |
 | 如何现场复现 | 本文件“复现的最短路径” |
-| 课堂上怎么讲 | `讲稿_代讲版.md`、`../presentation/notes.txt` |
+| 展示时怎么讲 | `讲稿_代讲版.md`、`../presentation/notes.txt` |
 
 ## 实验对象和三组报告的关系
 
@@ -26,7 +26,7 @@
 
 我们不是对一个抽象的“模型能力”做实验，而是在 **PhysExplore** 上做一次受控的后测程序校准实验。PhysExplore 是一个 one-query 热学模拟器。每个 episode 给模型公开的 `task.json`、`observations.txt`、`observations.png` 和初始 `plate.py`，模型从冻结的 12-action catalogue 里选一次测量动作，然后把测量结果写回可执行程序。我们拿到的是模型已经跑完的多模态 episode 记录，实验阶段不再训练或微调模型，也不重选动作。
 
-| 课堂名称 | 复现包 ID | 实验对象 | 规模和作用 |
+| 报告组 | 复现包 ID | 实验对象 | 规模和作用 |
 |---|---|---|---|
 | Sol 组 | `v3_002` | Sol（`gpt-6.2-sol`）的一组固定记录，源运行标记为 `soft_evidence_gate` | 48 个 held-out episodes，主实验组 |
 | Sol-high 组 | `v3_003` | Sol-high（`gpt-6.2-sol-high`）的一组固定记录，源运行标记为 controlled end-to-end hard gate | 48 个 held-out episodes，第二个异质实验组，query budget = 1 |
@@ -58,9 +58,9 @@ Saturation-aware selective calibration 默认保留固定 clamp。只有在候�
 
 ### 6. 我们最终能宣称什么
 
-主结论是：在动作冻结、只使用公开重复观测的条件下，这个 gate 能以稀疏切换的方式降低 executable-program RMSE，并保留完整的审计链路。课堂展示强调方法和端到端接入，论文则给出逐块数字、审计文件和复现边界。公开 replay 复现 selector 决策和切换次数，官方 endpoint RMSE 由 evaluator-side 数据完成。
+主结论是：在动作冻结、只使用公开重复观测的条件下，这个 gate 能以稀疏切换的方式降低 executable-program RMSE，并保留完整的审计链路。展示强调方法和端到端接入，论文则给出逐块数字、审计文件和复现边界。公开 replay 复现 selector 决策和切换次数，官方 endpoint RMSE 由 evaluator-side 数据完成。
 
-### 7. 课堂上的收束方式
+### 7. 展示中的收束方式
 
 最后用一句话收束：**我们没有把科学代理做成一个更大的黑箱，而是把动作、程序和评分拆开，用公开观测为程序修订加上一道可审计的安全门，并把它接回完整的多模态实验链路。**
 ### 为什么这个方法可能有效
@@ -69,7 +69,7 @@ Saturation-aware selective calibration 默认保留固定 clamp。只有在候�
 
 ### 结果数字和边界
 
-| 课堂名称 | selective RMSE | fixed multiplicative | fixed clamp | 切换 | validity |
+| 报告组 | selective RMSE | fixed multiplicative | fixed clamp | 切换 | validity |
 |---|---:|---:|---:|---:|---|
 | Sol 组（`v3_002`） | 0.020188 | 0.039936 | 0.023792 | 3/48 | 1/1/1 |
 | Sol-high 组（`v3_003`） | 0.018859 | 0.036622 | 0.021734 | 2/48 | 1/1/1 |
@@ -84,7 +84,7 @@ Saturation-aware selective calibration 默认保留固定 clamp。只有在候�
 所有成员都应记住主张边界。当前证据支持冻结动作下的可执行程序误差降低，不支持动作价值提高或广泛的模型家族优势。
 ## 先看什么
 
-1. 打开 `../deliverables/展示PPT.pptx`，这是课堂上的 4 分钟版本。
+1. 打开 `../deliverables/展示PPT.pptx`，这是展示中的 4 分钟版本。
 2. 打开 `../deliverables/论文.pdf`，这是论文主文和参考文献。
 3. 需要复现时，再打开 `../repro/`。
 
@@ -107,7 +107,7 @@ python -m pip install numpy
 
 脚本退出码应为 `0`，并在 `replay_output\replay_report.json` 中给出三组报告的结果。
 
-| 课堂名称 | 复现包内部 ID | 记录数 | 选择性切换 |
+| 报告组 | 复现包内部 ID | 记录数 | 选择性切换 |
 |---|---|---:|---:|
 | Sol 组 | `v3_002` | 48 | 3 |
 | Sol-high 组 | `v3_003` | 48 | 2 |
@@ -124,18 +124,18 @@ python -m pip install numpy
 3. `../presentation/notes.txt` 看逐页讲稿。
 4. `../repro/smoke/` 目录保存历史 smoke 输出和机器可读结果。
 
-## 组员分工建议
+## 协作者分工建议
 
-- 讲 PPT 的组员直接照着 `讲稿_代讲版.md` 练习，再用 `notes.txt` 对照逐页时间。
-- 写论文结果的组员优先看 `SATURATION_AWARE_SELECTIVE_CALIBRATION_SPEC.md` 和 `TEAM_DELIVERY_INDEX.md`。
-- 做复现演示的组员只运行上面的三条命令，不要手动运行目录里的每个 Python 文件。
+- 讲 PPT 的协作者直接照着 `讲稿_代讲版.md` 练习，再用 `notes.txt` 对照逐页时间。
+- 写论文结果的协作者优先看 `SATURATION_AWARE_SELECTIVE_CALIBRATION_SPEC.md` 和 `TEAM_DELIVERY_INDEX.md`。
+- 做复现演示的协作者只运行上面的三条命令，不要手动运行目录里的每个 Python 文件。
 - 需要改作者信息时，编辑 `../paper/authors.tex`，保留 5 行贡献百分比模板。
 
 ## 文件关系
 
 ```text
 multimodelgroup/
-├── deliverables/       当前论文 PDF 和课堂 PPT
+├── deliverables/       当前论文 PDF 和展示 PPT
 ├── docs/               交接、完整故事和逐页代讲稿
 ├── paper/              NeurIPS 论文源文件
 ├── presentation/       PPT 源文件和 notes
@@ -143,4 +143,4 @@ multimodelgroup/
 └── src/                方法规范和审计脚本
 ```
 
-课堂展示时，先讲 `docs/讲稿_代讲版.md`，再打开 `deliverables/展示PPT.pptx`。现场复现时，从仓库根目录运行上面的 public replay 命令。
+展示时，先讲 `docs/讲稿_代讲版.md`，再打开 `deliverables/展示PPT.pptx`。现场复现时，从仓库根目录运行上面的 public replay 命令。
