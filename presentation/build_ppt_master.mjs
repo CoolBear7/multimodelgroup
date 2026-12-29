@@ -172,7 +172,7 @@ function bar(slide, x,y,w,h,value,max,fill=C.teal,base=C.grid){ rect(slide,x,y,w
   const s=p.slides.add(); title(s,5,"真正切换的记录很少","方法把改动集中在边界案例，大多数记录原样通过","04 结果");
   txt(s,"6",86,254,190,110,{fontSize:"70pt",bold:true,color:C.tealDark});
   txt(s,"/ 112 条固定记录",250,306,290,38,{fontSize:"24pt",bold:true,color:C.navy});
-  txt(s,"只有这些记录同时满足三项条件，安全门才打开。",88,390,430,28,{fontSize:"16pt",color:C.ink});
+  txt(s,"三项条件同时满足，安全门才打开。",88,390,500,28,{fontSize:"16pt",color:C.ink});
   txt(s,"打开位置",650,245,180,22,{fontSize:"11pt",bold:true,color:C.muted});
   const total=48; const groups=[{name:"Sol",count:3,color:C.teal},{name:"Sol-high",count:2,color:C.gold},{name:"兼容性",count:1,color:C.coral}];
   let y=300;
