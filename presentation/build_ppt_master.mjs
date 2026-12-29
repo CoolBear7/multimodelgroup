@@ -1,21 +1,24 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import {createRequire} from "node:module";
+import {fileURLToPath} from "node:url";
 
-const runtime = String.raw`C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt\\dependencies\\node\\node_modules`;
+const runtime = process.env.ARTIFACT_TOOL_RUNTIME;
+if (!runtime) throw new Error("Set ARTIFACT_TOOL_RUNTIME to the artifact-tool runtime before building the deck.");
 const requireRuntime = createRequire(path.join(runtime, "__runtime__.cjs"));
 const { Presentation, PresentationFile } = requireRuntime("@oai/artifact-tool");
 
-const dir = String.raw`C:\\projects\\Multi-model\\PAPER_SATURATION_AWARE_DRAFT\\presentation`;
+const dir = path.dirname(fileURLToPath(import.meta.url));
 const out = path.join(dir, "saturation_aware_9slides_master.pptx");
 const renderDir = path.join(dir, "render_master");
 await fs.mkdir(renderDir, { recursive: true });
 
 const p = Presentation.create({ slideSize: { width: 1280, height: 720 } });
 const C = {
-  paper: "#F4F0E8", ink: "#202A2E", muted: "#687477", teal: "#17685B",
-  tealDark: "#0D4A43", tealPale: "#DCEDE7", coral: "#C56B50", coralPale: "#F4DED5",
-  gold: "#B5894C", line: "#C9D0CC", grid: "#D9DFDA", white: "#FFFFFF", black: "#111817"
+  paper: "#FFFFFF", ink: "#404040", muted: "#666666", teal: "#004098",
+  tealDark: "#003264", tealPale: "#E8F0FA", coral: "#C55A11", coralPale: "#F7E7DC",
+  gold: "#BD9F68", line: "#D9D9D9", grid: "#E8E8E8", white: "#FFFFFF", black: "#000000",
+  navy: "#003264", blue: "#004098", paleBlue: "#F2F6FB"
 };
 const FONT = "Microsoft YaHei";
 
@@ -35,19 +38,20 @@ function outlined(slide,x,y,w,h,stroke=C.line,sw=1){ return shape(slide,"rect",x
 function circle(slide,x,y,d,fill,stroke="none",sw=0){ return shape(slide,"ellipse",x,y,d,d,fill,stroke,sw); }
 function smallHeader(slide, n, section="") {
   slide.background.fill=C.paper;
-  txt(slide,"PhysExplore",58,25,145,22,{fontSize:"15pt",bold:true,color:C.teal});
-  if(section) txt(slide,section,220,28,500,18,{fontSize:"9pt",color:C.muted});
-  txt(slide,`${String(n).padStart(2,"0")} / 09`,1140,28,80,18,{fontSize:"9pt",color:C.muted,alignment:"right"});
-  rule(slide,58,59,1222,59,C.line,1);
+  rect(slide,0,0,1280,88,C.navy);
+  rect(slide,0,84,1280,6,C.gold);
+  txt(slide,"PhysExplore",58,20,180,24,{fontSize:"15pt",bold:true,color:C.white});
+  if(section) txt(slide,section,260,25,500,18,{fontSize:"9pt",color:"#D9E6F4"});
+  txt(slide,`${String(n).padStart(2,"0")} / 09`,1140,24,80,18,{fontSize:"9pt",color:C.white,alignment:"right"});
 }
 function footer(slide, source="") {
-  rule(slide,58,676,1222,676,C.line,1);
+  rule(slide,58,676,1222,676,C.gold,1);
   txt(slide,source || "PhysExplore · frozen audit",58,688,800,15,{fontSize:"7pt",color:C.muted});
 }
 function title(slide, n, heading, subtitle="", section="") {
   smallHeader(slide,n,section);
-  txt(slide,heading,70,92,1130,54,{fontSize:"28pt",bold:true,color:C.ink});
-  if(subtitle) txt(slide,subtitle,70,151,1060,28,{fontSize:"13pt",color:C.muted});
+  txt(slide,heading,70,112,1130,48,{fontSize:"27pt",bold:true,color:C.navy});
+  if(subtitle) txt(slide,subtitle,70,166,1060,26,{fontSize:"13pt",color:C.muted});
 }
 function note(slide, n, body) { slide.speakerNotes.text=`Slide ${n}: ${body} Source: frozen public fixtures and official scorer audits.`; }
 function label(slide, s, x, y, w, color=C.teal) { txt(slide,s,x,y,w,20,{fontSize:"10pt",bold:true,color}); }
@@ -56,29 +60,28 @@ function bar(slide, x,y,w,h,value,max,fill=C.teal,base=C.grid){ rect(slide,x,y,w
 
 // 1. Cover
 {
-  const s=p.slides.add(); s.background.fill=C.paper;
-  txt(s,"PhysExplore",70,62,220,30,{fontSize:"20pt",bold:true,color:C.teal});
-  txt(s,"Saturation-aware\nselective calibration",70,150,670,135,{fontSize:"35pt",bold:true,color:C.ink,lineSpacing:0.98});
-  txt(s,"一个小而可审计的方法：只在公开证据支持时放宽程序修正边界",74,315,670,32,{fontSize:"16pt",color:C.muted});
-  rule(s,74,390,700,390,C.teal,2);
-  txt(s,"这次实现了什么",74,430,180,24,{fontSize:"11pt",bold:true,color:C.coral});
-  txt(s,"选择性程序校准",74,467,380,45,{fontSize:"28pt",bold:true,color:C.tealDark});
-  txt(s,"同时接入了什么",74,540,190,24,{fontSize:"11pt",bold:true,color:C.coral});
-  txt(s,"端到端动作门控",74,574,330,34,{fontSize:"21pt",bold:true,color:C.ink});
-  // simple clamp sketch
-  txt(s,"correction",825,145,150,20,{fontSize:"10pt",color:C.muted});
-  rule(s,840,395,1180,395,C.ink,1.5);
-  rule(s,910,375,910,415,C.ink,1.5); rule(s,1110,375,1110,415,C.ink,1.5);
-  rect(s,910,385,200,20,C.tealPale); rect(s,960,385,100,20,C.teal);
-  txt(s,"−0.50",875,430,70,20,{fontSize:"10pt",color:C.muted,alignment:"center"});
-  txt(s,"−0.25",943,430,70,20,{fontSize:"10pt",color:C.teal,bold:true,alignment:"center"});
-  txt(s,"0",1068,430,20,20,{fontSize:"10pt",color:C.muted,alignment:"center"});
-  txt(s,"+0.25",1110,430,70,20,{fontSize:"10pt",color:C.teal,bold:true,alignment:"center"});
-  txt(s,"+0.50",1170,430,70,20,{fontSize:"10pt",color:C.muted,alignment:"center"});
-  txt(s,"默认区间",967,350,92,20,{fontSize:"10pt",bold:true,color:C.teal});
-  txt(s,"只有命中安全条件才放宽",865,500,300,24,{fontSize:"15pt",bold:true,color:C.ink});
-  txt(s,"4 分钟展示路演",870,592,280,18,{fontSize:"9pt",color:C.muted});
-  footer(s,"PhysExplore · saturation-aware calibration");
+  const s=p.slides.add(); s.background.fill=C.navy;
+  rect(s,0,0,1280,14,C.gold);
+  txt(s,"PhysExplore",70,58,220,30,{fontSize:"20pt",bold:true,color:C.white});
+  txt(s,"Saturation-aware\nselective calibration",70,155,670,135,{fontSize:"35pt",bold:true,color:C.white,lineSpacing:0.98});
+  txt(s,"用公开重复观测，为程序修订加一道可审计的安全门",74,320,670,32,{fontSize:"16pt",color:"#D9E6F4"});
+  rule(s,74,395,700,395,C.gold,3);
+  txt(s,"这次实现了什么",74,440,180,24,{fontSize:"11pt",bold:true,color:C.gold});
+  txt(s,"选择性程序校准",74,477,380,45,{fontSize:"28pt",bold:true,color:C.white});
+  txt(s,"同时接入了什么",74,548,190,24,{fontSize:"11pt",bold:true,color:C.gold});
+  txt(s,"端到端动作门控",74,585,330,34,{fontSize:"21pt",bold:true,color:C.white});
+  // Template-inspired clamp motif
+  circle(s,880,110,260,C.gold);
+  circle(s,915,145,190,C.navy,C.white,2);
+  circle(s,950,180,120,C.blue);
+  txt(s,"BOUND\nSAFE",1005,204,90,54,{fontSize:"15pt",bold:true,color:C.white,alignment:"center",verticalAlignment:"middle"});
+  txt(s,"default clamp",865,410,200,20,{fontSize:"10pt",color:"#D9E6F4"});
+  rule(s,850,470,1150,470,C.white,1.5);
+  rect(s,920,460,140,20,C.gold);
+  txt(s,"−0.25",900,495,80,20,{fontSize:"10pt",color:C.white,alignment:"center"});
+  txt(s,"limit05",1035,495,90,20,{fontSize:"10pt",color:C.gold,bold:true,alignment:"center"});
+  txt(s,"4 分钟研究汇报",865,610,280,20,{fontSize:"10pt",color:"#D9E6F4"});
+  txt(s,"01 / 09",1140,670,80,18,{fontSize:"9pt",color:C.white,alignment:"right"});
   note(s,1,"开场只讲一个问题：程序修正能否在不偷看 evaluator truth 的前提下变得更稳。动作价值留到后面单独处理。");
 }
 
@@ -130,9 +133,9 @@ function bar(slide, x,y,w,h,value,max,fill=C.teal,base=C.grid){ rect(slide,x,y,w
   txt(s,"program RMSE",90,232,180,20,{fontSize:"11pt",bold:true,color:C.muted});
   const xLabel=90, xBar=330, xVal=900, max=0.05;
   const rows=[
-    ["Sol 组 · 固定乘法",0.039936,C.grid,C.muted], ["Sol 组 · 选择性校准",0.020188,C.teal,C.tealDark],
-    ["Sol-high 组 · 固定乘法",0.036622,C.grid,C.muted], ["Sol-high 组 · 选择性校准",0.018859,C.teal,C.tealDark],
-    ["兼容性检查 · 固定乘法",0.045399,C.grid,C.muted], ["兼容性检查 · 选择性校准",0.026661,C.teal,C.tealDark]
+    ["Sol 组 · 固定乘法",0.039936,C.grid,C.muted], ["Sol 组 · 选择性校准",0.020188,C.gold,C.tealDark],
+    ["Sol-high 组 · 固定乘法",0.036622,C.grid,C.muted], ["Sol-high 组 · 选择性校准",0.018859,C.gold,C.tealDark],
+    ["兼容性检查 · 固定乘法",0.045399,C.grid,C.muted], ["兼容性检查 · 选择性校准",0.026661,C.gold,C.tealDark]
   ];
   rows.forEach((r,i)=>{ const y=275+i*52; txt(s,r[0],xLabel,y+5,220,20,{fontSize:"11pt",bold:i%2===1,color:r[3]}); bar(s,xBar,y,500,23,r[1],max,r[2]); txt(s,r[1].toFixed(6),xVal,y+3,110,22,{fontSize:"12pt",bold:true,color:r[3],alignment:"right"}); });
   rule(s,87,388,1040,388,C.line,1);
