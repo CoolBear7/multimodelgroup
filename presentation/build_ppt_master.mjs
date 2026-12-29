@@ -74,20 +74,19 @@ function bar(slide, x,y,w,h,value,max,fill=C.teal,base=C.grid){ rect(slide,x,y,w
   txt(s,"公开观测",838,143,120,18,{fontSize:"10pt",bold:true,color:C.navy});
   const heat=[C.blue,"#D9E6F4",C.gold,"#F7E7DC",C.blue,"#D9E6F4",C.gold,"#F7E7DC"];
   for(let r=0;r<5;r++) for(let c=0;c<8;c++) rect(s,838+c*15,174+r*13,13,11,heat[(r*3+c)%heat.length]);
-  txt(s,"observations.png",838,250,120,14,{fontSize:"7pt",color:C.muted});
+  txt(s,"公开观测示意",838,250,120,14,{fontSize:"7pt",color:C.muted});
   rule(s,990,204,1028,204,C.gold,3);
   txt(s,"一次 query",990,218,70,14,{fontSize:"7pt",color:C.gold});
   circle(s,1020,166,72,C.gold);
   txt(s,"C02",1035,190,42,22,{fontSize:"15pt",bold:true,color:C.navy,alignment:"center"});
   rect(s,1110,130,115,148,C.white,C.gold,1);
-  txt(s,"plate.py",1124,143,80,18,{fontSize:"10pt",bold:true,color:C.navy});
+  txt(s,"可执行程序",1124,143,80,18,{fontSize:"10pt",bold:true,color:C.navy});
   txt(s,"k = ...\nflux = ...\nrun()",1124,178,80,60,{fontSize:"10pt",color:C.navy,lineSpacing:1.1});
-  txt(s,"可执行程序",1118,250,90,18,{fontSize:"8pt",color:C.gold});
+  txt(s,"写回结果",1118,250,90,18,{fontSize:"8pt",color:C.gold});
   rect(s,820,325,405,84,C.blue,C.gold,1);
-  txt(s,"saturation-aware gate",842,341,260,22,{fontSize:"15pt",bold:true,color:C.white});
-  txt(s,"默认 clamp → 证据充分才放宽",842,375,300,18,{fontSize:"11pt",color:"#D9E6F4"});
-  txt(s,"program RMSE ↓",1035,375,160,18,{fontSize:"10pt",bold:true,color:C.gold,alignment:"right"});
-  txt(s,"4 分钟研究汇报",865,610,280,20,{fontSize:"10pt",color:"#D9E6F4"});
+  txt(s,"有证据才放宽",842,341,260,22,{fontSize:"15pt",bold:true,color:C.white});
+  txt(s,"默认修正 → 证据充分才放宽",842,375,300,18,{fontSize:"11pt",color:"#D9E6F4"});
+  txt(s,"程序误差下降",1035,375,160,18,{fontSize:"10pt",bold:true,color:C.gold,alignment:"right"});
   txt(s,"4 分钟研究汇报",865,610,280,20,{fontSize:"10pt",color:"#D9E6F4"});
   txt(s,"01 / 09",1140,670,80,18,{fontSize:"9pt",color:C.white,alignment:"right"});
   note(s,1,"开场只讲一个问题：程序修正能否在不偷看 evaluator truth 的前提下变得更稳。动作价值留到后面单独处理。");
@@ -95,179 +94,179 @@ function bar(slide, x,y,w,h,value,max,fill=C.teal,base=C.grid){ rect(slide,x,y,w
 
 // 2. Measurement boundary
 {
-  const s=p.slides.add(); title(s,2,"我们到底在做什么？","一条实验记录从输入到输出只有四步","01 研究对象");
-  const steps=[
-    ["01","看任务","文本、图像和初始程序","先理解要解决什么"],
-    ["02","做测量","从候选动作里选一次","只问一次"],
-    ["03","改程序","把测量结果写回程序","得到能运行的结果"],
-    ["04","看结果","检查程序有没有变好","动作和程序分开比较"]
+  const s=p.slides.add(); title(s,2,"先看一张真实观测，再决定测什么","同一条记录里，图像、测量和程序是连在一起的","01 研究对象");
+  const obs=path.join(dir,"observations_example.png");
+  const obsBytes=await fs.readFile(obs);
+  rect(s,70,232,520,330,"#F7F7F7",C.line,1);
+  s.images.add({blob:obsBytes,contentType:"image/png",alt:"公开观测示意图",fit:"contain",position:{left:86,top:248,width:488,height:278}});
+  txt(s,"公开观测示意 · 两张残差图",88,535,320,20,{fontSize:"10pt",color:C.muted});
+  rule(s,640,245,640,565,C.gold,2);
+  const flow=[
+    ["看见","文本 + 图像告诉模型哪里可能有问题"],
+    ["测一次","从候选动作里选 C02，拿到一条测量"],
+    ["写回","把测量结果写进可执行程序"],
+    ["检查","看程序误差是否真的下降"]
   ];
-  steps.forEach((st,i)=>{
-    const x=58+i*300;
-    rect(s,x,255,250,205,i===1?C.paleBlue:"#F7F7F7",i===1?C.gold:C.line,1);
-    rect(s,x,255,250,48,i===1?C.gold:C.navy);
-    txt(s,st[0],x+18,267,40,24,{fontSize:"15pt",bold:true,color:C.white});
-    txt(s,st[1],x+70,265,150,26,{fontSize:"18pt",bold:true,color:C.white});
-    txt(s,st[2],x+20,332,210,48,{fontSize:"15pt",bold:true,color:C.navy,lineSpacing:1.08});
-    txt(s,st[3],x+20,405,210,22,{fontSize:"11pt",color:C.muted});
-    if(i<3){ rule(s,x+250,357,x+286,357,C.gold,2); circle(s,x+280,349,16,C.gold); }
+  flow.forEach((f,i)=>{
+    const y=246+i*82;
+    circle(s,685,y+4,38,i===1?C.gold:C.navy);
+    txt(s,String(i+1),696,y+13,16,18,{fontSize:"11pt",bold:true,color:C.white,alignment:"center"});
+    txt(s,f[0],750,y,110,28,{fontSize:"18pt",bold:true,color:C.navy});
+    txt(s,f[1],850,y+3,320,40,{fontSize:"13pt",color:C.ink,lineSpacing:1.05});
+    if(i<3) rule(s,704,y+42,704,y+78,C.line,2);
   });
-  rect(s,58,520,1164,70,C.navy);
-  txt(s,"我们研究的不是一段孤立的文字，而是一条从观测到可执行程序的完整链路。",82,540,1110,30,{fontSize:"17pt",bold:true,color:C.white});
-  footer(s,"Source: one-query thermal simulator and frozen public records");
-  note(s,2,"先用一个 episode 讲清楚对象。模型看公开观测，选一次动作，把结果写回 plate.py，最后才评估程序和动作。");
+  txt(s,"这就是一次实验记录。我们改的是程序，测量动作先固定。",70,610,1110,26,{fontSize:"17pt",bold:true,color:C.navy});
+  footer(s,"Source: public observation fixture · one-query episode");
+  note(s,2,"直接展示一张真实公开观测图。讲模型看见两张残差图，选择 C02 测量，再把结果写回可执行程序。动作在后续比较中保持固定。");
 }
 
 // 3. Method gate
 {
-  const s=p.slides.add(); title(s,3,"为什么不能直接把修正放大？","修正太小会留下偏差，修正太大会带来过冲","02 方法");
-  const steps=[
-    ["01","修正太小","程序仍然偏离目标\n边界把变化卡住了"],
-    ["02","修正太大","有些记录会被过度修改\n结果反而变差"],
-    ["03","所以加安全门","只有公开证据一致时\n才允许放宽边界"]
-  ];
-  steps.forEach((st,i)=>{
-    const y=245+i*118; num(s,st[0],90,y,i===1?C.coral:C.teal); txt(s,st[1],145,y+2,240,28,{fontSize:"19pt",bold:true,color:C.ink}); txt(s,st[2],430,y,390,65,{fontSize:"14pt",color:C.muted,lineSpacing:1.1}); if(i<2) rule(s,106,y+84,106,y+111,C.line,2);
-  });
-  txt(s,"修正幅度",905,230,120,20,{fontSize:"10pt",bold:true,color:C.muted});
-  rule(s,930,390,1175,390,C.ink,1.5); rule(s,955,370,955,410,C.ink,1.5); rule(s,1150,370,1150,410,C.ink,1.5);
-  rect(s,955,378,195,24,C.tealPale); rect(s,1005,378,95,24,C.teal);
-  txt(s,"−0.50",912,425,70,20,{fontSize:"10pt",color:C.muted,alignment:"center"}); txt(s,"−0.25",980,425,70,20,{fontSize:"10pt",color:C.teal,bold:true,alignment:"center"}); txt(s,"+0.25",1105,425,70,20,{fontSize:"10pt",color:C.teal,bold:true,alignment:"center"}); txt(s,"+0.50",1160,425,70,20,{fontSize:"10pt",color:C.muted,alignment:"center"});
-  txt(s,"保守",1018,342,50,20,{fontSize:"11pt",bold:true,color:C.teal});
-  txt(s,"放宽",975,480,100,22,{fontSize:"12pt",bold:true,color:C.coral});
-  txt(s,"更大修正范围",975,510,190,32,{fontSize:"20pt",bold:true,color:C.ink});
-  txt(s,"不满足条件就回退，动作选择保持不变。",820,570,350,40,{fontSize:"14pt",color:C.muted});
-  footer(s,"Source: public observations and safety checks");
-  note(s,3,"这里强调方法的保守性。它不是重新搜索动作，而是对已经冻结的程序做一个可复核的安全门。");
+  const s=p.slides.add(); title(s,3,"修正要卡在什么位置？","太保守没有收益，太激进会过冲","02 方法");
+  txt(s,"同一个测量结果，可以写回两种程序。",72,225,520,28,{fontSize:"17pt",bold:true,color:C.navy});
+  rect(s,72,290,500,205,"#F7F7F7",C.line,1);
+  txt(s,"修正太小",108,322,220,34,{fontSize:"25pt",bold:true,color:C.teal});
+  rule(s,110,412,500,412,C.line,3);
+  circle(s,138,384,56,C.tealPale,C.teal,2);
+  txt(s,"偏差",150,403,34,18,{fontSize:"12pt",bold:true,color:C.teal});
+  txt(s,"边界把变化卡住\n程序仍然偏离目标",108,445,360,46,{fontSize:"15pt",color:C.ink,lineSpacing:1.08});
+  txt(s,"→",588,365,80,42,{fontSize:"32pt",bold:true,color:C.gold,alignment:"center"});
+  rect(s,708,290,500,205,C.coralPale,C.coral,1);
+  txt(s,"修正太大",744,322,220,34,{fontSize:"25pt",bold:true,color:C.coral});
+  rule(s,746,412,1136,412,C.coral,3);
+  circle(s,774,384,56,"#FFFFFF",C.coral,2);
+  txt(s,"过冲",786,403,34,18,{fontSize:"12pt",bold:true,color:C.coral});
+  txt(s,"有些记录被改过头\n结果反而变差",744,445,360,46,{fontSize:"15pt",color:C.ink,lineSpacing:1.08});
+  rect(s,235,548,810,56,C.navy);
+  txt(s,"所以我们先保持默认边界，只有三类证据同时通过才放宽。",270,566,740,24,{fontSize:"16pt",bold:true,color:C.white});
+  footer(s,"Source: bounded program revision on public records");
+  note(s,3,"把抽象的幅度参数换成两种直观后果。安全门的作用是避免过小无效，也避免过大过冲。数值细节放在论文和附录。");
 }
 
 // 4. Main result
 {
-  const s=p.slides.add(); title(s,4,"这道安全门怎么做决定？","它只问三个很朴素的问题","03 方法");
+  const s=p.slides.add(); title(s,4,"安全门只做一个决定","这条记录，值得放宽吗？","03 方法");
+  txt(s,"从左往右，任一步失败就停在原程序。",72,225,520,28,{fontSize:"17pt",bold:true,color:C.navy});
   const qs=[
-    ["01","有没有撞到修正边界？","没有撞到，就不需要放宽。"],
-    ["02","公开观测是否都支持同一个方向？","意见不一致，就保持原方案。"],
-    ["03","候选方案是否在每次检查里都更好？","只要有一次变差，就回退。"]
+    ["撞到边界？","没有撞到，就没有放宽理由。"],
+    ["方向一致？","公开观测意见不一致，就保守处理。"],
+    ["每次都变好？","只要一次变差，就回退。"]
   ];
   qs.forEach((q,i)=>{
-    const x=75+i*385;
-    rect(s,x,260,330,210,i===1?C.paleBlue:"#F7F7F7",i===1?C.gold:C.line,1);
-    circle(s,x+24,284,46,i===1?C.gold:C.navy);
-    txt(s,q[0],x+34,296,28,18,{fontSize:"11pt",bold:true,color:C.white,alignment:"center"});
-    txt(s,q[1],x+88,282,215,54,{fontSize:"16pt",bold:true,color:C.navy,lineSpacing:1.06});
-    rule(s,x+24,350,x+306,350,C.line,1);
-    txt(s,q[2],x+24,380,280,48,{fontSize:"13pt",color:C.ink,lineSpacing:1.08});
+    const x=92+i*365;
+    circle(s,x,310,72,i===1?C.gold:C.navy);
+    txt(s,String(i+1),x+22,330,28,22,{fontSize:"16pt",bold:true,color:C.white,alignment:"center"});
+    txt(s,q[0],x-4,405,180,32,{fontSize:"21pt",bold:true,color:C.navy});
+    txt(s,q[1],x-4,455,255,48,{fontSize:"14pt",color:C.ink,lineSpacing:1.08});
+    if(i<2){ rule(s,x+86,346,x+320,346,C.gold,3); txt(s,"是",x+185,320,36,20,{fontSize:"11pt",bold:true,color:C.gold,alignment:"center"}); }
   });
-  rect(s,75,535,1110,62,C.navy);
-  txt(s,"三个问题都回答“是”，才打开安全门。否则继续使用默认程序。",101,554,1060,26,{fontSize:"17pt",bold:true,color:C.white});
+  rule(s,1020,346,1155,346,C.navy,3);
+  txt(s,"打开",1080,320,70,20,{fontSize:"13pt",bold:true,color:C.navy,alignment:"center"});
+  txt(s,"答案必须是三个“是”。否则，原程序继续运行。",72,585,1110,28,{fontSize:"17pt",bold:true,color:C.navy});
   footer(s,"Source: public-only gate logic and repeated-observation checks");
-  note(s,4,"把技术规则翻译成三个问题。观众只需要记住，安全门要求证据一致，而且任何一次检查变差都会回退。");
+  note(s,4,"用一条决策路径替代三张卡片。三个条件按顺序检查，任一步不满足，就不扩大修正范围。");
 }
 
 // 5 sparse switches
 {
-  const s=p.slides.add(); title(s,5,"它只改变少数真正需要改变的记录","大多数记录保持原程序，收益集中在边界命中的案例","04 结果");
-  rect(s,78,245,470,250,C.paleBlue,C.teal,1);
-  txt(s,"6 / 112",112,280,300,70,{fontSize:"42pt",bold:true,color:C.tealDark});
-  txt(s,"条记录真的打开了安全门",116,365,330,28,{fontSize:"18pt",bold:true,color:C.navy});
-  txt(s,"其余记录继续使用默认修正。",116,415,330,24,{fontSize:"15pt",color:C.muted});
-  rect(s,610,245,570,250,"#F7F7F7",C.gold,1);
-  txt(s,"为什么这很重要？",650,280,360,30,{fontSize:"20pt",bold:true,color:C.navy});
-  txt(s,"我们没有把所有程序都强行改一遍。\n方法只处理它能识别出的边界问题。",650,340,450,62,{fontSize:"18pt",color:C.ink,lineSpacing:1.15});
-  txt(s,"Sol 组 3/48 · Sol-high 组 2/48 · 兼容性检查 1/16",650,440,470,24,{fontSize:"11pt",color:C.coral});
-  rect(s,78,545,1102,58,C.navy);
-  txt(s,"结果方向一致：程序更准，动作序列没有被重选。",104,563,1040,26,{fontSize:"17pt",bold:true,color:C.white});
+  const s=p.slides.add(); title(s,5,"真正切换的记录很少","方法把改动集中在边界案例，大多数记录原样通过","04 结果");
+  txt(s,"6",86,254,190,110,{fontSize:"70pt",bold:true,color:C.tealDark});
+  txt(s,"/ 112 条固定记录",250,306,290,38,{fontSize:"24pt",bold:true,color:C.navy});
+  txt(s,"只有这些记录同时满足三项条件，安全门才打开。",88,390,430,28,{fontSize:"16pt",color:C.ink});
+  txt(s,"打开位置",650,245,180,22,{fontSize:"11pt",bold:true,color:C.muted});
+  const total=48; const groups=[{name:"Sol",count:3,color:C.teal},{name:"Sol-high",count:2,color:C.gold},{name:"兼容性",count:1,color:C.coral}];
+  let y=300;
+  groups.forEach(g=>{
+    txt(s,g.name,650,y-4,130,22,{fontSize:"14pt",bold:true,color:C.navy});
+    for(let i=0;i<total;i++) circle(s,790+i*8,y,5,i<g.count?g.color:C.grid);
+    txt(s,`${g.count} / ${total}`,1190,y-4,70,20,{fontSize:"11pt",bold:true,color:g.color,alignment:"right"});
+    y+=72;
+  });
+  rule(s,650,505,1190,505,C.line,1);
+  txt(s,"少数切换，避免把所有程序一起重写。",650,535,500,28,{fontSize:"17pt",bold:true,color:C.navy});
+  txt(s,"结果方向一致：程序更准，测量动作没有被重选。",88,585,1090,28,{fontSize:"17pt",bold:true,color:C.navy});
   footer(s,"Source: fixed source records and selective-gate decisions");
-  note(s,5,"先讲稀疏性，再讲数字。安全门只在 112 条固定记录中的 6 条上打开，所以它不是一个大范围重写器。");
+  note(s,5,"用 6/112 做视觉锚点，再用三条事件分布说明它来自哪些组。强调稀疏切换，而不是把所有记录都改一遍。");
 }
 
 // 6 statistical boundary
 {
-  const s=p.slides.add(); title(s,6,"我们没有把动作选择和程序修订混在一起","先固定动作，再只比较程序怎么改","05 控制变量");
-  rect(s,72,245,1135,92,"#F7F7F7",C.line,1);
-  txt(s,"同一个任务和同一次测量",100,276,250,28,{fontSize:"17pt",bold:true,color:C.navy});
-  rule(s,390,291,500,291,C.gold,3); txt(s,"固定动作",415,258,100,20,{fontSize:"10pt",bold:true,color:C.gold});
-  rect(s,530,260,190,62,C.paleBlue,C.teal,1); txt(s,"默认程序",570,280,110,24,{fontSize:"16pt",bold:true,color:C.navy});
-  rule(s,730,291,840,291,C.gold,3);
-  rect(s,870,260,250,62,C.gold,C.gold,1); txt(s,"选择性修订程序",910,280,190,24,{fontSize:"16pt",bold:true,color:C.white});
-  rect(s,72,390,520,160,C.navy);
-  txt(s,"动作端点",108,420,150,24,{fontSize:"15pt",bold:true,color:C.gold});
-  txt(s,"模型选了什么测量？",108,460,370,34,{fontSize:"23pt",bold:true,color:C.white});
-  txt(s,"本实验把它冻结下来。",108,510,330,24,{fontSize:"15pt",color:"#D9E6F4"});
-  rect(s,640,390,567,160,C.paleBlue,C.gold,1);
-  txt(s,"程序端点",676,420,150,24,{fontSize:"15pt",bold:true,color:C.coral});
-  txt(s,"测量结果怎样写回程序？",676,460,450,34,{fontSize:"23pt",bold:true,color:C.navy});
-  txt(s,"安全门只在这里做选择。",676,510,360,24,{fontSize:"15pt",color:C.muted});
-  txt(s,"这样我们能把“动作有没有变”和“程序有没有变好”分开回答。",90,610,1050,26,{fontSize:"17pt",bold:true,color:C.navy});
+  const s=p.slides.add(); title(s,6,"控制变量很简单","测量动作固定，只比较程序写回方式","05 控制变量");
+  txt(s,"同一任务",78,255,150,30,{fontSize:"19pt",bold:true,color:C.navy});
+  txt(s,"同一次测量",78,330,190,30,{fontSize:"19pt",bold:true,color:C.navy});
+  rule(s,270,275,350,275,C.gold,3); rule(s,270,350,350,350,C.gold,3);
+  circle(s,382,252,46,C.gold); txt(s,"固定",391,267,28,18,{fontSize:"11pt",bold:true,color:C.navy,alignment:"center"});
+  circle(s,382,327,46,C.gold); txt(s,"固定",391,342,28,18,{fontSize:"11pt",bold:true,color:C.navy,alignment:"center"});
+  rule(s,450,275,610,275,C.line,2); rule(s,450,350,610,350,C.line,2);
+  rect(s,650,220,520,112,C.paleBlue,C.teal,1);
+  txt(s,"默认程序",686,244,150,24,{fontSize:"16pt",bold:true,color:C.navy});
+  txt(s,"测量结果按原规则写回",686,282,300,25,{fontSize:"14pt",color:C.ink});
+  rect(s,650,385,520,112,C.coralPale,C.coral,1);
+  txt(s,"选择性修订程序",686,409,220,24,{fontSize:"16pt",bold:true,color:C.coral});
+  txt(s,"只有通过安全门才扩大修正",686,447,330,25,{fontSize:"14pt",color:C.ink});
+  txt(s,"这样，程序变好可以归因于写回方法，而不是换了动作。",78,570,1060,32,{fontSize:"18pt",bold:true,color:C.navy});
   footer(s,"Source: frozen action records and post-measurement program audit");
-  note(s,6,"这页解决观众最容易混淆的点。动作选择被冻结，方法只负责判断程序修订是否值得采用。");
+  note(s,6,"把动作和程序分成两条线。动作固定，程序有两种写回方式，因此可以回答方法本身有没有帮助。");
 }
 
 // 7 ablations
 {
-  const s=p.slides.add(); title(s,7,"结果怎么样？","三组报告都朝同一个方向变化","06 结果");
-  txt(s,"程序更准",86,270,270,42,{fontSize:"31pt",bold:true,color:C.navy});
-  txt(s,"相对固定的乘法修正，选择性 gate 让程序误差大约减半。",86,330,480,52,{fontSize:"18pt",color:C.ink,lineSpacing:1.1});
-  rect(s,650,245,510,110,C.gold);
-  txt(s,"三组都下降",690,270,300,34,{fontSize:"26pt",bold:true,color:C.white});
-  txt(s,"Sol · Sol-high · 兼容性检查",690,320,360,22,{fontSize:"13pt",color:C.white});
-  rect(s,86,450,320,100,C.paleBlue,C.teal,1);
-  txt(s,"动作序列",116,475,120,24,{fontSize:"15pt",bold:true,color:C.teal});
-  txt(s,"保持不变",116,512,180,26,{fontSize:"21pt",bold:true,color:C.navy});
-  rect(s,450,450,320,100,"#F7F7F7",C.gold,1);
-  txt(s,"安全门",480,475,120,24,{fontSize:"15pt",bold:true,color:C.coral});
-  txt(s,"只打开 6 次",480,512,190,26,{fontSize:"21pt",bold:true,color:C.navy});
-  rect(s,814,450,346,100,"#F7F7F7",C.line,1);
-  txt(s,"有效性",844,475,120,24,{fontSize:"15pt",bold:true,color:C.teal});
-  txt(s,"没有被破坏",844,512,220,26,{fontSize:"21pt",bold:true,color:C.navy});
-  txt(s,"详细 RMSE 和审计数字放在论文与附录里，展示先讲清楚方法改变了什么。",86,610,1030,24,{fontSize:"14pt",color:C.muted});
+  const s=p.slides.add(); title(s,7,"结果指向同一个方向","三组固定记录都出现程序误差下降","06 结果");
+  txt(s,"程序误差下降",78,250,620,64,{fontSize:"42pt",bold:true,color:C.navy});
+  txt(s,"动作序列不变，安全门只打开 6 次。",82,337,560,32,{fontSize:"19pt",color:C.ink});
+  rule(s,82,407,1175,407,C.gold,2);
+  const facts=[
+    ["Sol","下降","3 / 48 打开"],
+    ["Sol-high","下降","2 / 48 打开"],
+    ["兼容性检查","下降","1 / 16 打开"]
+  ];
+  facts.forEach((f,i)=>{
+    const x=90+i*370;
+    txt(s,f[0],x,450,240,22,{fontSize:"14pt",bold:true,color:C.muted});
+    txt(s,f[1],x,484,220,30,{fontSize:"25pt",bold:true,color:i===1?C.coral:C.teal});
+    txt(s,f[2],x,530,220,22,{fontSize:"13pt",color:C.ink});
+  });
+  txt(s,"详细误差和审计数字放在论文与附录，展示先把因果关系讲清楚。",82,610,1080,24,{fontSize:"14pt",color:C.muted});
   footer(s,"Source: three fixed reports and official audit records");
-  note(s,7,"这一页只讲结论方向，不让数字遮住故事。三组都改善，动作不变，安全门只在少数记录上打开。");
+  note(s,7,"把三组结果放成一条事实带。观众先看到共同方向，再在论文中查看具体 RMSE 和审计数字。");
 }
 
 // 8 action endpoint
 {
-  const s=p.slides.add(); title(s,8,"最后把方法接回完整链路","动作选择和程序修订各有一道安全门","07 端到端");
+  const s=p.slides.add(); title(s,8,"把它放回多模态科学代理","观测先产生证据，证据再决定程序是否放宽","07 端到端");
   const flow=[
-    ["公开观测","文本 + 图像",C.navy],
-    ["动作门","选一次测量",C.gold],
-    ["测量结果","写回程序",C.navy],
-    ["程序门","只在证据充分时放宽",C.gold],
-    ["可执行程序","得到最终结果",C.navy]
+    ["观测","文本 + 图像",C.navy],
+    ["测量","选择 C02",C.gold],
+    ["写回","得到程序",C.navy],
+    ["检查","通过三项条件？",C.gold],
+    ["运行","输出结果",C.navy]
   ];
   flow.forEach((f,i)=>{
-    const x=55+i*245;
-    rect(s,x,285,205,112,i%2===1?C.gold:C.paleBlue,i%2===1?C.gold:C.teal,1);
-    txt(s,f[0],x+18,310,170,26,{fontSize:"17pt",bold:true,color:i%2===1?C.white:C.navy});
-    txt(s,f[1],x+18,350,170,30,{fontSize:"12pt",color:i%2===1?C.white:C.ink,lineSpacing:1.05});
-    if(i<4){ rule(s,x+205,341,x+238,341,C.gold,3); circle(s,x+232,333,16,C.gold); }
+    const x=70+i*235;
+    circle(s,x+55,290,96,f[2]);
+    txt(s,f[0],x+72,318,62,24,{fontSize:"18pt",bold:true,color:i%2===1?C.navy:C.white,alignment:"center"});
+    txt(s,f[1],x+18,415,170,25,{fontSize:"14pt",bold:true,color:C.navy,alignment:"center"});
+    if(i<4){ rule(s,x+151,338,x+220,338,C.gold,3); txt(s,"→",x+171,314,40,28,{fontSize:"23pt",bold:true,color:C.gold,alignment:"center"}); }
   });
-  rect(s,92,470,1090,86,C.navy);
-  txt(s,"这样一来，模型不是“直接猜答案”，而是先看、再测、再写、再检查。",124,492,1030,28,{fontSize:"18pt",bold:true,color:C.white});
-  txt(s,"这就是我们要验证的多模态科学代理闭环。",124,528,900,22,{fontSize:"14pt",color:"#D9E6F4"});
+  txt(s,"模型看见两张图，选一次测量，把结果写回程序，再决定是否放宽。",90,535,1100,32,{fontSize:"19pt",bold:true,color:C.navy,alignment:"center"});
+  txt(s,"每一步都留下可复核的中间结果。",90,585,1100,24,{fontSize:"15pt",color:C.muted,alignment:"center"});
   footer(s,"Source: end-to-end action audit and program calibration gate");
-  note(s,8,"用一条链路收束前面的所有内容。动作门负责选测量，程序门负责改程序，两者都在同一个多模态闭环里。");
+  note(s,8,"这一页才把方法接回多模态出发点。图像不是装饰，它决定模型去哪里测量，测量又决定程序怎么写回。");
 }
 
 // 9 close
 {
-  const s=p.slides.add(); title(s,9,"最后带走三句话","我们把一个技术问题讲成了一条完整实验链路","08 收束");
-  const takeaways=[
-    ["01","研究对象很具体","模型看公开观测，做一次测量，再写回可执行程序。"],
-    ["02","方法很保守","只在证据一致的少数边界案例上放宽修正。"],
-    ["03","结论有边界","动作固定时，程序质量提升。动作价值仍然单独评估。"]
-  ];
-  takeaways.forEach((t,i)=>{
-    const x=72+i*382;
-    rect(s,x,260,330,190,i===1?C.gold:C.navy);
-    txt(s,t[0],x+24,286,60,24,{fontSize:"14pt",bold:true,color:i===1?C.navy:C.gold});
-    txt(s,t[1],x+24,330,270,32,{fontSize:"21pt",bold:true,color:C.white});
-    txt(s,t[2],x+24,385,275,48,{fontSize:"13pt",color:i===1?C.navy:"#D9E6F4",lineSpacing:1.08});
-  });
-  rect(s,72,505,1098,70,C.paleBlue,C.teal,1);
-  txt(s,"拿到仓库后运行 public_selector_replay.py，就能复现这条选择链和切换次数。",102,527,1030,26,{fontSize:"16pt",bold:true,color:C.navy});
+  const s=p.slides.add(); title(s,9,"我们实际做成了什么？","一个可复核的、带安全边界的多模态程序修订方法","08 收束");
+  txt(s,"模型看到公开观测，选择一次 C02 测量，\n把结果写回程序。",82,255,760,86,{fontSize:"30pt",bold:true,color:C.navy,lineSpacing:1.04});
+  rule(s,82,390,900,390,C.gold,3);
+  txt(s,"在 112 条固定记录里，只有 6 条通过安全门。\n三组结果的程序误差都下降，动作序列保持原样。",82,430,800,74,{fontSize:"20pt",color:C.ink,lineSpacing:1.12});
+  rect(s,910,250,285,220,C.navy);
+  txt(s,"公开复现入口",944,288,220,26,{fontSize:"16pt",bold:true,color:C.gold,alignment:"center"});
+  txt(s,"public_selector_\nreplay.py",944,340,220,58,{fontSize:"19pt",bold:true,color:C.white,alignment:"center",lineSpacing:1.0});
+  txt(s,"固定记录 · 可重跑",944,425,220,22,{fontSize:"12pt",color:"#D9E6F4",alignment:"center"});
+  txt(s,"这条证据链足够支持课程论文和现场演示。",82,590,1080,28,{fontSize:"18pt",bold:true,color:C.navy});
   footer(s,"PhysExplore · public replay and audited fixed records");
-  note(s,9,"最后不要再堆数字。用三句话说明对象、方法和结论边界，再给出 public replay 作为复现入口。");
+  note(s,9,"收束只说做成的东西和可复核入口。具体例子、控制变量和结果方向都已经在前面出现，不再用模板化三卡片总结。");
 }
 
 for (const [i,slide] of p.slides.items.entries()) {
@@ -279,6 +278,7 @@ await fs.writeFile(path.join(renderDir,"montage.webp"),new Uint8Array(await mont
 const file=await PresentationFile.exportPptx(p);
 await file.save(out);
 console.log(JSON.stringify({slides:p.slides.items.length,out,renderDir}));
+
 
 
 
