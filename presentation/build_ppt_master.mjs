@@ -264,7 +264,7 @@ function bar(slide, x,y,w,h,value,max,fill=C.teal,base=C.grid){ rect(slide,x,y,w
   txt(s,"公开复现入口",944,288,220,26,{fontSize:"16pt",bold:true,color:C.gold,alignment:"center"});
   txt(s,"public_selector_\nreplay.py",944,340,220,58,{fontSize:"19pt",bold:true,color:C.white,alignment:"center",lineSpacing:1.0});
   txt(s,"固定记录 · 可重跑",944,425,220,22,{fontSize:"12pt",color:"#D9E6F4",alignment:"center"});
-  txt(s,"这条证据链足够支持课程论文和现场演示。",82,590,1080,28,{fontSize:"18pt",bold:true,color:C.navy});
+  txt(s,"固定记录、切换次数和复现脚本都随包提供。",82,590,1080,28,{fontSize:"18pt",bold:true,color:C.navy});
   footer(s,"PhysExplore · public replay and audited fixed records");
   note(s,9,"收束只说做成的东西和可复核入口。具体例子、控制变量和结果方向都已经在前面出现，不再用模板化三卡片总结。");
 }
