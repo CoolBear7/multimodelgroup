@@ -171,15 +171,15 @@ function bar(slide, x,y,w,h,value,max,fill=C.teal,base=C.grid){ rect(slide,x,y,w
 {
   const s=p.slides.add(); title(s,5,"真正切换的记录很少","方法把改动集中在边界案例，大多数记录原样通过","04 结果");
   txt(s,"6",86,254,190,110,{fontSize:"70pt",bold:true,color:C.tealDark});
-  txt(s,"/ 112 条固定记录",250,306,290,38,{fontSize:"24pt",bold:true,color:C.navy});
+  txt(s,"/ 112 条报告行",250,306,290,38,{fontSize:"24pt",bold:true,color:C.navy});
   txt(s,"三项条件同时满足，安全门才打开。",88,390,500,28,{fontSize:"16pt",color:C.ink});
   txt(s,"打开位置",650,245,180,22,{fontSize:"11pt",bold:true,color:C.muted});
-  const total=48; const groups=[{name:"Sol",count:3,color:C.teal},{name:"Sol-high",count:2,color:C.gold},{name:"兼容性",count:1,color:C.coral}];
+  const groups=[{name:"Sol",count:3,total:48,color:C.teal},{name:"Sol-high",count:2,total:48,color:C.gold},{name:"兼容性",count:1,total:16,color:C.coral}];
   let y=300;
   groups.forEach(g=>{
     txt(s,g.name,650,y-4,130,22,{fontSize:"14pt",bold:true,color:C.navy});
-    for(let i=0;i<total;i++) circle(s,790+i*8,y,5,i<g.count?g.color:C.grid);
-    txt(s,`${g.count} / ${total}`,1190,y-4,70,20,{fontSize:"11pt",bold:true,color:g.color,alignment:"right"});
+    for(let i=0;i<g.total;i++) circle(s,790+i*8,y,5,i<g.count?g.color:C.grid);
+    txt(s,`${g.count} / ${g.total}`,1190,y-4,70,20,{fontSize:"11pt",bold:true,color:g.color,alignment:"right"});
     y+=72;
   });
   rule(s,650,505,1190,505,C.line,1);
@@ -257,9 +257,10 @@ function bar(slide, x,y,w,h,value,max,fill=C.teal,base=C.grid){ rect(slide,x,y,w
 // 9 close
 {
   const s=p.slides.add(); title(s,9,"我们实际做成了什么？","一个可复核的、带安全边界的多模态程序修订方法","08 收束");
-  txt(s,"模型看到公开观测，选择一次 C02 测量，\n把结果写回程序。",82,255,760,86,{fontSize:"30pt",bold:true,color:C.navy,lineSpacing:1.04});
+  txt(s,"模型看公开观测，选一次测量，\n再把结果写回程序。",82,255,760,76,{fontSize:"30pt",bold:true,color:C.navy,lineSpacing:1.04});
+  txt(s,"C02 只是示例，实际动作按冻结记录变化。",82,350,760,24,{fontSize:"14pt",color:C.muted});
   rule(s,82,390,900,390,C.gold,3);
-  txt(s,"在 112 条固定记录里，只有 6 条通过安全门。\n三组结果的程序误差都下降，动作序列保持原样。",82,430,800,74,{fontSize:"20pt",color:C.ink,lineSpacing:1.12});
+  txt(s,"在 112 条报告行里，只有 6 条通过安全门。\n三组结果的程序误差都下降，动作序列保持原样。",82,430,800,74,{fontSize:"20pt",color:C.ink,lineSpacing:1.12});
   rect(s,910,250,285,220,C.navy);
   txt(s,"公开复现入口",944,288,220,26,{fontSize:"16pt",bold:true,color:C.gold,alignment:"center"});
   txt(s,"public_selector_\nreplay.py",944,340,220,58,{fontSize:"19pt",bold:true,color:C.white,alignment:"center",lineSpacing:1.0});
@@ -278,6 +279,10 @@ await fs.writeFile(path.join(renderDir,"montage.webp"),new Uint8Array(await mont
 const file=await PresentationFile.exportPptx(p);
 await file.save(out);
 console.log(JSON.stringify({slides:p.slides.items.length,out,renderDir}));
+
+
+
+
 
 
 
